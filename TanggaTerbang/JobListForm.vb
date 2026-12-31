@@ -62,4 +62,11 @@ Public Class JobListForm
         Ui.GoToPage(Me, New NewJobForm())
     End Sub
 
+    Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
+
+    End Sub
+
+    Private Sub pnlSidebar_Paint(sender As Object, e As PaintEventArgs) Handles pnlSidebar.Paint
+
+    End Sub
 End Class

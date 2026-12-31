@@ -14,1032 +14,1165 @@ Partial Class AddStaffForm
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.pnlSidebar = New Panel()
-        Me.picLogo = New PictureBox()
-        Me.lbl1 = New Label()
-        Me.lbl2 = New Label()
-        Me.lbl3 = New Label()
-        Me.btnDashboard = New Button()
-        Me.btnJob = New Button()
-        Me.btnStock = New Button()
-        Me.btnFinance = New Button()
-        Me.btnTracker = New Button()
-        Me.btnLogout = New Button()
-        Me.lblTitle = New Label()
-        Me.lblSubtitle = New Label()
-        Me.pnlForm = New Panel()
-        Me.lbl4 = New Label()
-        Me.line5 = New Panel()
-        Me.lbl6 = New Label()
-        Me.pnlEmployeeId = New Panel()
-        Me.txtEmployeeId = New TextBox()
-        Me.lbl7 = New Label()
-        Me.pnlFirstName = New Panel()
-        Me.txtFirstName = New TextBox()
-        Me.lbl8 = New Label()
-        Me.pnlLastName = New Panel()
-        Me.txtLastName = New TextBox()
-        Me.lbl9 = New Label()
-        Me.pnlIC = New Panel()
-        Me.txtIC = New TextBox()
-        Me.lbl10 = New Label()
-        Me.dtpBirth = New DateTimePicker()
-        Me.lbl11 = New Label()
-        Me.dtpStart = New DateTimePicker()
-        Me.lbl12 = New Label()
-        Me.pnlStatus = New Panel()
-        Me.cboStatus = New ComboBox()
-        Me.lbl13 = New Label()
-        Me.pnlRole = New Panel()
-        Me.cboRole = New ComboBox()
-        Me.lbl14 = New Label()
-        Me.pnlPhone = New Panel()
-        Me.txtPhone = New TextBox()
-        Me.lbl15 = New Label()
-        Me.pnlEmail = New Panel()
-        Me.txtEmail = New TextBox()
-        Me.lbl16 = New Label()
-        Me.pnlAddress = New Panel()
-        Me.txtAddress = New TextBox()
-        Me.lbl17 = New Label()
-        Me.pnlKpi = New Panel()
-        Me.txtKpi = New TextBox()
-        Me.lbl18 = New Label()
-        Me.pnlDepartment = New Panel()
-        Me.cboDepartment = New ComboBox()
-        Me.lbl19 = New Label()
-        Me.line20 = New Panel()
-        Me.lbl21 = New Label()
-        Me.pnlUsername = New Panel()
-        Me.txtUsername = New TextBox()
-        Me.lbl22 = New Label()
-        Me.pnlPassword = New Panel()
-        Me.txtPassword = New TextBox()
-        Me.pic23 = New PictureBox()
-        Me.lbl24 = New Label()
-        Me.line25 = New Panel()
-        Me.lbl26 = New Label()
-        Me.dtpStartHour = New DateTimePicker()
-        Me.lbl27 = New Label()
-        Me.dtpEndHour = New DateTimePicker()
-        Me.lbl28 = New Label()
-        Me.pnlShift = New Panel()
-        Me.txtShift = New TextBox()
-        Me.lbl29 = New Label()
-        Me.pnlNormalRate = New Panel()
-        Me.txtNormalRate = New TextBox()
-        Me.lbl30 = New Label()
-        Me.pnlOvertimeRate = New Panel()
-        Me.txtOvertimeRate = New TextBox()
-        Me.lineFoot = New Panel()
-        Me.btnCancel = New Button()
-        Me.btnSave = New Button()
-        Me.SuspendLayout()
-        '
-        'pnlSidebar
-        '
-        Me.pnlSidebar.Name = "pnlSidebar"
-        Me.pnlSidebar.Location = New Point(0, 0)
-        Me.pnlSidebar.Size = New Size(242, 620)
-        Me.pnlSidebar.BackColor = Color.FromArgb(27, 36, 48)
-        '
-        'picLogo
-        '
-        Me.picLogo.Name = "picLogo"
-        Me.picLogo.Location = New Point(23, 38)
-        Me.picLogo.Size = New Size(78, 58)
-        Me.picLogo.SizeMode = PictureBoxSizeMode.Zoom
-        '
-        'lbl1
-        '
-        Me.lbl1.Name = "lbl1"
-        Me.lbl1.Location = New Point(104, 35)
-        Me.lbl1.Size = New Size(138, 22)
-        Me.lbl1.Text = "Tangga Terbang"
-        Me.lbl1.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Bold)
-        Me.lbl1.ForeColor = Color.FromArgb(255, 255, 255)
-        Me.lbl1.BackColor = Color.FromArgb(27, 36, 48)
-        Me.lbl1.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl1.UseMnemonic = False
-        '
-        'lbl2
-        '
-        Me.lbl2.Name = "lbl2"
-        Me.lbl2.Location = New Point(104, 56)
-        Me.lbl2.Size = New Size(138, 22)
-        Me.lbl2.Text = "Workshop"
-        Me.lbl2.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Bold)
-        Me.lbl2.ForeColor = Color.FromArgb(255, 255, 255)
-        Me.lbl2.BackColor = Color.FromArgb(27, 36, 48)
-        Me.lbl2.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl2.UseMnemonic = False
-        '
-        'lbl3
-        '
-        Me.lbl3.Name = "lbl3"
-        Me.lbl3.Location = New Point(104, 80)
-        Me.lbl3.Size = New Size(138, 20)
-        Me.lbl3.Text = "Sdn. Bhd."
-        Me.lbl3.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.lbl3.ForeColor = Color.FromArgb(154, 163, 178)
-        Me.lbl3.BackColor = Color.FromArgb(27, 36, 48)
-        Me.lbl3.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl3.UseMnemonic = False
-        '
-        'btnDashboard
-        '
-        Me.btnDashboard.Name = "btnDashboard"
-        Me.btnDashboard.Location = New Point(20, 137)
-        Me.btnDashboard.Size = New Size(202, 49)
-        Me.btnDashboard.Text = "Dashboard"
-        Me.btnDashboard.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnDashboard.BackColor = Color.FromArgb(27, 36, 48)
-        Me.btnDashboard.ForeColor = Color.FromArgb(232, 235, 240)
-        Me.btnDashboard.FlatStyle = FlatStyle.Flat
-        Me.btnDashboard.FlatAppearance.BorderSize = 0
-        Me.btnDashboard.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnDashboard.UseMnemonic = False
-        Me.btnDashboard.Cursor = Cursors.Hand
-        Me.btnDashboard.UseVisualStyleBackColor = False
-        '
-        'btnJob
-        '
-        Me.btnJob.Name = "btnJob"
-        Me.btnJob.Location = New Point(20, 196)
-        Me.btnJob.Size = New Size(202, 49)
-        Me.btnJob.Text = "Job"
-        Me.btnJob.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnJob.BackColor = Color.FromArgb(27, 36, 48)
-        Me.btnJob.ForeColor = Color.FromArgb(232, 235, 240)
-        Me.btnJob.FlatStyle = FlatStyle.Flat
-        Me.btnJob.FlatAppearance.BorderSize = 0
-        Me.btnJob.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnJob.UseMnemonic = False
-        Me.btnJob.Cursor = Cursors.Hand
-        Me.btnJob.UseVisualStyleBackColor = False
-        '
-        'btnStock
-        '
-        Me.btnStock.Name = "btnStock"
-        Me.btnStock.Location = New Point(20, 255)
-        Me.btnStock.Size = New Size(202, 49)
-        Me.btnStock.Text = "Stock"
-        Me.btnStock.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnStock.BackColor = Color.FromArgb(27, 36, 48)
-        Me.btnStock.ForeColor = Color.FromArgb(232, 235, 240)
-        Me.btnStock.FlatStyle = FlatStyle.Flat
-        Me.btnStock.FlatAppearance.BorderSize = 0
-        Me.btnStock.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnStock.UseMnemonic = False
-        Me.btnStock.Cursor = Cursors.Hand
-        Me.btnStock.UseVisualStyleBackColor = False
-        '
-        'btnFinance
-        '
-        Me.btnFinance.Name = "btnFinance"
-        Me.btnFinance.Location = New Point(20, 314)
-        Me.btnFinance.Size = New Size(202, 49)
-        Me.btnFinance.Text = "Finance Report"
-        Me.btnFinance.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnFinance.BackColor = Color.FromArgb(27, 36, 48)
-        Me.btnFinance.ForeColor = Color.FromArgb(232, 235, 240)
-        Me.btnFinance.FlatStyle = FlatStyle.Flat
-        Me.btnFinance.FlatAppearance.BorderSize = 0
-        Me.btnFinance.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnFinance.UseMnemonic = False
-        Me.btnFinance.Cursor = Cursors.Hand
-        Me.btnFinance.UseVisualStyleBackColor = False
-        '
-        'btnTracker
-        '
-        Me.btnTracker.Name = "btnTracker"
-        Me.btnTracker.Location = New Point(20, 373)
-        Me.btnTracker.Size = New Size(202, 49)
-        Me.btnTracker.Text = "Work Tracker"
-        Me.btnTracker.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
-        Me.btnTracker.BackColor = Color.FromArgb(253, 185, 39)
-        Me.btnTracker.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.btnTracker.FlatStyle = FlatStyle.Flat
-        Me.btnTracker.FlatAppearance.BorderSize = 0
-        Me.btnTracker.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnTracker.UseMnemonic = False
-        Me.btnTracker.Cursor = Cursors.Hand
-        Me.btnTracker.UseVisualStyleBackColor = False
-        '
-        'btnLogout
-        '
-        Me.btnLogout.Name = "btnLogout"
-        Me.btnLogout.Location = New Point(20, 550)
-        Me.btnLogout.Size = New Size(202, 49)
-        Me.btnLogout.Text = "Log Out"
-        Me.btnLogout.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnLogout.BackColor = Color.FromArgb(27, 36, 48)
-        Me.btnLogout.ForeColor = Color.FromArgb(232, 235, 240)
-        Me.btnLogout.FlatStyle = FlatStyle.Flat
-        Me.btnLogout.FlatAppearance.BorderSize = 0
-        Me.btnLogout.TextAlign = ContentAlignment.MiddleLeft
-        Me.btnLogout.UseMnemonic = False
-        Me.btnLogout.Cursor = Cursors.Hand
-        Me.btnLogout.UseVisualStyleBackColor = False
-        '
-        'lblTitle
-        '
-        Me.lblTitle.Name = "lblTitle"
-        Me.lblTitle.Location = New Point(267, 32)
-        Me.lblTitle.Size = New Size(472, 40)
-        Me.lblTitle.Text = "Add New Staff"
-        Me.lblTitle.Font = New Font("Bahnschrift SemiCondensed", 22.50F, FontStyle.Bold)
-        Me.lblTitle.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lblTitle.BackColor = Color.FromArgb(248, 249, 251)
-        Me.lblTitle.TextAlign = ContentAlignment.MiddleLeft
-        Me.lblTitle.UseMnemonic = False
-        '
-        'lblSubtitle
-        '
-        Me.lblSubtitle.Name = "lblSubtitle"
-        Me.lblSubtitle.Location = New Point(269, 72)
-        Me.lblSubtitle.Size = New Size(450, 22)
-        Me.lblSubtitle.Text = "Create a new employee profile and record staff details"
-        Me.lblSubtitle.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Regular)
-        Me.lblSubtitle.ForeColor = Color.FromArgb(95, 103, 117)
-        Me.lblSubtitle.BackColor = Color.FromArgb(248, 249, 251)
-        Me.lblSubtitle.TextAlign = ContentAlignment.MiddleLeft
-        Me.lblSubtitle.UseMnemonic = False
-        '
-        'pnlForm
-        '
-        Me.pnlForm.Name = "pnlForm"
-        Me.pnlForm.Location = New Point(271, 108)
-        Me.pnlForm.Size = New Size(944, 511)
-        Me.pnlForm.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'lbl4
-        '
-        Me.lbl4.Name = "lbl4"
-        Me.lbl4.Location = New Point(19, 16)
-        Me.lbl4.Size = New Size(150, 22)
-        Me.lbl4.Text = "Staff Information"
-        Me.lbl4.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Bold)
-        Me.lbl4.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl4.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl4.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl4.UseMnemonic = False
-        '
-        'line5
-        '
-        Me.line5.Name = "line5"
-        Me.line5.Location = New Point(174, 27)
-        Me.line5.Size = New Size(748, 1)
-        Me.line5.BackColor = Color.FromArgb(227, 230, 235)
-        '
-        'lbl6
-        '
-        Me.lbl6.Name = "lbl6"
-        Me.lbl6.Location = New Point(26, 45)
-        Me.lbl6.Size = New Size(141, 22)
-        Me.lbl6.Text = "Employee ID"
-        Me.lbl6.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl6.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl6.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl6.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl6.UseMnemonic = False
-        '
-        'pnlEmployeeId
-        '
-        Me.pnlEmployeeId.Name = "pnlEmployeeId"
-        Me.pnlEmployeeId.Location = New Point(168, 44)
-        Me.pnlEmployeeId.Size = New Size(296, 24)
-        Me.pnlEmployeeId.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtEmployeeId
-        '
-        Me.txtEmployeeId.Name = "txtEmployeeId"
-        Me.txtEmployeeId.Location = New Point(10, 2)
-        Me.txtEmployeeId.Size = New Size(278, 20)
-        Me.txtEmployeeId.BorderStyle = BorderStyle.None
-        Me.txtEmployeeId.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtEmployeeId.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtEmployeeId.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtEmployeeId.PlaceholderText = "e.g. ST-0062"
-        '
-        'lbl7
-        '
-        Me.lbl7.Name = "lbl7"
-        Me.lbl7.Location = New Point(26, 75)
-        Me.lbl7.Size = New Size(141, 22)
-        Me.lbl7.Text = "First Name"
-        Me.lbl7.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl7.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl7.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl7.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl7.UseMnemonic = False
-        '
-        'pnlFirstName
-        '
-        Me.pnlFirstName.Name = "pnlFirstName"
-        Me.pnlFirstName.Location = New Point(168, 74)
-        Me.pnlFirstName.Size = New Size(296, 24)
-        Me.pnlFirstName.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtFirstName
-        '
-        Me.txtFirstName.Name = "txtFirstName"
-        Me.txtFirstName.Location = New Point(10, 2)
-        Me.txtFirstName.Size = New Size(278, 20)
-        Me.txtFirstName.BorderStyle = BorderStyle.None
-        Me.txtFirstName.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtFirstName.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtFirstName.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtFirstName.PlaceholderText = "Enter first name"
-        '
-        'lbl8
-        '
-        Me.lbl8.Name = "lbl8"
-        Me.lbl8.Location = New Point(26, 106)
-        Me.lbl8.Size = New Size(141, 22)
-        Me.lbl8.Text = "Last Name"
-        Me.lbl8.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl8.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl8.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl8.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl8.UseMnemonic = False
-        '
-        'pnlLastName
-        '
-        Me.pnlLastName.Name = "pnlLastName"
-        Me.pnlLastName.Location = New Point(168, 105)
-        Me.pnlLastName.Size = New Size(296, 24)
-        Me.pnlLastName.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtLastName
-        '
-        Me.txtLastName.Name = "txtLastName"
-        Me.txtLastName.Location = New Point(10, 2)
-        Me.txtLastName.Size = New Size(278, 20)
-        Me.txtLastName.BorderStyle = BorderStyle.None
-        Me.txtLastName.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtLastName.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtLastName.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtLastName.PlaceholderText = "Enter last name"
-        '
-        'lbl9
-        '
-        Me.lbl9.Name = "lbl9"
-        Me.lbl9.Location = New Point(26, 136)
-        Me.lbl9.Size = New Size(141, 22)
-        Me.lbl9.Text = "IC Number"
-        Me.lbl9.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl9.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl9.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl9.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl9.UseMnemonic = False
-        '
-        'pnlIC
-        '
-        Me.pnlIC.Name = "pnlIC"
-        Me.pnlIC.Location = New Point(168, 135)
-        Me.pnlIC.Size = New Size(296, 24)
-        Me.pnlIC.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtIC
-        '
-        Me.txtIC.Name = "txtIC"
-        Me.txtIC.Location = New Point(10, 2)
-        Me.txtIC.Size = New Size(278, 20)
-        Me.txtIC.BorderStyle = BorderStyle.None
-        Me.txtIC.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtIC.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtIC.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtIC.PlaceholderText = "e.g. 950101-11-5432"
-        '
-        'lbl10
-        '
-        Me.lbl10.Name = "lbl10"
-        Me.lbl10.Location = New Point(26, 167)
-        Me.lbl10.Size = New Size(141, 22)
-        Me.lbl10.Text = "Date Of Birth"
-        Me.lbl10.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl10.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl10.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl10.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl10.UseMnemonic = False
-        '
-        'dtpBirth
-        '
-        Me.dtpBirth.Name = "dtpBirth"
-        Me.dtpBirth.Location = New Point(168, 167)
-        Me.dtpBirth.Size = New Size(296, 23)
-        Me.dtpBirth.Format = DateTimePickerFormat.Custom
-        Me.dtpBirth.CustomFormat = "MM/dd/yyyy"
-        Me.dtpBirth.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.dtpBirth.Value = New Date(1995, 12, 30)
-        '
-        'lbl11
-        '
-        Me.lbl11.Name = "lbl11"
-        Me.lbl11.Location = New Point(26, 197)
-        Me.lbl11.Size = New Size(141, 22)
-        Me.lbl11.Text = "Start Date"
-        Me.lbl11.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl11.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl11.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl11.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl11.UseMnemonic = False
-        '
-        'dtpStart
-        '
-        Me.dtpStart.Name = "dtpStart"
-        Me.dtpStart.Location = New Point(168, 197)
-        Me.dtpStart.Size = New Size(296, 23)
-        Me.dtpStart.Format = DateTimePickerFormat.Custom
-        Me.dtpStart.CustomFormat = "MM/dd/yyyy"
-        Me.dtpStart.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.dtpStart.Value = New Date(2026, 12, 30)
-        '
-        'lbl12
-        '
-        Me.lbl12.Name = "lbl12"
-        Me.lbl12.Location = New Point(26, 228)
-        Me.lbl12.Size = New Size(141, 22)
-        Me.lbl12.Text = "Status"
-        Me.lbl12.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl12.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl12.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl12.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl12.UseMnemonic = False
-        '
-        'pnlStatus
-        '
-        Me.pnlStatus.Name = "pnlStatus"
-        Me.pnlStatus.Location = New Point(168, 227)
-        Me.pnlStatus.Size = New Size(296, 24)
-        Me.pnlStatus.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'cboStatus
-        '
-        Me.cboStatus.Name = "cboStatus"
-        Me.cboStatus.Location = New Point(4, 1)
-        Me.cboStatus.Size = New Size(289, 21)
-        Me.cboStatus.DropDownStyle = ComboBoxStyle.DropDownList
-        Me.cboStatus.FlatStyle = FlatStyle.Flat
-        Me.cboStatus.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.cboStatus.BackColor = Color.FromArgb(255, 255, 255)
-        Me.cboStatus.Items.AddRange(New Object() {"Active", "On Leave", "Inactive"})
-        '
-        'lbl13
-        '
-        Me.lbl13.Name = "lbl13"
-        Me.lbl13.Location = New Point(485, 45)
-        Me.lbl13.Size = New Size(141, 22)
-        Me.lbl13.Text = "Role"
-        Me.lbl13.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl13.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl13.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl13.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl13.UseMnemonic = False
-        '
-        'pnlRole
-        '
-        Me.pnlRole.Name = "pnlRole"
-        Me.pnlRole.Location = New Point(626, 44)
-        Me.pnlRole.Size = New Size(296, 24)
-        Me.pnlRole.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'cboRole
-        '
-        Me.cboRole.Name = "cboRole"
-        Me.cboRole.Location = New Point(4, 1)
-        Me.cboRole.Size = New Size(289, 21)
-        Me.cboRole.DropDownStyle = ComboBoxStyle.DropDownList
-        Me.cboRole.FlatStyle = FlatStyle.Flat
-        Me.cboRole.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.cboRole.BackColor = Color.FromArgb(255, 255, 255)
-        Me.cboRole.Items.AddRange(New Object() {"Mechanic", "Service Advisor", "Technician"})
-        '
-        'lbl14
-        '
-        Me.lbl14.Name = "lbl14"
-        Me.lbl14.Location = New Point(485, 75)
-        Me.lbl14.Size = New Size(141, 22)
-        Me.lbl14.Text = "Phone"
-        Me.lbl14.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl14.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl14.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl14.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl14.UseMnemonic = False
-        '
-        'pnlPhone
-        '
-        Me.pnlPhone.Name = "pnlPhone"
-        Me.pnlPhone.Location = New Point(626, 74)
-        Me.pnlPhone.Size = New Size(296, 24)
-        Me.pnlPhone.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtPhone
-        '
-        Me.txtPhone.Name = "txtPhone"
-        Me.txtPhone.Location = New Point(10, 2)
-        Me.txtPhone.Size = New Size(278, 20)
-        Me.txtPhone.BorderStyle = BorderStyle.None
-        Me.txtPhone.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtPhone.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtPhone.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtPhone.PlaceholderText = "+6012-XXXXXXX"
-        '
-        'lbl15
-        '
-        Me.lbl15.Name = "lbl15"
-        Me.lbl15.Location = New Point(485, 106)
-        Me.lbl15.Size = New Size(141, 22)
-        Me.lbl15.Text = "Email"
-        Me.lbl15.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl15.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl15.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl15.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl15.UseMnemonic = False
-        '
-        'pnlEmail
-        '
-        Me.pnlEmail.Name = "pnlEmail"
-        Me.pnlEmail.Location = New Point(626, 105)
-        Me.pnlEmail.Size = New Size(296, 24)
-        Me.pnlEmail.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtEmail
-        '
-        Me.txtEmail.Name = "txtEmail"
-        Me.txtEmail.Location = New Point(10, 2)
-        Me.txtEmail.Size = New Size(278, 20)
-        Me.txtEmail.BorderStyle = BorderStyle.None
-        Me.txtEmail.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtEmail.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtEmail.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtEmail.PlaceholderText = "name@example.com"
-        '
-        'lbl16
-        '
-        Me.lbl16.Name = "lbl16"
-        Me.lbl16.Location = New Point(485, 136)
-        Me.lbl16.Size = New Size(141, 22)
-        Me.lbl16.Text = "Address"
-        Me.lbl16.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl16.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl16.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl16.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl16.UseMnemonic = False
-        '
-        'pnlAddress
-        '
-        Me.pnlAddress.Name = "pnlAddress"
-        Me.pnlAddress.Location = New Point(626, 135)
-        Me.pnlAddress.Size = New Size(296, 24)
-        Me.pnlAddress.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtAddress
-        '
-        Me.txtAddress.Name = "txtAddress"
-        Me.txtAddress.Location = New Point(10, 2)
-        Me.txtAddress.Size = New Size(278, 20)
-        Me.txtAddress.BorderStyle = BorderStyle.None
-        Me.txtAddress.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtAddress.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtAddress.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtAddress.PlaceholderText = "Residential address"
-        '
-        'lbl17
-        '
-        Me.lbl17.Name = "lbl17"
-        Me.lbl17.Location = New Point(485, 167)
-        Me.lbl17.Size = New Size(141, 22)
-        Me.lbl17.Text = "KPI Target"
-        Me.lbl17.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl17.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl17.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl17.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl17.UseMnemonic = False
-        '
-        'pnlKpi
-        '
-        Me.pnlKpi.Name = "pnlKpi"
-        Me.pnlKpi.Location = New Point(626, 166)
-        Me.pnlKpi.Size = New Size(296, 24)
-        Me.pnlKpi.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtKpi
-        '
-        Me.txtKpi.Name = "txtKpi"
-        Me.txtKpi.Location = New Point(10, 2)
-        Me.txtKpi.Size = New Size(278, 20)
-        Me.txtKpi.BorderStyle = BorderStyle.None
-        Me.txtKpi.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtKpi.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtKpi.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtKpi.PlaceholderText = "e.g. 85%"
-        '
-        'lbl18
-        '
-        Me.lbl18.Name = "lbl18"
-        Me.lbl18.Location = New Point(485, 197)
-        Me.lbl18.Size = New Size(141, 22)
-        Me.lbl18.Text = "Department"
-        Me.lbl18.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl18.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl18.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl18.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl18.UseMnemonic = False
-        '
-        'pnlDepartment
-        '
-        Me.pnlDepartment.Name = "pnlDepartment"
-        Me.pnlDepartment.Location = New Point(626, 196)
-        Me.pnlDepartment.Size = New Size(296, 24)
-        Me.pnlDepartment.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'cboDepartment
-        '
-        Me.cboDepartment.Name = "cboDepartment"
-        Me.cboDepartment.Location = New Point(4, 1)
-        Me.cboDepartment.Size = New Size(289, 21)
-        Me.cboDepartment.DropDownStyle = ComboBoxStyle.DropDownList
-        Me.cboDepartment.FlatStyle = FlatStyle.Flat
-        Me.cboDepartment.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.cboDepartment.BackColor = Color.FromArgb(255, 255, 255)
-        Me.cboDepartment.Items.AddRange(New Object() {"Service & Repairs", "Front Office", "Electrical"})
-        '
-        'lbl19
-        '
-        Me.lbl19.Name = "lbl19"
-        Me.lbl19.Location = New Point(19, 264)
-        Me.lbl19.Size = New Size(170, 22)
-        Me.lbl19.Text = "Staff Authentication"
-        Me.lbl19.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Bold)
-        Me.lbl19.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl19.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl19.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl19.UseMnemonic = False
-        '
-        'line20
-        '
-        Me.line20.Name = "line20"
-        Me.line20.Location = New Point(194, 275)
-        Me.line20.Size = New Size(728, 1)
-        Me.line20.BackColor = Color.FromArgb(227, 230, 235)
-        '
-        'lbl21
-        '
-        Me.lbl21.Name = "lbl21"
-        Me.lbl21.Location = New Point(26, 293)
-        Me.lbl21.Size = New Size(141, 22)
-        Me.lbl21.Text = "Username"
-        Me.lbl21.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl21.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl21.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl21.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl21.UseMnemonic = False
-        '
-        'pnlUsername
-        '
-        Me.pnlUsername.Name = "pnlUsername"
-        Me.pnlUsername.Location = New Point(168, 292)
-        Me.pnlUsername.Size = New Size(296, 24)
-        Me.pnlUsername.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtUsername
-        '
-        Me.txtUsername.Name = "txtUsername"
-        Me.txtUsername.Location = New Point(10, 2)
-        Me.txtUsername.Size = New Size(278, 20)
-        Me.txtUsername.BorderStyle = BorderStyle.None
-        Me.txtUsername.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtUsername.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtUsername.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtUsername.PlaceholderText = "Enter login username"
-        '
-        'lbl22
-        '
-        Me.lbl22.Name = "lbl22"
-        Me.lbl22.Location = New Point(485, 293)
-        Me.lbl22.Size = New Size(141, 22)
-        Me.lbl22.Text = "Password"
-        Me.lbl22.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl22.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl22.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl22.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl22.UseMnemonic = False
-        '
-        'pnlPassword
-        '
-        Me.pnlPassword.Name = "pnlPassword"
-        Me.pnlPassword.Location = New Point(626, 292)
-        Me.pnlPassword.Size = New Size(296, 24)
-        Me.pnlPassword.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtPassword
-        '
-        Me.txtPassword.Name = "txtPassword"
-        Me.txtPassword.Location = New Point(10, 2)
-        Me.txtPassword.Size = New Size(252, 20)
-        Me.txtPassword.BorderStyle = BorderStyle.None
-        Me.txtPassword.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtPassword.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtPassword.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtPassword.Text = "password"
-        Me.txtPassword.UseSystemPasswordChar = True
-        '
-        'pic23
-        '
-        Me.pic23.Name = "pic23"
-        Me.pic23.Location = New Point(268, 4)
-        Me.pic23.Size = New Size(16, 16)
-        Me.pic23.SizeMode = PictureBoxSizeMode.Zoom
-        '
-        'lbl24
-        '
-        Me.lbl24.Name = "lbl24"
-        Me.lbl24.Location = New Point(19, 329)
-        Me.lbl24.Size = New Size(230, 22)
-        Me.lbl24.Text = "Staff Wage & Working Hours"
-        Me.lbl24.Font = New Font("Bahnschrift SemiCondensed", 12.00F, FontStyle.Bold)
-        Me.lbl24.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl24.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl24.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl24.UseMnemonic = False
-        '
-        'line25
-        '
-        Me.line25.Name = "line25"
-        Me.line25.Location = New Point(254, 340)
-        Me.line25.Size = New Size(668, 1)
-        Me.line25.BackColor = Color.FromArgb(227, 230, 235)
-        '
-        'lbl26
-        '
-        Me.lbl26.Name = "lbl26"
-        Me.lbl26.Location = New Point(26, 359)
-        Me.lbl26.Size = New Size(141, 22)
-        Me.lbl26.Text = "Start Hour"
-        Me.lbl26.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl26.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl26.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl26.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl26.UseMnemonic = False
-        '
-        'dtpStartHour
-        '
-        Me.dtpStartHour.Name = "dtpStartHour"
-        Me.dtpStartHour.Location = New Point(168, 358)
-        Me.dtpStartHour.Size = New Size(296, 23)
-        Me.dtpStartHour.Format = DateTimePickerFormat.Custom
-        Me.dtpStartHour.CustomFormat = "hh:mm tt"
-        Me.dtpStartHour.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.dtpStartHour.Value = New Date(2026, 12, 30, 9, 0, 0)
-        Me.dtpStartHour.ShowUpDown = True
-        '
-        'lbl27
-        '
-        Me.lbl27.Name = "lbl27"
-        Me.lbl27.Location = New Point(26, 389)
-        Me.lbl27.Size = New Size(141, 22)
-        Me.lbl27.Text = "End Hour"
-        Me.lbl27.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl27.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl27.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl27.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl27.UseMnemonic = False
-        '
-        'dtpEndHour
-        '
-        Me.dtpEndHour.Name = "dtpEndHour"
-        Me.dtpEndHour.Location = New Point(168, 388)
-        Me.dtpEndHour.Size = New Size(296, 23)
-        Me.dtpEndHour.Format = DateTimePickerFormat.Custom
-        Me.dtpEndHour.CustomFormat = "hh:mm tt"
-        Me.dtpEndHour.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.dtpEndHour.Value = New Date(2026, 12, 30, 18, 0, 0)
-        Me.dtpEndHour.ShowUpDown = True
-        '
-        'lbl28
-        '
-        Me.lbl28.Name = "lbl28"
-        Me.lbl28.Location = New Point(26, 420)
-        Me.lbl28.Size = New Size(141, 22)
-        Me.lbl28.Text = "Normal Shift Length"
-        Me.lbl28.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.lbl28.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl28.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl28.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl28.UseMnemonic = False
-        '
-        'pnlShift
-        '
-        Me.pnlShift.Name = "pnlShift"
-        Me.pnlShift.Location = New Point(168, 419)
-        Me.pnlShift.Size = New Size(296, 24)
-        Me.pnlShift.BackColor = Color.FromArgb(241, 243, 246)
-        '
-        'txtShift
-        '
-        Me.txtShift.Name = "txtShift"
-        Me.txtShift.Location = New Point(10, 2)
-        Me.txtShift.Size = New Size(278, 20)
-        Me.txtShift.BorderStyle = BorderStyle.None
-        Me.txtShift.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtShift.BackColor = Color.FromArgb(241, 243, 246)
-        Me.txtShift.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtShift.Text = "8 Hours"
-        Me.txtShift.ReadOnly = True
-        '
-        'lbl29
-        '
-        Me.lbl29.Name = "lbl29"
-        Me.lbl29.Location = New Point(485, 359)
-        Me.lbl29.Size = New Size(141, 22)
-        Me.lbl29.Text = "Normal Rate (RM/hr)"
-        Me.lbl29.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.lbl29.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl29.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl29.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl29.UseMnemonic = False
-        '
-        'pnlNormalRate
-        '
-        Me.pnlNormalRate.Name = "pnlNormalRate"
-        Me.pnlNormalRate.Location = New Point(626, 358)
-        Me.pnlNormalRate.Size = New Size(296, 24)
-        Me.pnlNormalRate.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtNormalRate
-        '
-        Me.txtNormalRate.Name = "txtNormalRate"
-        Me.txtNormalRate.Location = New Point(10, 2)
-        Me.txtNormalRate.Size = New Size(278, 20)
-        Me.txtNormalRate.BorderStyle = BorderStyle.None
-        Me.txtNormalRate.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtNormalRate.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtNormalRate.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtNormalRate.PlaceholderText = "e.g. 15.00"
-        '
-        'lbl30
-        '
-        Me.lbl30.Name = "lbl30"
-        Me.lbl30.Location = New Point(485, 389)
-        Me.lbl30.Size = New Size(141, 22)
-        Me.lbl30.Text = "Overtime Rate (RM/hr)"
-        Me.lbl30.Font = New Font("Bahnschrift SemiCondensed", 10.50F, FontStyle.Regular)
-        Me.lbl30.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.lbl30.BackColor = Color.FromArgb(255, 255, 255)
-        Me.lbl30.TextAlign = ContentAlignment.MiddleLeft
-        Me.lbl30.UseMnemonic = False
-        '
-        'pnlOvertimeRate
-        '
-        Me.pnlOvertimeRate.Name = "pnlOvertimeRate"
-        Me.pnlOvertimeRate.Location = New Point(626, 388)
-        Me.pnlOvertimeRate.Size = New Size(296, 24)
-        Me.pnlOvertimeRate.BackColor = Color.FromArgb(255, 255, 255)
-        '
-        'txtOvertimeRate
-        '
-        Me.txtOvertimeRate.Name = "txtOvertimeRate"
-        Me.txtOvertimeRate.Location = New Point(10, 2)
-        Me.txtOvertimeRate.Size = New Size(278, 20)
-        Me.txtOvertimeRate.BorderStyle = BorderStyle.None
-        Me.txtOvertimeRate.Font = New Font("Bahnschrift SemiCondensed", 11.25F, FontStyle.Regular)
-        Me.txtOvertimeRate.BackColor = Color.FromArgb(255, 255, 255)
-        Me.txtOvertimeRate.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.txtOvertimeRate.PlaceholderText = "e.g. 22.50"
-        '
-        'lineFoot
-        '
-        Me.lineFoot.Name = "lineFoot"
-        Me.lineFoot.Location = New Point(1, 448)
-        Me.lineFoot.Size = New Size(942, 1)
-        Me.lineFoot.BackColor = Color.FromArgb(227, 230, 235)
-        '
-        'btnCancel
-        '
-        Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Location = New Point(734, 462)
-        Me.btnCancel.Size = New Size(75, 37)
-        Me.btnCancel.Text = "Cancel"
-        Me.btnCancel.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Regular)
-        Me.btnCancel.BackColor = Color.FromArgb(223, 227, 235)
-        Me.btnCancel.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.btnCancel.FlatStyle = FlatStyle.Flat
-        Me.btnCancel.FlatAppearance.BorderSize = 0
-        Me.btnCancel.TextAlign = ContentAlignment.MiddleCenter
-        Me.btnCancel.UseMnemonic = False
-        Me.btnCancel.Cursor = Cursors.Hand
-        Me.btnCancel.UseVisualStyleBackColor = False
-        '
-        'btnSave
-        '
-        Me.btnSave.Name = "btnSave"
-        Me.btnSave.Location = New Point(824, 462)
-        Me.btnSave.Size = New Size(98, 37)
-        Me.btnSave.Text = "Save Staff"
-        Me.btnSave.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
-        Me.btnSave.BackColor = Color.FromArgb(253, 185, 39)
-        Me.btnSave.ForeColor = Color.FromArgb(27, 36, 48)
-        Me.btnSave.FlatStyle = FlatStyle.Flat
-        Me.btnSave.FlatAppearance.BorderSize = 0
-        Me.btnSave.TextAlign = ContentAlignment.MiddleCenter
-        Me.btnSave.UseMnemonic = False
-        Me.btnSave.Cursor = Cursors.Hand
-        Me.btnSave.UseVisualStyleBackColor = False
-        Me.Controls.Add(Me.pnlSidebar)
-        Me.Controls.Add(Me.lblTitle)
-        Me.Controls.Add(Me.lblSubtitle)
-        Me.Controls.Add(Me.pnlForm)
-        Me.pnlSidebar.Controls.Add(Me.picLogo)
-        Me.pnlSidebar.Controls.Add(Me.lbl1)
-        Me.pnlSidebar.Controls.Add(Me.lbl2)
-        Me.pnlSidebar.Controls.Add(Me.lbl3)
-        Me.pnlSidebar.Controls.Add(Me.btnDashboard)
-        Me.pnlSidebar.Controls.Add(Me.btnJob)
-        Me.pnlSidebar.Controls.Add(Me.btnStock)
-        Me.pnlSidebar.Controls.Add(Me.btnFinance)
-        Me.pnlSidebar.Controls.Add(Me.btnTracker)
-        Me.pnlSidebar.Controls.Add(Me.btnLogout)
-        Me.pnlForm.Controls.Add(Me.lbl4)
-        Me.pnlForm.Controls.Add(Me.line5)
-        Me.pnlForm.Controls.Add(Me.lbl6)
-        Me.pnlForm.Controls.Add(Me.pnlEmployeeId)
-        Me.pnlForm.Controls.Add(Me.lbl7)
-        Me.pnlForm.Controls.Add(Me.pnlFirstName)
-        Me.pnlForm.Controls.Add(Me.lbl8)
-        Me.pnlForm.Controls.Add(Me.pnlLastName)
-        Me.pnlForm.Controls.Add(Me.lbl9)
-        Me.pnlForm.Controls.Add(Me.pnlIC)
-        Me.pnlForm.Controls.Add(Me.lbl10)
-        Me.pnlForm.Controls.Add(Me.dtpBirth)
-        Me.pnlForm.Controls.Add(Me.lbl11)
-        Me.pnlForm.Controls.Add(Me.dtpStart)
-        Me.pnlForm.Controls.Add(Me.lbl12)
-        Me.pnlForm.Controls.Add(Me.pnlStatus)
-        Me.pnlForm.Controls.Add(Me.lbl13)
-        Me.pnlForm.Controls.Add(Me.pnlRole)
-        Me.pnlForm.Controls.Add(Me.lbl14)
-        Me.pnlForm.Controls.Add(Me.pnlPhone)
-        Me.pnlForm.Controls.Add(Me.lbl15)
-        Me.pnlForm.Controls.Add(Me.pnlEmail)
-        Me.pnlForm.Controls.Add(Me.lbl16)
-        Me.pnlForm.Controls.Add(Me.pnlAddress)
-        Me.pnlForm.Controls.Add(Me.lbl17)
-        Me.pnlForm.Controls.Add(Me.pnlKpi)
-        Me.pnlForm.Controls.Add(Me.lbl18)
-        Me.pnlForm.Controls.Add(Me.pnlDepartment)
-        Me.pnlForm.Controls.Add(Me.lbl19)
-        Me.pnlForm.Controls.Add(Me.line20)
-        Me.pnlForm.Controls.Add(Me.lbl21)
-        Me.pnlForm.Controls.Add(Me.pnlUsername)
-        Me.pnlForm.Controls.Add(Me.lbl22)
-        Me.pnlForm.Controls.Add(Me.pnlPassword)
-        Me.pnlForm.Controls.Add(Me.lbl24)
-        Me.pnlForm.Controls.Add(Me.line25)
-        Me.pnlForm.Controls.Add(Me.lbl26)
-        Me.pnlForm.Controls.Add(Me.dtpStartHour)
-        Me.pnlForm.Controls.Add(Me.lbl27)
-        Me.pnlForm.Controls.Add(Me.dtpEndHour)
-        Me.pnlForm.Controls.Add(Me.lbl28)
-        Me.pnlForm.Controls.Add(Me.pnlShift)
-        Me.pnlForm.Controls.Add(Me.lbl29)
-        Me.pnlForm.Controls.Add(Me.pnlNormalRate)
-        Me.pnlForm.Controls.Add(Me.lbl30)
-        Me.pnlForm.Controls.Add(Me.pnlOvertimeRate)
-        Me.pnlForm.Controls.Add(Me.lineFoot)
-        Me.pnlForm.Controls.Add(Me.btnCancel)
-        Me.pnlForm.Controls.Add(Me.btnSave)
-        Me.pnlEmployeeId.Controls.Add(Me.txtEmployeeId)
-        Me.pnlFirstName.Controls.Add(Me.txtFirstName)
-        Me.pnlLastName.Controls.Add(Me.txtLastName)
-        Me.pnlIC.Controls.Add(Me.txtIC)
-        Me.pnlStatus.Controls.Add(Me.cboStatus)
-        Me.pnlRole.Controls.Add(Me.cboRole)
-        Me.pnlPhone.Controls.Add(Me.txtPhone)
-        Me.pnlEmail.Controls.Add(Me.txtEmail)
-        Me.pnlAddress.Controls.Add(Me.txtAddress)
-        Me.pnlKpi.Controls.Add(Me.txtKpi)
-        Me.pnlDepartment.Controls.Add(Me.cboDepartment)
-        Me.pnlUsername.Controls.Add(Me.txtUsername)
-        Me.pnlPassword.Controls.Add(Me.txtPassword)
-        Me.pnlPassword.Controls.Add(Me.pic23)
-        Me.pnlShift.Controls.Add(Me.txtShift)
-        Me.pnlNormalRate.Controls.Add(Me.txtNormalRate)
-        Me.pnlOvertimeRate.Controls.Add(Me.txtOvertimeRate)
-        '
-        'AddStaffForm
-        '
-        Me.AutoScaleDimensions = New SizeF(96.0F, 96.0F)
-        Me.AutoScaleMode = AutoScaleMode.Dpi
-        Me.BackColor = Color.FromArgb(248, 249, 251)
-        Me.ClientSize = New Size(1244, 620)
-        Me.FormBorderStyle = FormBorderStyle.FixedSingle
-        Me.MaximizeBox = False
-        Me.Name = "AddStaffForm"
-        Me.StartPosition = FormStartPosition.CenterScreen
-        Me.Text = "Tangga Terbang Workshop Sdn. Bhd. - Add New Staff"
-        Me.ResumeLayout(False)
+        pnlSidebar = New Panel()
+        picLogo = New PictureBox()
+        lbl1 = New Label()
+        lbl2 = New Label()
+        lbl3 = New Label()
+        btnDashboard = New Button()
+        btnJob = New Button()
+        btnStock = New Button()
+        btnFinance = New Button()
+        btnTracker = New Button()
+        btnLogout = New Button()
+        lblTitle = New Label()
+        lblSubtitle = New Label()
+        pnlForm = New Panel()
+        lbl4 = New Label()
+        line5 = New Panel()
+        lbl6 = New Label()
+        pnlEmployeeId = New Panel()
+        txtEmployeeId = New TextBox()
+        lbl7 = New Label()
+        pnlFirstName = New Panel()
+        txtFirstName = New TextBox()
+        lbl8 = New Label()
+        pnlLastName = New Panel()
+        txtLastName = New TextBox()
+        lbl9 = New Label()
+        pnlIC = New Panel()
+        txtIC = New TextBox()
+        lbl10 = New Label()
+        dtpBirth = New DateTimePicker()
+        lbl11 = New Label()
+        dtpStart = New DateTimePicker()
+        lbl12 = New Label()
+        pnlStatus = New Panel()
+        cboStatus = New ComboBox()
+        lbl13 = New Label()
+        pnlRole = New Panel()
+        cboRole = New ComboBox()
+        lbl14 = New Label()
+        pnlPhone = New Panel()
+        txtPhone = New TextBox()
+        lbl15 = New Label()
+        pnlEmail = New Panel()
+        txtEmail = New TextBox()
+        lbl16 = New Label()
+        pnlAddress = New Panel()
+        txtAddress = New TextBox()
+        lbl17 = New Label()
+        pnlKpi = New Panel()
+        txtKpi = New TextBox()
+        lbl18 = New Label()
+        pnlDepartment = New Panel()
+        cboDepartment = New ComboBox()
+        lbl19 = New Label()
+        line20 = New Panel()
+        lbl21 = New Label()
+        pnlUsername = New Panel()
+        txtUsername = New TextBox()
+        lbl22 = New Label()
+        pnlPassword = New Panel()
+        txtPassword = New TextBox()
+        pic23 = New PictureBox()
+        lbl24 = New Label()
+        line25 = New Panel()
+        lbl26 = New Label()
+        dtpStartHour = New DateTimePicker()
+        lbl27 = New Label()
+        dtpEndHour = New DateTimePicker()
+        lbl28 = New Label()
+        pnlShift = New Panel()
+        txtShift = New TextBox()
+        lbl29 = New Label()
+        pnlNormalRate = New Panel()
+        txtNormalRate = New TextBox()
+        lbl30 = New Label()
+        pnlOvertimeRate = New Panel()
+        txtOvertimeRate = New TextBox()
+        lineFoot = New Panel()
+        btnCancel = New Button()
+        btnSave = New Button()
+        pnlSidebar.SuspendLayout()
+        CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
+        pnlForm.SuspendLayout()
+        pnlEmployeeId.SuspendLayout()
+        pnlFirstName.SuspendLayout()
+        pnlLastName.SuspendLayout()
+        pnlIC.SuspendLayout()
+        pnlStatus.SuspendLayout()
+        pnlRole.SuspendLayout()
+        pnlPhone.SuspendLayout()
+        pnlEmail.SuspendLayout()
+        pnlAddress.SuspendLayout()
+        pnlKpi.SuspendLayout()
+        pnlDepartment.SuspendLayout()
+        pnlUsername.SuspendLayout()
+        pnlPassword.SuspendLayout()
+        CType(pic23, ComponentModel.ISupportInitialize).BeginInit()
+        pnlShift.SuspendLayout()
+        pnlNormalRate.SuspendLayout()
+        pnlOvertimeRate.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' pnlSidebar
+        ' 
+        pnlSidebar.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        pnlSidebar.Controls.Add(picLogo)
+        pnlSidebar.Controls.Add(lbl1)
+        pnlSidebar.Controls.Add(lbl2)
+        pnlSidebar.Controls.Add(lbl3)
+        pnlSidebar.Controls.Add(btnDashboard)
+        pnlSidebar.Controls.Add(btnJob)
+        pnlSidebar.Controls.Add(btnStock)
+        pnlSidebar.Controls.Add(btnFinance)
+        pnlSidebar.Controls.Add(btnTracker)
+        pnlSidebar.Controls.Add(btnLogout)
+        pnlSidebar.Location = New Point(0, 0)
+        pnlSidebar.Name = "pnlSidebar"
+        pnlSidebar.Size = New Size(242, 620)
+        pnlSidebar.TabIndex = 0
+        ' 
+        ' picLogo
+        ' 
+        picLogo.Location = New Point(23, 38)
+        picLogo.Name = "picLogo"
+        picLogo.Size = New Size(78, 58)
+        picLogo.SizeMode = PictureBoxSizeMode.Zoom
+        picLogo.TabIndex = 0
+        picLogo.TabStop = False
+        ' 
+        ' lbl1
+        ' 
+        lbl1.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl1.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl1.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl1.Location = New Point(104, 35)
+        lbl1.Name = "lbl1"
+        lbl1.Size = New Size(138, 22)
+        lbl1.TabIndex = 1
+        lbl1.Text = "Tangga Terbang"
+        lbl1.TextAlign = ContentAlignment.MiddleLeft
+        lbl1.UseMnemonic = False
+        ' 
+        ' lbl2
+        ' 
+        lbl2.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl2.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl2.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl2.Location = New Point(104, 56)
+        lbl2.Name = "lbl2"
+        lbl2.Size = New Size(138, 22)
+        lbl2.TabIndex = 2
+        lbl2.Text = "Workshop"
+        lbl2.TextAlign = ContentAlignment.MiddleLeft
+        lbl2.UseMnemonic = False
+        ' 
+        ' lbl3
+        ' 
+        lbl3.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl3.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        lbl3.ForeColor = Color.FromArgb(CByte(154), CByte(163), CByte(178))
+        lbl3.Location = New Point(104, 80)
+        lbl3.Name = "lbl3"
+        lbl3.Size = New Size(138, 20)
+        lbl3.TabIndex = 3
+        lbl3.Text = "Sdn. Bhd."
+        lbl3.TextAlign = ContentAlignment.MiddleLeft
+        lbl3.UseMnemonic = False
+        ' 
+        ' btnDashboard
+        ' 
+        btnDashboard.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnDashboard.Cursor = Cursors.Hand
+        btnDashboard.FlatAppearance.BorderSize = 0
+        btnDashboard.FlatStyle = FlatStyle.Flat
+        btnDashboard.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnDashboard.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnDashboard.Location = New Point(20, 137)
+        btnDashboard.Name = "btnDashboard"
+        btnDashboard.Size = New Size(202, 49)
+        btnDashboard.TabIndex = 4
+        btnDashboard.Text = "Dashboard"
+        btnDashboard.TextAlign = ContentAlignment.MiddleLeft
+        btnDashboard.UseMnemonic = False
+        btnDashboard.UseVisualStyleBackColor = False
+        ' 
+        ' btnJob
+        ' 
+        btnJob.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnJob.Cursor = Cursors.Hand
+        btnJob.FlatAppearance.BorderSize = 0
+        btnJob.FlatStyle = FlatStyle.Flat
+        btnJob.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnJob.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnJob.Location = New Point(20, 196)
+        btnJob.Name = "btnJob"
+        btnJob.Size = New Size(202, 49)
+        btnJob.TabIndex = 5
+        btnJob.Text = "Job"
+        btnJob.TextAlign = ContentAlignment.MiddleLeft
+        btnJob.UseMnemonic = False
+        btnJob.UseVisualStyleBackColor = False
+        ' 
+        ' btnStock
+        ' 
+        btnStock.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnStock.Cursor = Cursors.Hand
+        btnStock.FlatAppearance.BorderSize = 0
+        btnStock.FlatStyle = FlatStyle.Flat
+        btnStock.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnStock.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnStock.Location = New Point(20, 255)
+        btnStock.Name = "btnStock"
+        btnStock.Size = New Size(202, 49)
+        btnStock.TabIndex = 6
+        btnStock.Text = "Stock"
+        btnStock.TextAlign = ContentAlignment.MiddleLeft
+        btnStock.UseMnemonic = False
+        btnStock.UseVisualStyleBackColor = False
+        ' 
+        ' btnFinance
+        ' 
+        btnFinance.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnFinance.Cursor = Cursors.Hand
+        btnFinance.FlatAppearance.BorderSize = 0
+        btnFinance.FlatStyle = FlatStyle.Flat
+        btnFinance.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnFinance.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnFinance.Location = New Point(20, 314)
+        btnFinance.Name = "btnFinance"
+        btnFinance.Size = New Size(202, 49)
+        btnFinance.TabIndex = 7
+        btnFinance.Text = "Finance Report"
+        btnFinance.TextAlign = ContentAlignment.MiddleLeft
+        btnFinance.UseMnemonic = False
+        btnFinance.UseVisualStyleBackColor = False
+        ' 
+        ' btnTracker
+        ' 
+        btnTracker.BackColor = Color.FromArgb(CByte(253), CByte(185), CByte(39))
+        btnTracker.Cursor = Cursors.Hand
+        btnTracker.FlatAppearance.BorderSize = 0
+        btnTracker.FlatStyle = FlatStyle.Flat
+        btnTracker.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
+        btnTracker.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnTracker.Location = New Point(20, 373)
+        btnTracker.Name = "btnTracker"
+        btnTracker.Size = New Size(202, 49)
+        btnTracker.TabIndex = 8
+        btnTracker.Text = "Work Tracker"
+        btnTracker.TextAlign = ContentAlignment.MiddleLeft
+        btnTracker.UseMnemonic = False
+        btnTracker.UseVisualStyleBackColor = False
+        ' 
+        ' btnLogout
+        ' 
+        btnLogout.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnLogout.Cursor = Cursors.Hand
+        btnLogout.FlatAppearance.BorderSize = 0
+        btnLogout.FlatStyle = FlatStyle.Flat
+        btnLogout.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnLogout.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnLogout.Location = New Point(20, 550)
+        btnLogout.Name = "btnLogout"
+        btnLogout.Size = New Size(202, 49)
+        btnLogout.TabIndex = 9
+        btnLogout.Text = "Log Out"
+        btnLogout.TextAlign = ContentAlignment.MiddleLeft
+        btnLogout.UseMnemonic = False
+        btnLogout.UseVisualStyleBackColor = False
+        ' 
+        ' lblTitle
+        ' 
+        lblTitle.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        lblTitle.Font = New Font("Bahnschrift SemiCondensed", 22.5F, FontStyle.Bold)
+        lblTitle.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lblTitle.Location = New Point(267, 32)
+        lblTitle.Name = "lblTitle"
+        lblTitle.Size = New Size(472, 40)
+        lblTitle.TabIndex = 1
+        lblTitle.Text = "Add New Staff"
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft
+        lblTitle.UseMnemonic = False
+        ' 
+        ' lblSubtitle
+        ' 
+        lblSubtitle.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        lblSubtitle.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        lblSubtitle.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
+        lblSubtitle.Location = New Point(269, 72)
+        lblSubtitle.Name = "lblSubtitle"
+        lblSubtitle.Size = New Size(450, 22)
+        lblSubtitle.TabIndex = 2
+        lblSubtitle.Text = "Create a new employee profile and record staff details"
+        lblSubtitle.TextAlign = ContentAlignment.MiddleLeft
+        lblSubtitle.UseMnemonic = False
+        ' 
+        ' pnlForm
+        ' 
+        pnlForm.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlForm.Controls.Add(lbl4)
+        pnlForm.Controls.Add(line5)
+        pnlForm.Controls.Add(lbl6)
+        pnlForm.Controls.Add(pnlEmployeeId)
+        pnlForm.Controls.Add(lbl7)
+        pnlForm.Controls.Add(pnlFirstName)
+        pnlForm.Controls.Add(lbl8)
+        pnlForm.Controls.Add(pnlLastName)
+        pnlForm.Controls.Add(lbl9)
+        pnlForm.Controls.Add(pnlIC)
+        pnlForm.Controls.Add(lbl10)
+        pnlForm.Controls.Add(dtpBirth)
+        pnlForm.Controls.Add(lbl11)
+        pnlForm.Controls.Add(dtpStart)
+        pnlForm.Controls.Add(lbl12)
+        pnlForm.Controls.Add(pnlStatus)
+        pnlForm.Controls.Add(lbl13)
+        pnlForm.Controls.Add(pnlRole)
+        pnlForm.Controls.Add(lbl14)
+        pnlForm.Controls.Add(pnlPhone)
+        pnlForm.Controls.Add(lbl15)
+        pnlForm.Controls.Add(pnlEmail)
+        pnlForm.Controls.Add(lbl16)
+        pnlForm.Controls.Add(pnlAddress)
+        pnlForm.Controls.Add(lbl17)
+        pnlForm.Controls.Add(pnlKpi)
+        pnlForm.Controls.Add(lbl18)
+        pnlForm.Controls.Add(pnlDepartment)
+        pnlForm.Controls.Add(lbl19)
+        pnlForm.Controls.Add(line20)
+        pnlForm.Controls.Add(lbl21)
+        pnlForm.Controls.Add(pnlUsername)
+        pnlForm.Controls.Add(lbl22)
+        pnlForm.Controls.Add(pnlPassword)
+        pnlForm.Controls.Add(lbl24)
+        pnlForm.Controls.Add(line25)
+        pnlForm.Controls.Add(lbl26)
+        pnlForm.Controls.Add(dtpStartHour)
+        pnlForm.Controls.Add(lbl27)
+        pnlForm.Controls.Add(dtpEndHour)
+        pnlForm.Controls.Add(lbl28)
+        pnlForm.Controls.Add(pnlShift)
+        pnlForm.Controls.Add(lbl29)
+        pnlForm.Controls.Add(pnlNormalRate)
+        pnlForm.Controls.Add(lbl30)
+        pnlForm.Controls.Add(pnlOvertimeRate)
+        pnlForm.Controls.Add(lineFoot)
+        pnlForm.Controls.Add(btnCancel)
+        pnlForm.Controls.Add(btnSave)
+        pnlForm.Location = New Point(271, 108)
+        pnlForm.Name = "pnlForm"
+        pnlForm.Size = New Size(944, 511)
+        pnlForm.TabIndex = 3
+        ' 
+        ' lbl4
+        ' 
+        lbl4.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl4.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl4.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl4.Location = New Point(19, 16)
+        lbl4.Name = "lbl4"
+        lbl4.Size = New Size(150, 22)
+        lbl4.TabIndex = 0
+        lbl4.Text = "Staff Information"
+        lbl4.TextAlign = ContentAlignment.MiddleLeft
+        lbl4.UseMnemonic = False
+        ' 
+        ' line5
+        ' 
+        line5.BackColor = Color.FromArgb(CByte(227), CByte(230), CByte(235))
+        line5.Location = New Point(174, 27)
+        line5.Name = "line5"
+        line5.Size = New Size(748, 1)
+        line5.TabIndex = 1
+        ' 
+        ' lbl6
+        ' 
+        lbl6.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl6.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl6.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl6.Location = New Point(26, 45)
+        lbl6.Name = "lbl6"
+        lbl6.Size = New Size(141, 22)
+        lbl6.TabIndex = 2
+        lbl6.Text = "Employee ID"
+        lbl6.TextAlign = ContentAlignment.MiddleLeft
+        lbl6.UseMnemonic = False
+        ' 
+        ' pnlEmployeeId
+        ' 
+        pnlEmployeeId.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlEmployeeId.Controls.Add(txtEmployeeId)
+        pnlEmployeeId.Location = New Point(168, 44)
+        pnlEmployeeId.Name = "pnlEmployeeId"
+        pnlEmployeeId.Size = New Size(296, 24)
+        pnlEmployeeId.TabIndex = 3
+        ' 
+        ' txtEmployeeId
+        ' 
+        txtEmployeeId.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtEmployeeId.BorderStyle = BorderStyle.None
+        txtEmployeeId.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtEmployeeId.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtEmployeeId.Location = New Point(10, 2)
+        txtEmployeeId.Name = "txtEmployeeId"
+        txtEmployeeId.PlaceholderText = "e.g. ST-0062"
+        txtEmployeeId.Size = New Size(278, 19)
+        txtEmployeeId.TabIndex = 0
+        ' 
+        ' lbl7
+        ' 
+        lbl7.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl7.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl7.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl7.Location = New Point(26, 75)
+        lbl7.Name = "lbl7"
+        lbl7.Size = New Size(141, 22)
+        lbl7.TabIndex = 4
+        lbl7.Text = "First Name"
+        lbl7.TextAlign = ContentAlignment.MiddleLeft
+        lbl7.UseMnemonic = False
+        ' 
+        ' pnlFirstName
+        ' 
+        pnlFirstName.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlFirstName.Controls.Add(txtFirstName)
+        pnlFirstName.Location = New Point(168, 74)
+        pnlFirstName.Name = "pnlFirstName"
+        pnlFirstName.Size = New Size(296, 24)
+        pnlFirstName.TabIndex = 5
+        ' 
+        ' txtFirstName
+        ' 
+        txtFirstName.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtFirstName.BorderStyle = BorderStyle.None
+        txtFirstName.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtFirstName.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtFirstName.Location = New Point(10, 2)
+        txtFirstName.Name = "txtFirstName"
+        txtFirstName.PlaceholderText = "Enter first name"
+        txtFirstName.Size = New Size(278, 19)
+        txtFirstName.TabIndex = 0
+        ' 
+        ' lbl8
+        ' 
+        lbl8.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl8.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl8.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl8.Location = New Point(26, 106)
+        lbl8.Name = "lbl8"
+        lbl8.Size = New Size(141, 22)
+        lbl8.TabIndex = 6
+        lbl8.Text = "Last Name"
+        lbl8.TextAlign = ContentAlignment.MiddleLeft
+        lbl8.UseMnemonic = False
+        ' 
+        ' pnlLastName
+        ' 
+        pnlLastName.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlLastName.Controls.Add(txtLastName)
+        pnlLastName.Location = New Point(168, 105)
+        pnlLastName.Name = "pnlLastName"
+        pnlLastName.Size = New Size(296, 24)
+        pnlLastName.TabIndex = 7
+        ' 
+        ' txtLastName
+        ' 
+        txtLastName.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtLastName.BorderStyle = BorderStyle.None
+        txtLastName.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtLastName.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtLastName.Location = New Point(10, 2)
+        txtLastName.Name = "txtLastName"
+        txtLastName.PlaceholderText = "Enter last name"
+        txtLastName.Size = New Size(278, 19)
+        txtLastName.TabIndex = 0
+        ' 
+        ' lbl9
+        ' 
+        lbl9.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl9.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl9.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl9.Location = New Point(26, 136)
+        lbl9.Name = "lbl9"
+        lbl9.Size = New Size(141, 22)
+        lbl9.TabIndex = 8
+        lbl9.Text = "IC Number"
+        lbl9.TextAlign = ContentAlignment.MiddleLeft
+        lbl9.UseMnemonic = False
+        ' 
+        ' pnlIC
+        ' 
+        pnlIC.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlIC.Controls.Add(txtIC)
+        pnlIC.Location = New Point(168, 135)
+        pnlIC.Name = "pnlIC"
+        pnlIC.Size = New Size(296, 24)
+        pnlIC.TabIndex = 9
+        ' 
+        ' txtIC
+        ' 
+        txtIC.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtIC.BorderStyle = BorderStyle.None
+        txtIC.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtIC.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtIC.Location = New Point(10, 2)
+        txtIC.Name = "txtIC"
+        txtIC.PlaceholderText = "e.g. 950101-11-5432"
+        txtIC.Size = New Size(278, 19)
+        txtIC.TabIndex = 0
+        ' 
+        ' lbl10
+        ' 
+        lbl10.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl10.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl10.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl10.Location = New Point(26, 167)
+        lbl10.Name = "lbl10"
+        lbl10.Size = New Size(141, 22)
+        lbl10.TabIndex = 10
+        lbl10.Text = "Date Of Birth"
+        lbl10.TextAlign = ContentAlignment.MiddleLeft
+        lbl10.UseMnemonic = False
+        ' 
+        ' dtpBirth
+        ' 
+        dtpBirth.CustomFormat = "MM/dd/yyyy"
+        dtpBirth.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        dtpBirth.Format = DateTimePickerFormat.Custom
+        dtpBirth.Location = New Point(168, 167)
+        dtpBirth.Name = "dtpBirth"
+        dtpBirth.Size = New Size(296, 26)
+        dtpBirth.TabIndex = 11
+        dtpBirth.Value = New Date(1995, 12, 30, 0, 0, 0, 0)
+        ' 
+        ' lbl11
+        ' 
+        lbl11.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl11.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl11.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl11.Location = New Point(26, 197)
+        lbl11.Name = "lbl11"
+        lbl11.Size = New Size(141, 22)
+        lbl11.TabIndex = 12
+        lbl11.Text = "Start Date"
+        lbl11.TextAlign = ContentAlignment.MiddleLeft
+        lbl11.UseMnemonic = False
+        ' 
+        ' dtpStart
+        ' 
+        dtpStart.CustomFormat = "MM/dd/yyyy"
+        dtpStart.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        dtpStart.Format = DateTimePickerFormat.Custom
+        dtpStart.Location = New Point(168, 197)
+        dtpStart.Name = "dtpStart"
+        dtpStart.Size = New Size(296, 26)
+        dtpStart.TabIndex = 13
+        dtpStart.Value = New Date(2026, 12, 30, 0, 0, 0, 0)
+        ' 
+        ' lbl12
+        ' 
+        lbl12.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl12.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl12.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl12.Location = New Point(26, 228)
+        lbl12.Name = "lbl12"
+        lbl12.Size = New Size(141, 22)
+        lbl12.TabIndex = 14
+        lbl12.Text = "Status"
+        lbl12.TextAlign = ContentAlignment.MiddleLeft
+        lbl12.UseMnemonic = False
+        ' 
+        ' pnlStatus
+        ' 
+        pnlStatus.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlStatus.Controls.Add(cboStatus)
+        pnlStatus.Location = New Point(168, 227)
+        pnlStatus.Name = "pnlStatus"
+        pnlStatus.Size = New Size(296, 28)
+        pnlStatus.TabIndex = 15
+        ' 
+        ' cboStatus
+        ' 
+        cboStatus.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        cboStatus.DropDownStyle = ComboBoxStyle.DropDownList
+        cboStatus.FlatStyle = FlatStyle.Flat
+        cboStatus.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        cboStatus.Items.AddRange(New Object() {"Active", "On Leave", "Inactive"})
+        cboStatus.Location = New Point(4, 1)
+        cboStatus.Name = "cboStatus"
+        cboStatus.Size = New Size(289, 25)
+        cboStatus.TabIndex = 0
+        ' 
+        ' lbl13
+        ' 
+        lbl13.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl13.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl13.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl13.Location = New Point(485, 45)
+        lbl13.Name = "lbl13"
+        lbl13.Size = New Size(141, 22)
+        lbl13.TabIndex = 16
+        lbl13.Text = "Role"
+        lbl13.TextAlign = ContentAlignment.MiddleLeft
+        lbl13.UseMnemonic = False
+        ' 
+        ' pnlRole
+        ' 
+        pnlRole.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlRole.Controls.Add(cboRole)
+        pnlRole.Location = New Point(626, 44)
+        pnlRole.Name = "pnlRole"
+        pnlRole.Size = New Size(296, 28)
+        pnlRole.TabIndex = 17
+        ' 
+        ' cboRole
+        ' 
+        cboRole.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        cboRole.DropDownStyle = ComboBoxStyle.DropDownList
+        cboRole.FlatStyle = FlatStyle.Flat
+        cboRole.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        cboRole.Items.AddRange(New Object() {"Mechanic", "Service Advisor", "Technician"})
+        cboRole.Location = New Point(10, 1)
+        cboRole.Name = "cboRole"
+        cboRole.Size = New Size(283, 25)
+        cboRole.TabIndex = 0
+        ' 
+        ' lbl14
+        ' 
+        lbl14.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl14.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl14.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl14.Location = New Point(485, 75)
+        lbl14.Name = "lbl14"
+        lbl14.Size = New Size(141, 22)
+        lbl14.TabIndex = 18
+        lbl14.Text = "Phone"
+        lbl14.TextAlign = ContentAlignment.MiddleLeft
+        lbl14.UseMnemonic = False
+        ' 
+        ' pnlPhone
+        ' 
+        pnlPhone.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlPhone.Controls.Add(txtPhone)
+        pnlPhone.Location = New Point(626, 76)
+        pnlPhone.Name = "pnlPhone"
+        pnlPhone.Size = New Size(296, 24)
+        pnlPhone.TabIndex = 19
+        ' 
+        ' txtPhone
+        ' 
+        txtPhone.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtPhone.BorderStyle = BorderStyle.None
+        txtPhone.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtPhone.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtPhone.Location = New Point(10, 2)
+        txtPhone.Name = "txtPhone"
+        txtPhone.PlaceholderText = "+6012-XXXXXXX"
+        txtPhone.Size = New Size(278, 19)
+        txtPhone.TabIndex = 0
+        ' 
+        ' lbl15
+        ' 
+        lbl15.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl15.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl15.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl15.Location = New Point(485, 106)
+        lbl15.Name = "lbl15"
+        lbl15.Size = New Size(141, 22)
+        lbl15.TabIndex = 20
+        lbl15.Text = "Email"
+        lbl15.TextAlign = ContentAlignment.MiddleLeft
+        lbl15.UseMnemonic = False
+        ' 
+        ' pnlEmail
+        ' 
+        pnlEmail.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlEmail.Controls.Add(txtEmail)
+        pnlEmail.Location = New Point(626, 106)
+        pnlEmail.Name = "pnlEmail"
+        pnlEmail.Size = New Size(296, 24)
+        pnlEmail.TabIndex = 21
+        ' 
+        ' txtEmail
+        ' 
+        txtEmail.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtEmail.BorderStyle = BorderStyle.None
+        txtEmail.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtEmail.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtEmail.Location = New Point(10, 2)
+        txtEmail.Name = "txtEmail"
+        txtEmail.PlaceholderText = "name@example.com"
+        txtEmail.Size = New Size(278, 19)
+        txtEmail.TabIndex = 0
+        ' 
+        ' lbl16
+        ' 
+        lbl16.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl16.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl16.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl16.Location = New Point(485, 136)
+        lbl16.Name = "lbl16"
+        lbl16.Size = New Size(141, 22)
+        lbl16.TabIndex = 22
+        lbl16.Text = "Address"
+        lbl16.TextAlign = ContentAlignment.MiddleLeft
+        lbl16.UseMnemonic = False
+        ' 
+        ' pnlAddress
+        ' 
+        pnlAddress.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlAddress.Controls.Add(txtAddress)
+        pnlAddress.Location = New Point(626, 136)
+        pnlAddress.Name = "pnlAddress"
+        pnlAddress.Size = New Size(296, 24)
+        pnlAddress.TabIndex = 23
+        ' 
+        ' txtAddress
+        ' 
+        txtAddress.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtAddress.BorderStyle = BorderStyle.None
+        txtAddress.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtAddress.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtAddress.Location = New Point(10, 2)
+        txtAddress.Name = "txtAddress"
+        txtAddress.PlaceholderText = "Residential address"
+        txtAddress.Size = New Size(278, 19)
+        txtAddress.TabIndex = 0
+        ' 
+        ' lbl17
+        ' 
+        lbl17.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl17.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl17.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl17.Location = New Point(485, 167)
+        lbl17.Name = "lbl17"
+        lbl17.Size = New Size(141, 22)
+        lbl17.TabIndex = 24
+        lbl17.Text = "KPI Target"
+        lbl17.TextAlign = ContentAlignment.MiddleLeft
+        lbl17.UseMnemonic = False
+        ' 
+        ' pnlKpi
+        ' 
+        pnlKpi.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlKpi.Controls.Add(txtKpi)
+        pnlKpi.Location = New Point(626, 167)
+        pnlKpi.Name = "pnlKpi"
+        pnlKpi.Size = New Size(296, 24)
+        pnlKpi.TabIndex = 25
+        ' 
+        ' txtKpi
+        ' 
+        txtKpi.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtKpi.BorderStyle = BorderStyle.None
+        txtKpi.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtKpi.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtKpi.Location = New Point(10, 2)
+        txtKpi.Name = "txtKpi"
+        txtKpi.PlaceholderText = "e.g. 85%"
+        txtKpi.Size = New Size(278, 19)
+        txtKpi.TabIndex = 0
+        ' 
+        ' lbl18
+        ' 
+        lbl18.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl18.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl18.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl18.Location = New Point(485, 197)
+        lbl18.Name = "lbl18"
+        lbl18.Size = New Size(141, 22)
+        lbl18.TabIndex = 26
+        lbl18.Text = "Department"
+        lbl18.TextAlign = ContentAlignment.MiddleLeft
+        lbl18.UseMnemonic = False
+        ' 
+        ' pnlDepartment
+        ' 
+        pnlDepartment.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlDepartment.Controls.Add(cboDepartment)
+        pnlDepartment.Location = New Point(626, 196)
+        pnlDepartment.Name = "pnlDepartment"
+        pnlDepartment.Size = New Size(296, 27)
+        pnlDepartment.TabIndex = 27
+        ' 
+        ' cboDepartment
+        ' 
+        cboDepartment.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        cboDepartment.DropDownStyle = ComboBoxStyle.DropDownList
+        cboDepartment.FlatStyle = FlatStyle.Flat
+        cboDepartment.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        cboDepartment.Items.AddRange(New Object() {"Service & Repairs", "Front Office", "Electrical"})
+        cboDepartment.Location = New Point(10, 1)
+        cboDepartment.Name = "cboDepartment"
+        cboDepartment.Size = New Size(283, 25)
+        cboDepartment.TabIndex = 0
+        ' 
+        ' lbl19
+        ' 
+        lbl19.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl19.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl19.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl19.Location = New Point(19, 264)
+        lbl19.Name = "lbl19"
+        lbl19.Size = New Size(170, 22)
+        lbl19.TabIndex = 28
+        lbl19.Text = "Staff Authentication"
+        lbl19.TextAlign = ContentAlignment.MiddleLeft
+        lbl19.UseMnemonic = False
+        ' 
+        ' line20
+        ' 
+        line20.BackColor = Color.FromArgb(CByte(227), CByte(230), CByte(235))
+        line20.Location = New Point(194, 275)
+        line20.Name = "line20"
+        line20.Size = New Size(728, 1)
+        line20.TabIndex = 29
+        ' 
+        ' lbl21
+        ' 
+        lbl21.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl21.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl21.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl21.Location = New Point(26, 293)
+        lbl21.Name = "lbl21"
+        lbl21.Size = New Size(141, 22)
+        lbl21.TabIndex = 30
+        lbl21.Text = "Username"
+        lbl21.TextAlign = ContentAlignment.MiddleLeft
+        lbl21.UseMnemonic = False
+        ' 
+        ' pnlUsername
+        ' 
+        pnlUsername.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlUsername.Controls.Add(txtUsername)
+        pnlUsername.Location = New Point(168, 292)
+        pnlUsername.Name = "pnlUsername"
+        pnlUsername.Size = New Size(296, 24)
+        pnlUsername.TabIndex = 31
+        ' 
+        ' txtUsername
+        ' 
+        txtUsername.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtUsername.BorderStyle = BorderStyle.None
+        txtUsername.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtUsername.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtUsername.Location = New Point(10, 2)
+        txtUsername.Name = "txtUsername"
+        txtUsername.PlaceholderText = "Enter login username"
+        txtUsername.Size = New Size(278, 19)
+        txtUsername.TabIndex = 0
+        ' 
+        ' lbl22
+        ' 
+        lbl22.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl22.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl22.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl22.Location = New Point(485, 293)
+        lbl22.Name = "lbl22"
+        lbl22.Size = New Size(141, 22)
+        lbl22.TabIndex = 32
+        lbl22.Text = "Password"
+        lbl22.TextAlign = ContentAlignment.MiddleLeft
+        lbl22.UseMnemonic = False
+        ' 
+        ' pnlPassword
+        ' 
+        pnlPassword.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlPassword.Controls.Add(txtPassword)
+        pnlPassword.Controls.Add(pic23)
+        pnlPassword.Location = New Point(626, 292)
+        pnlPassword.Name = "pnlPassword"
+        pnlPassword.Size = New Size(296, 24)
+        pnlPassword.TabIndex = 33
+        ' 
+        ' txtPassword
+        ' 
+        txtPassword.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtPassword.BorderStyle = BorderStyle.None
+        txtPassword.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtPassword.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtPassword.Location = New Point(10, 2)
+        txtPassword.Name = "txtPassword"
+        txtPassword.PlaceholderText = "Password"
+        txtPassword.Size = New Size(252, 19)
+        txtPassword.TabIndex = 0
+        txtPassword.UseSystemPasswordChar = True
+        ' 
+        ' pic23
+        ' 
+        pic23.Location = New Point(268, 4)
+        pic23.Name = "pic23"
+        pic23.Size = New Size(16, 16)
+        pic23.SizeMode = PictureBoxSizeMode.Zoom
+        pic23.TabIndex = 1
+        pic23.TabStop = False
+        ' 
+        ' lbl24
+        ' 
+        lbl24.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl24.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl24.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl24.Location = New Point(19, 329)
+        lbl24.Name = "lbl24"
+        lbl24.Size = New Size(230, 22)
+        lbl24.TabIndex = 34
+        lbl24.Text = "Staff Wage & Working Hours"
+        lbl24.TextAlign = ContentAlignment.MiddleLeft
+        lbl24.UseMnemonic = False
+        ' 
+        ' line25
+        ' 
+        line25.BackColor = Color.FromArgb(CByte(227), CByte(230), CByte(235))
+        line25.Location = New Point(254, 340)
+        line25.Name = "line25"
+        line25.Size = New Size(668, 1)
+        line25.TabIndex = 35
+        ' 
+        ' lbl26
+        ' 
+        lbl26.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl26.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl26.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl26.Location = New Point(26, 359)
+        lbl26.Name = "lbl26"
+        lbl26.Size = New Size(141, 22)
+        lbl26.TabIndex = 36
+        lbl26.Text = "Start Hour"
+        lbl26.TextAlign = ContentAlignment.MiddleLeft
+        lbl26.UseMnemonic = False
+        ' 
+        ' dtpStartHour
+        ' 
+        dtpStartHour.CustomFormat = "hh:mm tt"
+        dtpStartHour.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        dtpStartHour.Format = DateTimePickerFormat.Time
+        dtpStartHour.Location = New Point(168, 358)
+        dtpStartHour.Name = "dtpStartHour"
+        dtpStartHour.ShowUpDown = True
+        dtpStartHour.Size = New Size(296, 26)
+        dtpStartHour.TabIndex = 37
+        dtpStartHour.Value = New Date(2026, 12, 30, 9, 0, 0, 0)
+        ' 
+        ' lbl27
+        ' 
+        lbl27.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl27.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl27.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl27.Location = New Point(26, 389)
+        lbl27.Name = "lbl27"
+        lbl27.Size = New Size(141, 22)
+        lbl27.TabIndex = 38
+        lbl27.Text = "End Hour"
+        lbl27.TextAlign = ContentAlignment.MiddleLeft
+        lbl27.UseMnemonic = False
+        ' 
+        ' dtpEndHour
+        ' 
+        dtpEndHour.CustomFormat = "hh:mm tt"
+        dtpEndHour.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        dtpEndHour.Format = DateTimePickerFormat.Time
+        dtpEndHour.Location = New Point(168, 388)
+        dtpEndHour.Name = "dtpEndHour"
+        dtpEndHour.ShowUpDown = True
+        dtpEndHour.Size = New Size(296, 26)
+        dtpEndHour.TabIndex = 39
+        dtpEndHour.Value = New Date(2026, 12, 30, 18, 0, 0, 0)
+        ' 
+        ' lbl28
+        ' 
+        lbl28.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl28.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        lbl28.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl28.Location = New Point(26, 420)
+        lbl28.Name = "lbl28"
+        lbl28.Size = New Size(141, 22)
+        lbl28.TabIndex = 40
+        lbl28.Text = "Normal Shift Length"
+        lbl28.TextAlign = ContentAlignment.MiddleLeft
+        lbl28.UseMnemonic = False
+        ' 
+        ' pnlShift
+        ' 
+        pnlShift.BackColor = Color.FromArgb(CByte(241), CByte(243), CByte(246))
+        pnlShift.Controls.Add(txtShift)
+        pnlShift.Location = New Point(168, 419)
+        pnlShift.Name = "pnlShift"
+        pnlShift.Size = New Size(296, 24)
+        pnlShift.TabIndex = 41
+        ' 
+        ' txtShift
+        ' 
+        txtShift.BackColor = Color.FromArgb(CByte(241), CByte(243), CByte(246))
+        txtShift.BorderStyle = BorderStyle.None
+        txtShift.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtShift.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtShift.Location = New Point(10, 2)
+        txtShift.Name = "txtShift"
+        txtShift.ReadOnly = True
+        txtShift.Size = New Size(278, 19)
+        txtShift.TabIndex = 0
+        txtShift.Text = "8 Hours"
+        ' 
+        ' lbl29
+        ' 
+        lbl29.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl29.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        lbl29.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl29.Location = New Point(485, 359)
+        lbl29.Name = "lbl29"
+        lbl29.Size = New Size(141, 22)
+        lbl29.TabIndex = 42
+        lbl29.Text = "Normal Rate (RM/hr)"
+        lbl29.TextAlign = ContentAlignment.MiddleLeft
+        lbl29.UseMnemonic = False
+        ' 
+        ' pnlNormalRate
+        ' 
+        pnlNormalRate.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlNormalRate.Controls.Add(txtNormalRate)
+        pnlNormalRate.Location = New Point(626, 358)
+        pnlNormalRate.Name = "pnlNormalRate"
+        pnlNormalRate.Size = New Size(296, 24)
+        pnlNormalRate.TabIndex = 43
+        ' 
+        ' txtNormalRate
+        ' 
+        txtNormalRate.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtNormalRate.BorderStyle = BorderStyle.None
+        txtNormalRate.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtNormalRate.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtNormalRate.Location = New Point(10, 2)
+        txtNormalRate.Name = "txtNormalRate"
+        txtNormalRate.PlaceholderText = "e.g. 15.00"
+        txtNormalRate.Size = New Size(278, 19)
+        txtNormalRate.TabIndex = 0
+        ' 
+        ' lbl30
+        ' 
+        lbl30.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lbl30.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
+        lbl30.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        lbl30.Location = New Point(485, 389)
+        lbl30.Name = "lbl30"
+        lbl30.Size = New Size(141, 22)
+        lbl30.TabIndex = 44
+        lbl30.Text = "Overtime Rate (RM/hr)"
+        lbl30.TextAlign = ContentAlignment.MiddleLeft
+        lbl30.UseMnemonic = False
+        ' 
+        ' pnlOvertimeRate
+        ' 
+        pnlOvertimeRate.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        pnlOvertimeRate.Controls.Add(txtOvertimeRate)
+        pnlOvertimeRate.Location = New Point(626, 388)
+        pnlOvertimeRate.Name = "pnlOvertimeRate"
+        pnlOvertimeRate.Size = New Size(296, 24)
+        pnlOvertimeRate.TabIndex = 45
+        ' 
+        ' txtOvertimeRate
+        ' 
+        txtOvertimeRate.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        txtOvertimeRate.BorderStyle = BorderStyle.None
+        txtOvertimeRate.Font = New Font("Bahnschrift SemiCondensed", 11.25F)
+        txtOvertimeRate.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        txtOvertimeRate.Location = New Point(10, 2)
+        txtOvertimeRate.Name = "txtOvertimeRate"
+        txtOvertimeRate.PlaceholderText = "e.g. 22.50"
+        txtOvertimeRate.Size = New Size(278, 19)
+        txtOvertimeRate.TabIndex = 0
+        ' 
+        ' lineFoot
+        ' 
+        lineFoot.BackColor = Color.FromArgb(CByte(227), CByte(230), CByte(235))
+        lineFoot.Location = New Point(1, 448)
+        lineFoot.Name = "lineFoot"
+        lineFoot.Size = New Size(942, 1)
+        lineFoot.TabIndex = 46
+        ' 
+        ' btnCancel
+        ' 
+        btnCancel.BackColor = Color.FromArgb(CByte(223), CByte(227), CByte(235))
+        btnCancel.Cursor = Cursors.Hand
+        btnCancel.FlatAppearance.BorderSize = 0
+        btnCancel.FlatStyle = FlatStyle.Flat
+        btnCancel.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnCancel.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnCancel.Location = New Point(734, 462)
+        btnCancel.Name = "btnCancel"
+        btnCancel.Size = New Size(75, 37)
+        btnCancel.TabIndex = 47
+        btnCancel.Text = "Cancel"
+        btnCancel.UseMnemonic = False
+        btnCancel.UseVisualStyleBackColor = False
+        ' 
+        ' btnSave
+        ' 
+        btnSave.BackColor = Color.FromArgb(CByte(253), CByte(185), CByte(39))
+        btnSave.Cursor = Cursors.Hand
+        btnSave.FlatAppearance.BorderSize = 0
+        btnSave.FlatStyle = FlatStyle.Flat
+        btnSave.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
+        btnSave.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnSave.Location = New Point(824, 462)
+        btnSave.Name = "btnSave"
+        btnSave.Size = New Size(98, 37)
+        btnSave.TabIndex = 48
+        btnSave.Text = "Save Staff"
+        btnSave.UseMnemonic = False
+        btnSave.UseVisualStyleBackColor = False
+        ' 
+        ' AddStaffForm
+        ' 
+        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleMode = AutoScaleMode.Dpi
+        BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        ClientSize = New Size(1244, 620)
+        Controls.Add(pnlSidebar)
+        Controls.Add(lblTitle)
+        Controls.Add(lblSubtitle)
+        Controls.Add(pnlForm)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        MaximizeBox = False
+        Name = "AddStaffForm"
+        StartPosition = FormStartPosition.CenterScreen
+        Text = "Tangga Terbang Workshop Sdn. Bhd. - Add New Staff"
+        pnlSidebar.ResumeLayout(False)
+        CType(picLogo, ComponentModel.ISupportInitialize).EndInit()
+        pnlForm.ResumeLayout(False)
+        pnlEmployeeId.ResumeLayout(False)
+        pnlEmployeeId.PerformLayout()
+        pnlFirstName.ResumeLayout(False)
+        pnlFirstName.PerformLayout()
+        pnlLastName.ResumeLayout(False)
+        pnlLastName.PerformLayout()
+        pnlIC.ResumeLayout(False)
+        pnlIC.PerformLayout()
+        pnlStatus.ResumeLayout(False)
+        pnlRole.ResumeLayout(False)
+        pnlPhone.ResumeLayout(False)
+        pnlPhone.PerformLayout()
+        pnlEmail.ResumeLayout(False)
+        pnlEmail.PerformLayout()
+        pnlAddress.ResumeLayout(False)
+        pnlAddress.PerformLayout()
+        pnlKpi.ResumeLayout(False)
+        pnlKpi.PerformLayout()
+        pnlDepartment.ResumeLayout(False)
+        pnlUsername.ResumeLayout(False)
+        pnlUsername.PerformLayout()
+        pnlPassword.ResumeLayout(False)
+        pnlPassword.PerformLayout()
+        CType(pic23, ComponentModel.ISupportInitialize).EndInit()
+        pnlShift.ResumeLayout(False)
+        pnlShift.PerformLayout()
+        pnlNormalRate.ResumeLayout(False)
+        pnlNormalRate.PerformLayout()
+        pnlOvertimeRate.ResumeLayout(False)
+        pnlOvertimeRate.PerformLayout()
+        ResumeLayout(False)
     End Sub
 
     Friend WithEvents pnlSidebar As Panel

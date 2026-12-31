@@ -20,7 +20,20 @@ Public Class LoginForm
         picUser.Image = Glyph(&HE77B, grey)
         picLock.Image = Glyph(&HE72E, grey)
         'picEye.Image = Glyph(&HE7B3, grey)
-        btnLogin.Image = Glyph(&HE72E, Color.FromArgb(27, 36, 48))
+        btnLogin.Image = Nothing
+        btnLogin.Text = "Log In"
+        btnLogin.TextAlign = ContentAlignment.MiddleCenter
+        btnLogin.Padding = New Padding(0)
+
+        Dim lockIcon = Glyph(&HE72E, Color.FromArgb(27, 36, 48))
+        AddHandler btnLogin.Paint,
+            Sub(o, a)
+                Dim textWidth = TextRenderer.MeasureText("Log In", btnLogin.Font).Width
+                Dim x = (btnLogin.Width - textWidth) \ 2 - lockIcon.Width - S(6)
+                Dim y = (btnLogin.Height - lockIcon.Height) \ 2
+                a.Graphics.DrawImage(lockIcon, x, y, lockIcon.Width, lockIcon.Height)
+            End Sub
+
 
         RoundCorners(btnLogin, 7)
         AddHandler pnlCard.Paint, Sub(o, a) DrawBorder(pnlCard, a.Graphics, 14)
@@ -88,4 +101,7 @@ Public Class LoginForm
         End If
     End Sub
 
+    Private Sub pnlCard_Paint(sender As Object, e As PaintEventArgs) Handles pnlCard.Paint
+
+    End Sub
 End Class

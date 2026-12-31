@@ -127,4 +127,7 @@ Public Class AddStaffForm
         Ui.GoToPage(Me, New StaffTrackerForm())
     End Sub
 
+    Private Sub cboDepartment_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboDepartment.SelectedIndexChanged
+
+    End Sub
 End Class

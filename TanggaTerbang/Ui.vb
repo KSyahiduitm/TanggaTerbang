@@ -8,6 +8,7 @@ Friend Module Ui
     Friend NextPage As Form
 
     Private Function S(c As Control, value As Integer) As Integer
+        If c Is Nothing Then Return value
         Return CInt(value * c.DeviceDpi / 96.0)
     End Function
 
@@ -30,14 +31,30 @@ Friend Module Ui
 
     Friend Sub SetupSidebar(form As Form)
         Dim side = form.Controls("pnlSidebar")
+        If side Is Nothing Then Return
+
+        ' Tambah button Attendance kalau skrin ni belum ada
+        Dim tracker = TryCast(side.Controls("btnTracker"), Button)
+        Dim finance = side.Controls("btnFinance")
+        If side.Controls("btnAttendance") Is Nothing AndAlso tracker IsNot Nothing AndAlso finance IsNot Nothing Then
+            Dim extra As New Button With {
+            .Name = "btnAttendance", .Text = "Attendance", .Size = tracker.Size,
+            .Location = New Point(tracker.Left, 2 * tracker.Top - finance.Top),
+            .Font = finance.Font, .TextAlign = ContentAlignment.MiddleLeft,
+            .BackColor = side.BackColor, .ForeColor = Color.FromArgb(232, 235, 240),
+            .FlatStyle = FlatStyle.Flat, .Cursor = Cursors.Hand}
+            extra.FlatAppearance.BorderSize = 0
+            side.Controls.Add(extra)
+        End If
 
         Dim logoPath = Path.Combine(Application.StartupPath, "Resources", "logo.png")
         If File.Exists(logoPath) Then DirectCast(side.Controls("picLogo"), PictureBox).Image = Image.FromFile(logoPath)
 
-        Dim names = {"btnDashboard", "btnJob", "btnStock", "btnFinance", "btnTracker", "btnLogout"}
-        Dim icons = {&HE80A, &HE90F, &HE7B8, &HE9D2, &HE916, &HE7E8}
+        Dim names = {"btnDashboard", "btnJob", "btnStock", "btnFinance", "btnTracker", "btnAttendance", "btnLogout"}
+        Dim icons = {&HE80A, &HE90F, &HE7B8, &HE9D2, &HE916, &HE787, &HE7E8}
         For i = 0 To names.Length - 1
             Dim btn = DirectCast(side.Controls(names(i)), Button)
+            If btn Is Nothing Then Continue For
             SetIcon(btn, icons(i), btn.ForeColor)
             btn.Padding = New Padding(S(btn, 10), 0, 0, 0)
             RoundCorners(btn, 8)
@@ -45,7 +62,6 @@ Friend Module Ui
             AddHandler btn.Click, Sub(o, a) OpenMenu(form, target)
         Next
     End Sub
-
     Private Sub OpenMenu(current As Form, name As String)
         Select Case name
             Case "btnDashboard" : GoToPage(current, New MainForm())
@@ -53,9 +69,10 @@ Friend Module Ui
             Case "btnStock" : GoToPage(current, New StockForm())
             Case "btnFinance" : GoToPage(current, New FinanceForm())
             Case "btnTracker" : GoToPage(current, New StaffTrackerForm())
-            Case Else
+            Case "btnAttendance" : GoToPage(current, New AttendanceForm())
+            Case "btnLogout"
                 If MessageBox.Show("Log out of the system?", "Log Out", MessageBoxButtons.YesNo,
-                                   MessageBoxIcon.Question) = DialogResult.Yes Then current.Close()
+                               MessageBoxIcon.Question) = DialogResult.Yes Then current.Close()
         End Select
     End Sub
 
@@ -72,6 +89,7 @@ Friend Module Ui
     End Function
 
     Friend Sub SetIcon(btn As Button, code As Integer, colour As Color)
+        If btn Is Nothing Then Return
         btn.Image = Glyph(btn, code, colour)
         btn.ImageAlign = If(btn.TextAlign = ContentAlignment.MiddleLeft, ContentAlignment.MiddleLeft, ContentAlignment.MiddleCenter)
         btn.TextImageRelation = TextImageRelation.ImageBeforeText
@@ -155,12 +173,20 @@ Friend Module Ui
         Dim status = CStr(e.Value)
         Dim back = Color.FromArgb(223, 227, 235)
         Dim fore = Color.FromArgb(58, 66, 82)
-        Select Case status
-            Case "In Progress", "Low Stock", "On Leave"
-                back = Color.FromArgb(255, 241, 204) : fore = Color.FromArgb(176, 112, 0)
-            Case "Done", "Active", "In Stock"
-                back = Color.FromArgb(218, 245, 227) : fore = Color.FromArgb(30, 132, 73)
-        End Select
+        If status.StartsWith("Late") Then
+            back = Color.FromArgb(254, 226, 226)   ' merah
+            fore = Color.FromArgb(185, 28, 28)
+        ElseIf status = "In Progress" OrElse status = "Low Stock" OrElse status = "On Leave" Then
+            back = Color.FromArgb(255, 241, 204)   ' kuning
+            fore = Color.FromArgb(176, 112, 0)
+        ElseIf status = "Present" OrElse status = "Done" OrElse
+       status = "Active" OrElse status = "In Stock" Then
+            back = Color.FromArgb(218, 245, 227)   ' hijau
+            fore = Color.FromArgb(30, 132, 73)
+        ElseIf status = "Medical Leave" Then
+            back = Color.FromArgb(219, 234, 254)   ' biru
+            fore = Color.FromArgb(29, 78, 216)
+        End If
 
         e.Paint(e.CellBounds, DataGridViewPaintParts.Background Or DataGridViewPaintParts.Border Or DataGridViewPaintParts.SelectionBackground)
 

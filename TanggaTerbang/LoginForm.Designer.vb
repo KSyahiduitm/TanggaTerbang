@@ -193,7 +193,7 @@ Partial Class LoginForm
         btnLogin.FlatStyle = FlatStyle.Flat
         btnLogin.Font = New Font("Segoe UI", 11.47F, FontStyle.Bold)
         btnLogin.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        btnLogin.Location = New Point(26, 468)
+        btnLogin.Location = New Point(26, 472)
         btnLogin.Name = "btnLogin"
         btnLogin.Size = New Size(403, 38)
         btnLogin.TabIndex = 8
