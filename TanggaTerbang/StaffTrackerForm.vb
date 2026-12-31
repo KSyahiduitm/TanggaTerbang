@@ -1,4 +1,5 @@
-' Design only: the data shown is sample data.
+Imports Microsoft.Data.SqlClient
+
 Public Class StaffTrackerForm
 
     Private Sub StaffTrackerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -10,13 +11,58 @@ Public Class StaffTrackerForm
         Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
         Ui.DrawCard(pnlGrid)
         Ui.StyleGrid(dgvStaff, 53, 54, 4)
-        dgvStaff.Rows.Add("ST-0042", "Ahmad Zaki", "Mechanic / Engine Specialist", "94% (Excellent)", "Active")
-        dgvStaff.Rows.Add("ST-0045", "Siti Nurhaliza", "Service Advisor", "88% (Good)", "Active")
-        dgvStaff.Rows.Add("ST-0047", "Mohd Faiz", "Junior Technician", "76% (On Track)", "Active")
-        dgvStaff.Rows.Add("ST-0051", "Tan Wei Sheng", "Senior Mechanic", "91% (Excellent)", "Active")
-        dgvStaff.Rows.Add("ST-0053", "Kumar Subramaniam", "Electrical Specialist", "82% (Good)", "On Leave")
-        dgvStaff.Rows.Add("ST-0058", "Azlan Shah", "Apprentice Mechanic", "70% (Improving)", "Active")
+        LoadStaff()
+    End Sub
+
+    Private Sub LoadStaff(Optional keyword As String = "")
+        dgvStaff.Rows.Clear()
+        Try
+            Using conn As New SqlConnection(DatabaseManager.ConnStr)
+                conn.Open()
+                Dim sql = "SELECT EmployeeID, EmployeeFName, EmployeeLName, EmployeeRole, EmployeeDepartment, EmployeeKPI, EmployeeStatus FROM dbo.Employee"
+                If Not String.IsNullOrWhiteSpace(keyword) Then
+                    sql &= " WHERE EmployeeID LIKE @keyword OR EmployeeFName LIKE @keyword OR EmployeeLName LIKE @keyword OR EmployeeRole LIKE @keyword"
+                End If
+                sql &= " ORDER BY EmployeeID"
+                Using cmd As New SqlCommand(sql, conn)
+                    cmd.Parameters.AddWithValue("@keyword", "%" & keyword.Replace("'", "''") & "%")
+                    Using reader = cmd.ExecuteReader()
+                        While reader.Read()
+                            Dim rowIndex = dgvStaff.Rows.Add(reader("EmployeeID").ToString(),
+                                              (reader("EmployeeFName").ToString() & " " & reader("EmployeeLName").ToString()).Trim(),
+                                              reader("EmployeeRole").ToString(),
+                                              If(String.IsNullOrWhiteSpace(reader("EmployeeKPI").ToString()), "-", reader("EmployeeKPI").ToString()),
+                                              If(reader("EmployeeStatus").ToString() = "dismissed", "Inactive", "Active"))
+                            dgvStaff.Rows(rowIndex).Tag = reader("EmployeeID").ToString()
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load staff: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
         dgvStaff.ClearSelection()
+    End Sub
+
+    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
+        LoadStaff(txtSearch.Text.Trim())
+    End Sub
+
+    Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
+        txtSearch.Clear()
+        LoadStaff()
+    End Sub
+
+    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If dgvStaff.SelectedRows.Count = 0 Then
+            MessageBox.Show("Select a staff member to edit.", "No Staff Selected", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+        Ui.GoToPage(Me, New AddStaffForm With {.IsEditMode = True, .EmployeeID = CStr(dgvStaff.SelectedRows(0).Tag)})
+    End Sub
+
+    Private Sub dgvStaff_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvStaff.CellDoubleClick
+        If e.RowIndex >= 0 Then Ui.GoToPage(Me, New AddStaffForm With {.IsEditMode = True, .EmployeeID = CStr(dgvStaff.Rows(e.RowIndex).Tag)})
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click

@@ -69,9 +69,23 @@ Public Class LoginForm
 
     ' Opens the dashboard so both screens can be previewed
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click
-        Hide()
-        Ui.RunPages()
-        Close()
+        StartDatabase()
+        Dim inputUsername = txtUsername.Text
+        Dim inputPassword = PasswordTextBox.Text
+
+        If String.IsNullOrWhiteSpace(inputUsername) OrElse String.IsNullOrWhiteSpace(inputPassword) Then
+            MessageBox.Show("Please enter your password and username", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
+        Dim emp = ValidateUser(inputUsername, inputPassword)
+        If emp Is Nothing Then
+            MessageBox.Show("Incorrect user or password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Else
+            Hide()
+            Ui.RunPages()
+            Close()
+        End If
     End Sub
 
 End Class

@@ -1,5 +1,6 @@
 Imports System.Drawing.Drawing2D
 Imports System.Drawing.Text
+Imports Microsoft.Data.SqlClient
 
 Public Class MainForm
 
@@ -23,12 +24,7 @@ Public Class MainForm
         RoundCorners(btnNewJobs, 8)
 
         StyleGrid()
-
-        ' Sample data. Replace this with data from your database.
-        dgvJobs.Rows.Add("JB-0123", "Customer Name", "In Progress")
-        dgvJobs.Rows.Add("JB-0122", "Customer Name", "Waiting For The Part")
-        dgvJobs.Rows.Add("JB-0121", "Customer Name", "Done")
-        dgvJobs.ClearSelection()
+        LoadDashboardData()
     End Sub
 
     Private Function Glyph(code As Integer, colour As Color) As Bitmap
@@ -118,6 +114,46 @@ Public Class MainForm
                               TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter)
         e.Handled = True
     End Sub
+
+    Private Sub LoadDashboardData()
+        Try
+            Using conn As New SqlConnection(DatabaseManager.ConnStr)
+                conn.Open()
+
+                Dim countSql = "SELECT COUNT(*) FROM dbo.Job WHERE CAST(StartDate AS date) = CAST(GETDATE() AS date);" &
+                               "SELECT COUNT(*) FROM dbo.Job WHERE Status = 'In-Progress';" &
+                               "SELECT COUNT(*) FROM dbo.Job WHERE Status = 'Completed';"
+                Using cmd As New SqlCommand(countSql, conn)
+                    Using reader = cmd.ExecuteReader()
+                        If reader.Read() Then lblTodayCount.Text = reader(0).ToString()
+                        If reader.NextResult() AndAlso reader.Read() Then lblProgressCount.Text = reader(0).ToString()
+                        If reader.NextResult() AndAlso reader.Read() Then lblDoneCount.Text = reader(0).ToString()
+                    End Using
+                End Using
+
+                dgvJobs.Rows.Clear()
+                Using cmd As New SqlCommand("SELECT TOP 8 JobID, CustomerName, Status FROM dbo.Job ORDER BY StartDate DESC, JobID DESC", conn)
+                    Using reader = cmd.ExecuteReader()
+                        While reader.Read()
+                            Dim status = NormalizeStatus(reader("Status").ToString())
+                            dgvJobs.Rows.Add(reader("JobID").ToString(), reader("CustomerName").ToString(), status)
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Unable to load dashboard data: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        dgvJobs.ClearSelection()
+    End Sub
+
+    Private Function NormalizeStatus(status As String) As String
+        Select Case status
+            Case "In-Progress" : Return "In Progress"
+            Case "Completed" : Return "Done"
+            Case Else : Return status
+        End Select
+    End Function
 
     Private Sub btnNewJobs_Click(sender As Object, e As EventArgs) Handles btnNewJobs.Click
         Ui.GoToPage(Me, New NewJobForm())
