@@ -95,6 +95,7 @@ Public Class LoginForm
         If emp Is Nothing Then
             MessageBox.Show("Incorrect user or password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information)
         Else
+            Session.CurrentEmployee = emp
             Hide()
             Ui.RunPages()
             Close()

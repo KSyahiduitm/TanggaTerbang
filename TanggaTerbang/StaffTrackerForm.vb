@@ -2,6 +2,9 @@ Imports Microsoft.Data.SqlClient
 
 Public Class StaffTrackerForm
 
+    Private Const PageSize As Integer = 6
+    Private currentPage As Integer
+
     Private Sub StaffTrackerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
         Ui.SetIcon(btnEdit, &HE8FA, Color.FromArgb(27, 36, 48))
@@ -10,11 +13,14 @@ Public Class StaffTrackerForm
         pic4.Image = Ui.Glyph(Me, &HE721, Color.FromArgb(95, 103, 117))
         Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
         Ui.DrawCard(pnlGrid)
-        Ui.StyleGrid(dgvStaff, 53, 54, 4)
+        Ui.StyleGrid(dgvStaff, 53, 50, 4)
+        Ui.RoundCorners(btnPrev, 7)
+        Ui.RoundCorners(btnNext, 7)
         LoadStaff()
     End Sub
 
     Private Sub LoadStaff(Optional keyword As String = "")
+        currentPage = 0
         dgvStaff.Rows.Clear()
         Try
             Using conn As New SqlConnection(DatabaseManager.ConnStr)
@@ -41,7 +47,17 @@ Public Class StaffTrackerForm
         Catch ex As Exception
             MessageBox.Show("Unable to load staff: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-        dgvStaff.ClearSelection()
+        Ui.UpdateGridPage(dgvStaff, lbl5, btnPrev, btnNext, currentPage, PageSize, "staff members")
+    End Sub
+
+    Private Sub btnPrev_Click(sender As Object, e As EventArgs) Handles btnPrev.Click
+        currentPage -= 1
+        Ui.UpdateGridPage(dgvStaff, lbl5, btnPrev, btnNext, currentPage, PageSize, "staff members")
+    End Sub
+
+    Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
+        currentPage += 1
+        Ui.UpdateGridPage(dgvStaff, lbl5, btnPrev, btnNext, currentPage, PageSize, "staff members")
     End Sub
 
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged

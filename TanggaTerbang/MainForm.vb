@@ -3,6 +3,8 @@ Imports System.Drawing.Text
 Imports Microsoft.Data.SqlClient
 
 Public Class MainForm
+    Private Const PageSize As Integer = 6
+    Private currentPage As Integer
     Private btnRefresh As Button
 
     ' Scales a pixel value for high-DPI screens
@@ -24,6 +26,8 @@ Public Class MainForm
             AddHandler card.Paint, AddressOf Card_Paint
         Next
         RoundCorners(btnNewJobs, 8)
+        RoundCorners(btnPrev, 7)
+        RoundCorners(btnNext, 7)
 
         StyleGrid()
         LoadDashboardData()
@@ -85,7 +89,7 @@ Public Class MainForm
             .Padding = New Padding(S(8), 0, 0, 0)
         End With
         dgvJobs.ColumnHeadersHeight = S(56)
-        dgvJobs.RowTemplate.Height = S(55)
+        dgvJobs.RowTemplate.Height = S(28)
     End Sub
 
     ' Draws the coloured status badges
@@ -134,7 +138,8 @@ Public Class MainForm
                 End Using
 
                 dgvJobs.Rows.Clear()
-                Using cmd As New SqlCommand("SELECT TOP 8 JobID, CustomerName, Status FROM dbo.Job ORDER BY StartDate DESC, JobID DESC", conn)
+                currentPage = 0
+                Using cmd As New SqlCommand("SELECT JobID, CustomerName, Status FROM dbo.Job ORDER BY StartDate DESC, JobID DESC", conn)
                     Using reader = cmd.ExecuteReader()
                         While reader.Read()
                             Dim status = NormalizeStatus(reader("Status").ToString())
@@ -146,7 +151,17 @@ Public Class MainForm
         Catch ex As Exception
             MessageBox.Show("Unable to load dashboard data: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-        dgvJobs.ClearSelection()
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
+    End Sub
+
+    Private Sub btnPrev_Click(sender As Object, e As EventArgs) Handles btnPrev.Click
+        currentPage -= 1
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
+    End Sub
+
+    Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
+        currentPage += 1
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
     End Sub
 
     Private Function NormalizeStatus(status As String) As String

@@ -2,6 +2,9 @@ Imports Microsoft.Data.SqlClient
 
 Public Class StockForm
 
+    Private Const PageSize As Integer = 6
+    Private currentPage As Integer
+
     Private Sub StockForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
         Ui.RoundCorners(btnNew, 7)
@@ -9,11 +12,14 @@ Public Class StockForm
         pic4.Image = Ui.Glyph(Me, &HE721, Color.FromArgb(95, 103, 117))
         Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
         Ui.DrawCard(pnlGrid)
-        Ui.StyleGrid(dgvStock, 46, 54, 3)
+        Ui.StyleGrid(dgvStock, 46, 35, 3)
+        Ui.RoundCorners(btnPrev, 7)
+        Ui.RoundCorners(btnNext, 7)
         LoadInventory()
     End Sub
 
     Private Sub LoadInventory(Optional keyword As String = "")
+        currentPage = 0
         dgvStock.Rows.Clear()
         Try
             Using conn As New SqlConnection(DatabaseManager.ConnStr)
@@ -39,7 +45,18 @@ Public Class StockForm
         Catch ex As Exception
             MessageBox.Show("Unable to load inventory: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-        dgvStock.ClearSelection()
+        lbl6.Text = $"({dgvStock.Rows.Count} items)"
+        Ui.UpdateGridPage(dgvStock, lblPageInfo, btnPrev, btnNext, currentPage, PageSize, "items")
+    End Sub
+
+    Private Sub btnPrev_Click(sender As Object, e As EventArgs) Handles btnPrev.Click
+        currentPage -= 1
+        Ui.UpdateGridPage(dgvStock, lblPageInfo, btnPrev, btnNext, currentPage, PageSize, "items")
+    End Sub
+
+    Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
+        currentPage += 1
+        Ui.UpdateGridPage(dgvStock, lblPageInfo, btnPrev, btnNext, currentPage, PageSize, "items")
     End Sub
 
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged

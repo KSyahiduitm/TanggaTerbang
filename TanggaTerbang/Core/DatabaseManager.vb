@@ -84,13 +84,41 @@ Module DatabaseManager
             masterConnection.Open()
             Using checkCommand As New SqlCommand("SELECT COUNT(*) FROM sys.databases WHERE name = @name", masterConnection)
                 checkCommand.Parameters.AddWithValue("@name", "TanggaTerbang")
-                If Convert.ToInt32(checkCommand.ExecuteScalar()) = 0 Then
+                Dim databaseExists = Convert.ToInt32(checkCommand.ExecuteScalar()) > 0
+                Dim databaseFilesExist = databaseExists
+
+                If databaseExists Then
+                    Using filesCommand As New SqlCommand(
+                        "SELECT physical_name FROM sys.master_files WHERE database_id = DB_ID(@name) AND type IN (0, 1)",
+                        masterConnection)
+                        filesCommand.Parameters.AddWithValue("@name", "TanggaTerbang")
+                        Using reader = filesCommand.ExecuteReader()
+                            While reader.Read()
+                                If Not File.Exists(reader("physical_name").ToString()) Then
+                                    databaseFilesExist = False
+                                    Exit While
+                                End If
+                            End While
+                        End Using
+                    End Using
+                End If
+
+                If databaseExists AndAlso Not databaseFilesExist Then
+                    Using dropCommand As New SqlCommand(
+                        "ALTER DATABASE [TanggaTerbang] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [TanggaTerbang];",
+                        masterConnection)
+                        dropCommand.ExecuteNonQuery()
+                    End Using
+                    databaseExists = False
+                End If
+
+                If Not databaseExists Then
+                    Dim quotedMdfPath = "N'" & dbFilePath.Replace("'", "''") & "'"
+                    Dim quotedLdfPath = "N'" & logFilePath.Replace("'", "''") & "'"
                     Dim createSql As String = "CREATE DATABASE [TanggaTerbang] ON PRIMARY " &
-                        "(NAME = N'TanggaTerbang', FILENAME = @mdf) " &
-                        "LOG ON (NAME = N'TanggaTerbang_log', FILENAME = @ldf);"
+                        $"(NAME = N'TanggaTerbang', FILENAME = {quotedMdfPath}) " &
+                        $"LOG ON (NAME = N'TanggaTerbang_log', FILENAME = {quotedLdfPath});"
                     Using createCommand As New SqlCommand(createSql, masterConnection)
-                        createCommand.Parameters.AddWithValue("@mdf", dbFilePath)
-                        createCommand.Parameters.AddWithValue("@ldf", logFilePath)
                         createCommand.ExecuteNonQuery()
                     End Using
                 End If
@@ -100,7 +128,6 @@ Module DatabaseManager
         Dim builder As New SqlConnectionStringBuilder() With {
             .DataSource = "(LocalDB)\MSSQLLocalDB",
             .InitialCatalog = "TanggaTerbang",
-            .AttachDBFilename = dbFilePath,
             .IntegratedSecurity = True
         }
         ConnStr = builder.ConnectionString
@@ -115,6 +142,95 @@ Module DatabaseManager
         If Not result.Successful Then
             Throw New InvalidOperationException($"Database initialization failed while applying migrations: {result.Error.Message}", result.Error)
         End If
+
+        SeedAttendanceData()
+    End Sub
+
+    Friend Function IsScheduledWorkday(workDate As Date, department As String, role As String) As Boolean
+        If workDate.DayOfWeek = DayOfWeek.Sunday Then Return False
+        If workDate.DayOfWeek <> DayOfWeek.Saturday Then Return True
+
+        Return String.Equals(If(department, String.Empty).Trim(), "Workshop", StringComparison.OrdinalIgnoreCase) OrElse
+               String.Equals(If(role, String.Empty).Trim(), "Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
+               String.Equals(If(role, String.Empty).Trim(), "Assistant Supervisor", StringComparison.OrdinalIgnoreCase)
+    End Function
+
+    Private Sub SeedAttendanceData()
+        Dim seedStart = New Date(2026, 6, 30)
+        Dim seedEnd = New Date(2026, 12, 30)
+        Dim employees As New List(Of (EmployeeID As String, Department As String, Role As String, StartDate As Date,
+                                      StartHour As TimeSpan, EndHour As TimeSpan, NormalRate As Decimal, OvertimeRate As Decimal))
+
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using cmd As New SqlCommand(
+                "SELECT e.EmployeeID, e.EmployeeDepartment, e.EmployeeRole, e.EmployeeStartDate, " &
+                "c.StartHour, c.EndHour, c.NormalRate, c.OvertimeRate " &
+                "FROM dbo.Employee AS e INNER JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = e.EmployeeID", conn)
+                Using reader = cmd.ExecuteReader()
+                    While reader.Read()
+                        employees.Add((reader("EmployeeID").ToString(), reader("EmployeeDepartment").ToString(),
+                                       reader("EmployeeRole").ToString(), Convert.ToDateTime(reader("EmployeeStartDate")),
+                                       DirectCast(reader("StartHour"), TimeSpan), DirectCast(reader("EndHour"), TimeSpan),
+                                       Convert.ToDecimal(reader("NormalRate")), Convert.ToDecimal(reader("OvertimeRate"))))
+                    End While
+                End Using
+            End Using
+
+            Dim existing As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+            Using cmd As New SqlCommand(
+                "SELECT EmployeeID, AttendanceDate FROM dbo.EmployeeAttendance WHERE AttendanceDate >= @SeedStart AND AttendanceDate <= @SeedEnd", conn)
+                cmd.Parameters.Add("@SeedStart", SqlDbType.Date).Value = seedStart
+                cmd.Parameters.Add("@SeedEnd", SqlDbType.Date).Value = seedEnd
+                Using reader = cmd.ExecuteReader()
+                    While reader.Read()
+                        existing.Add(reader("EmployeeID").ToString() & ChrW(0) & Convert.ToDateTime(reader("AttendanceDate")).ToString("yyyyMMdd", Globalization.CultureInfo.InvariantCulture))
+                    End While
+                End Using
+            End Using
+
+            Using transaction = conn.BeginTransaction()
+                Using cmd As New SqlCommand(
+                    "INSERT INTO dbo.EmployeeAttendance (EmployeeID, AttendanceDate, HourStart, HourEnd, TotalHour, TotalPay) " &
+                    "VALUES (@EmployeeID, @AttendanceDate, @HourStart, @HourEnd, @TotalHour, @TotalPay)", conn, transaction)
+                    cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50)
+                    cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date)
+                    cmd.Parameters.Add("@HourStart", SqlDbType.Time)
+                    cmd.Parameters.Add("@HourEnd", SqlDbType.Time)
+                    Dim totalHoursParameter = cmd.Parameters.Add("@TotalHour", SqlDbType.Decimal)
+                    totalHoursParameter.Precision = 5
+                    totalHoursParameter.Scale = 2
+                    Dim totalPayParameter = cmd.Parameters.Add("@TotalPay", SqlDbType.Decimal)
+                    totalPayParameter.Precision = 10
+                    totalPayParameter.Scale = 2
+
+                    For Each employee In employees
+                        Dim attendanceDate = seedStart
+                        While attendanceDate <= seedEnd
+                            If attendanceDate >= employee.StartDate AndAlso
+                               IsScheduledWorkday(attendanceDate, employee.Department, employee.Role) Then
+                                Dim key = employee.EmployeeID & ChrW(0) & attendanceDate.ToString("yyyyMMdd", Globalization.CultureInfo.InvariantCulture)
+                                If Not existing.Contains(key) Then
+                                    Dim overtimeHours = (attendanceDate.DayOfYear + employee.EmployeeID.Sum(Function(character) AscW(character))) Mod 4
+                                    Dim totalHours = 8D + overtimeHours
+                                    cmd.Parameters("@EmployeeID").Value = employee.EmployeeID
+                                    cmd.Parameters("@AttendanceDate").Value = attendanceDate
+                                    cmd.Parameters("@HourStart").Value = employee.StartHour
+                                    cmd.Parameters("@HourEnd").Value = employee.EndHour.Add(TimeSpan.FromHours(overtimeHours))
+                                    cmd.Parameters("@TotalHour").Value = totalHours
+                                    cmd.Parameters("@TotalPay").Value = (8D * employee.NormalRate) + (overtimeHours * employee.OvertimeRate)
+                                    If cmd.ExecuteNonQuery() <> 1 Then Throw New InvalidOperationException($"Attendance seed insert failed for employee {employee.EmployeeID} on {attendanceDate:yyyy-MM-dd}.")
+                                    existing.Add(key)
+                                End If
+                            End If
+                            attendanceDate = attendanceDate.AddDays(1)
+                        End While
+                    Next
+
+                    transaction.Commit()
+                End Using
+            End Using
+        End Using
     End Sub
 
     Public Sub InsertData(ByVal entity As String, ByVal values As List(Of (column As String, value As String)))

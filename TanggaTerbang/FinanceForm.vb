@@ -1,3 +1,4 @@
+Imports System.Data
 Imports System.Drawing.Printing
 Imports System.IO
 Imports System.Text
@@ -32,19 +33,28 @@ Public Class FinanceForm
         dgvCompleted.Rows.Clear()
         Try
             Dim monthDate = GetSelectedMonth()
-            Dim monthStart = monthDate.ToString("yyyy-MM-01")
-            Dim monthEnd = monthDate.AddMonths(1).ToString("yyyy-MM-01")
-            Dim condition = "Status='Completed' AND EndDate >= '" & monthStart & "' AND EndDate < '" & monthEnd & "'"
+            Dim monthEnd = monthDate.AddMonths(1)
+            Dim sql = "SELECT COUNT(*) AS JobCount, ISNULL(SUM(Price),0) AS Sales, ISNULL(SUM(Cost),0) AS Cost " &
+                      "FROM dbo.Job WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd; " &
+                      "SELECT TOP 8 JobID, CustomerName, Price FROM dbo.Job " &
+                      "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd " &
+                      "ORDER BY EndDate DESC, JobID DESC; " &
+                      "SELECT ISNULL(DAY(EndDate),0) AS JobDay, ISNULL(SUM(Price),0) AS Sales FROM dbo.Job " &
+                      "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd GROUP BY DAY(EndDate); " &
+                      "SELECT ISNULL(SUM(Price),0) AS PreviousSales FROM dbo.Job " &
+                      "WHERE Status='Completed' AND EndDate >= @PreviousMonthStart AND EndDate < @MonthStart;"
             Using conn As New SqlConnection(DatabaseManager.ConnStr)
                 conn.Open()
-                Dim sql = "SELECT COUNT(*) AS JobCount, ISNULL(SUM(Price),0) AS Sales, ISNULL(SUM(Cost),0) AS Cost FROM dbo.Job WHERE " & condition & ";" &
-                          " SELECT TOP 8 JobID, CustomerName, Price FROM dbo.Job WHERE " & condition & " ORDER BY EndDate DESC, JobID DESC;" &
-                          " SELECT ISNULL(DAY(EndDate),0) AS JobDay, ISNULL(SUM(Price),0) AS Sales FROM dbo.Job WHERE " & condition & " GROUP BY DAY(EndDate)"
                 Using cmd As New SqlCommand(sql, conn)
+                    cmd.Parameters.Add("@MonthStart", SqlDbType.Date).Value = monthDate
+                    cmd.Parameters.Add("@MonthEnd", SqlDbType.Date).Value = monthEnd
+                    cmd.Parameters.Add("@PreviousMonthStart", SqlDbType.Date).Value = monthDate.AddMonths(-1)
                     Using reader = cmd.ExecuteReader()
+                        Dim currentSales = 0D
                         If reader.Read() Then
+                            currentSales = Convert.ToDecimal(reader("Sales"))
                             lblJobsValue.Text = reader("JobCount").ToString()
-                            lblSalesValue.Text = "RM " & Convert.ToDecimal(reader("Sales")).ToString("N2")
+                            lblSalesValue.Text = "RM " & currentSales.ToString("N2")
                             lblCostValue.Text = "RM " & Convert.ToDecimal(reader("Cost")).ToString("N2")
                         End If
                         If reader.NextResult() Then
@@ -59,6 +69,18 @@ Public Class FinanceForm
                                 Dim bucket = Math.Min(7, (day - 1) \ 4)
                                 chartValues(bucket) += CInt(Math.Min(Integer.MaxValue, Convert.ToDecimal(reader("Sales"))))
                             End While
+                        End If
+                        If reader.NextResult() AndAlso reader.Read() Then
+                            Dim previousSales = Convert.ToDecimal(reader("PreviousSales"))
+                            If previousSales = 0D Then
+                                lbl6.Text = If(currentSales = 0D, "0% vs last month", "New this month")
+                                lbl6.ForeColor = If(currentSales = 0D, Color.FromArgb(95, 103, 117), Color.FromArgb(30, 132, 73))
+                            Else
+                                Dim changePercentage = (currentSales - previousSales) / previousSales * 100D
+                                lbl6.Text = changePercentage.ToString("+0.##;-0.##;0", Globalization.CultureInfo.InvariantCulture) & "% vs last month"
+                                lbl6.ForeColor = If(changePercentage > 0D, Color.FromArgb(30, 132, 73),
+                                                    If(changePercentage < 0D, Color.FromArgb(185, 28, 28), Color.FromArgb(95, 103, 117)))
+                            End If
                         End If
                     End Using
                 End Using

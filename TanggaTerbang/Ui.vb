@@ -53,8 +53,9 @@ Friend Module Ui
         Dim names = {"btnDashboard", "btnJob", "btnStock", "btnFinance", "btnTracker", "btnAttendance", "btnLogout"}
         Dim icons = {&HE80A, &HE90F, &HE7B8, &HE9D2, &HE916, &HE787, &HE7E8}
         For i = 0 To names.Length - 1
-            Dim btn = DirectCast(side.Controls(names(i)), Button)
+            Dim btn = TryCast(side.Controls(names(i)), Button)
             If btn Is Nothing Then Continue For
+            btn.Visible = CanAccessPage(names(i))
             SetIcon(btn, icons(i), btn.ForeColor)
             btn.Padding = New Padding(S(btn, 10), 0, 0, 0)
             RoundCorners(btn, 8)
@@ -62,7 +63,39 @@ Friend Module Ui
             AddHandler btn.Click, Sub(o, a) OpenMenu(form, target)
         Next
     End Sub
+
+    Private Function CanAccessPage(name As String) As Boolean
+        Dim employee = Session.CurrentEmployee
+        If employee Is Nothing Then Return name <> "btnJob" AndAlso name <> "btnStock" AndAlso name <> "btnFinance" AndAlso name <> "btnTracker"
+
+        Dim role = If(employee.EmployeeRole, String.Empty)
+        Dim department = If(employee.EmployeeDepartment, String.Empty)
+        Dim isSupervisor = String.Equals(role, "Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
+                           String.Equals(role, "Assistant Supervisor", StringComparison.OrdinalIgnoreCase)
+
+        Select Case name
+            Case "btnTracker"
+                Return isSupervisor OrElse role.IndexOf("HR", StringComparison.OrdinalIgnoreCase) >= 0
+            Case "btnFinance"
+                Return isSupervisor OrElse role.IndexOf("Finance", StringComparison.OrdinalIgnoreCase) >= 0
+            Case "btnJob"
+                Return isSupervisor OrElse role.IndexOf("Mechanic", StringComparison.OrdinalIgnoreCase) >= 0
+            Case "btnStock"
+                Return isSupervisor OrElse
+                       String.Equals(department, "Inventory", StringComparison.OrdinalIgnoreCase) OrElse
+                       role.IndexOf("Inventory", StringComparison.OrdinalIgnoreCase) >= 0 OrElse
+                       role.IndexOf("Finance", StringComparison.OrdinalIgnoreCase) >= 0
+            Case Else
+                Return True
+        End Select
+    End Function
+
     Private Sub OpenMenu(current As Form, name As String)
+        If Not CanAccessPage(name) Then
+            MessageBox.Show("You do not have permission to access this page.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
         Select Case name
             Case "btnDashboard" : GoToPage(current, New MainForm())
             Case "btnJob" : GoToPage(current, New JobListForm())
@@ -126,6 +159,27 @@ Friend Module Ui
                     e.Graphics.DrawPath(pen, p)
                 End Using
             End Sub
+    End Sub
+
+    Friend Sub UpdateGridPage(grid As DataGridView, summary As Label, previousButton As Button, nextButton As Button,
+                              ByRef pageIndex As Integer, pageSize As Integer, itemLabel As String)
+        Dim rowCount = grid.Rows.Cast(Of DataGridViewRow)().Count(Function(row) Not row.IsNewRow)
+        Dim pageCount = Math.Max(1, CInt(Math.Ceiling(rowCount / CDbl(pageSize))))
+        pageIndex = Math.Max(0, Math.Min(pageIndex, pageCount - 1))
+
+        grid.CurrentCell = Nothing
+        For Each row As DataGridViewRow In grid.Rows
+            If Not row.IsNewRow Then
+                row.Visible = row.Index >= pageIndex * pageSize AndAlso row.Index < Math.Min((pageIndex + 1) * pageSize, rowCount)
+            End If
+        Next
+        grid.ClearSelection()
+
+        Dim firstItem = If(rowCount = 0, 0, pageIndex * pageSize + 1)
+        Dim lastItem = Math.Min((pageIndex + 1) * pageSize, rowCount)
+        summary.Text = $"Showing {firstItem} to {lastItem} of {rowCount} {itemLabel}  •  Page {pageIndex + 1} of {pageCount}"
+        previousButton.Enabled = pageIndex > 0
+        nextButton.Enabled = pageIndex < pageCount - 1
     End Sub
 
     Friend Sub StyleGrid(grid As DataGridView, headerHeight As Integer, rowHeight As Integer, statusColumn As Integer)

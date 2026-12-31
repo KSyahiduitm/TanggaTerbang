@@ -38,12 +38,12 @@ VALUES
     ('EMP0027', 'Service Advisor',  'Front Desk', '000612-11-5027', '2000-06-12', 'Halim',    'Nadia',    '2025-01-10', '4.6/5 customer rating',         '11 Kampung Atas Tol, Kuala Terengganu',  'part-time', '017-1122027', 'nadia.halim@workshop.my'),
     ('EMP0028', 'Parts Specialist', 'Inventory',  '920219-11-5028', '1992-02-19', 'Tan',      'Wei Lun',  '2022-11-01', '99% stock accuracy',            '21 Jalan Air Jernih, Kuala Terengganu',  'part-time', '016-5566028', 'weilun.tan@workshop.my'),
     ('EMP0029', 'Parts Specialist', 'Inventory',  '950505-11-5029', '1995-05-05', 'Aziz',     'Farid',    '2023-07-20', '98% stock accuracy',            '37 Taman Gong Badak, Kuala Nerus',       'part-time', '014-3344029', 'farid.aziz@workshop.my'),
-    ('EMP0030', 'Parts Specialist', 'Inventory',  '981201-11-5030', '1998-12-01', 'Raja',     'Lina',     '2024-09-01', '97% stock accuracy',            '50 Jalan Kuala Ibai, Kuala Terengganu',  'part-time', '018-5566030', 'lina.raja@workshop.my'),
-    ('EMP0031', 'Parts Specialist', 'Inventory',  '010314-11-5031', '2001-03-14', 'Rashid',   'Hana',     '2025-02-01', '96% stock accuracy',            '6 Jalan Panji Alam, Kuala Terengganu',   'part-time', '019-7788031', 'hana.rashid@workshop.my'),
-    ('EMP0032', 'Junior Mechanic',  'Workshop',   '030711-11-5032', '2003-07-11', 'Hussin',   'Adam',     '2026-07-01', 'Good learning progress',        '14 Kampung Seberang Takir, Kuala Nerus', 'intern',    '012-9900032', 'adam.hussin@workshop.my'),
-    ('EMP0033', 'Junior Mechanic',  'Workshop',   '031020-11-5033', '2003-10-20', 'Kamal',    'Rizqi',    '2026-07-01', 'Good learning progress',        '25 Jalan Bukit Tunggal, Kuala Nerus',    'intern',    '013-2233033', 'rizqi.kamal@workshop.my'),
-    ('EMP0034', 'Junior Mechanic',  'Workshop',   '040108-11-5034', '2004-01-08', 'Lee',      'Jason',    '2026-08-01', 'Good learning progress',        '31 Taman Permint Jaya, KT',              'intern',    '016-4455034', 'jason.lee@workshop.my'),
-    ('EMP0035', 'Junior Mechanic',  'Workshop',   '010919-11-5035', '2001-09-19', 'Sani',     'Zaki',     '2024-02-01', 'Repeated unexcused absences',   '77 Kampung Paloh, Kuala Terengganu',     'dismissed', '017-6677035', 'zaki.sani@workshop.my');
+    ('EMP0030', 'Senior HR', 'Management', '981201-11-5030', '1998-12-01', 'Raja', 'Lina', '2024-09-01', '98% HR policy compliance', '50 Jalan Kuala Ibai, Kuala Terengganu', 'full-time', '018-5566030', 'lina.raja@management.my'),
+    ('EMP0031', 'HR', 'Management', '010314-11-5031', '2001-03-14', 'Rashid', 'Hana', '2025-02-01', '95% employee issue resolution', '6 Jalan Panji Alam, Kuala Terengganu', 'full-time', '019-7788031', 'hana.rashid@management.my'),
+    ('EMP0032', 'Supervisor', 'Management', '030711-11-5032', '2003-07-11', 'Hussin', 'Adam', '2026-07-01', '97% team productivity', '14 Kampung Seberang Takir, Kuala Nerus', 'full-time', '012-9900032', 'adam.hussin@management.my'),
+    ('EMP0033', 'Assistant Supervisor', 'Management', '031020-11-5033', '2003-10-20', 'Kamal', 'Rizqi', '2026-07-01', '96% shift coverage', '25 Jalan Bukit Tunggal, Kuala Nerus', 'full-time', '013-2233033', 'rizqi.kamal@management.my'),
+    ('EMP0034', 'Senior Finance', 'Management', '040108-11-5034', '2004-01-08', 'Lee', 'Jason', '2026-08-01', '99% reporting accuracy', '31 Taman Permint Jaya, KT', 'full-time', '016-4455034', 'jason.lee@management.my'),
+    ('EMP0035', 'Finance', 'Management', '010919-11-5035', '2001-09-19', 'Sani', 'Zaki', '2024-02-01', '98% invoice accuracy', '77 Kampung Paloh, Kuala Terengganu', 'full-time', '017-6677035', 'zaki.sani@management.my');
 
 -------------------------------------------------------------------------------
 -- 2. Seed EmployeeCompensation (35 Rows - Hardcoded)
@@ -81,19 +81,15 @@ VALUES
     ('EMP0027', '08:30:00', '17:30:00', 16.50, '08:00:00', 24.75),
     ('EMP0028', '08:30:00', '17:30:00', 15.00, '08:00:00', 22.50),
     ('EMP0029', '08:30:00', '17:30:00', 15.00, '08:00:00', 22.50),
-    ('EMP0030', '08:30:00', '17:30:00', 15.00, '08:00:00', 22.50),
-    ('EMP0031', '08:30:00', '17:30:00', 15.00, '08:00:00', 22.50),
-    ('EMP0032', '08:30:00', '17:30:00', 12.00, '08:00:00', 18.00),
-    ('EMP0033', '08:30:00', '17:30:00', 12.00, '08:00:00', 18.00),
-    ('EMP0034', '08:30:00', '17:30:00', 12.00, '08:00:00', 18.00),
-    ('EMP0035', '08:30:00', '17:30:00', 12.00, '08:00:00', 18.00);
+    ('EMP0030', '08:30:00', '17:30:00', 25.00, '08:00:00', 37.50),
+    ('EMP0031', '08:30:00', '17:30:00', 18.00, '08:00:00', 27.00),
+    ('EMP0032', '08:30:00', '17:30:00', 30.00, '08:00:00', 45.00),
+    ('EMP0033', '08:30:00', '17:30:00', 22.00, '08:00:00', 33.00),
+    ('EMP0034', '08:30:00', '17:30:00', 25.00, '08:00:00', 37.50),
+    ('EMP0035', '08:30:00', '17:30:00', 18.00, '08:00:00', 27.00);
 
 -------------------------------------------------------------------------------
--- 3. Seed EmployeeAttendance (Last 6 Months: 2026-06-30 to 2026-12-30, Mon-Fri)
--------------------------------------------------------------------------------
--------------------------------------------------------------------------------
--- 3. Add More EmployeeAttendance (6 Months: 2026-06-30 to 2026-12-30)
---    Includes Saturday shifts (Mon-Sat) & safely skips existing rows
+-- 3. Seed EmployeeAttendance (Weekday sample records: 2026-06-30 to 2026-12-30)
 -------------------------------------------------------------------------------
 ;WITH DateList AS (
     SELECT CAST('2026-06-30' AS DATE) AS AttendanceDate
@@ -105,15 +101,13 @@ VALUES
 WorkDays AS (
     SELECT AttendanceDate
     FROM DateList
-    -- Exclude ONLY Sunday (0 = Sun, 6 = Sat regardless of @@DATEFIRST)
-    WHERE ((DATEPART(WEEKDAY, AttendanceDate) + @@DATEFIRST - 1) % 7) <> 0
+    WHERE ((DATEPART(WEEKDAY, AttendanceDate) + @@DATEFIRST - 1) % 7) BETWEEN 1 AND 5
 ),
 NewAttendance AS (
     SELECT
         e.[EmployeeID],
         w.[AttendanceDate],
         c.[StartHour],
-        -- Simulate 0, 1, 2, or 3 hours of overtime
         DATEADD(HOUR, (ABS(CHECKSUM(e.[EmployeeID], w.[AttendanceDate])) % 4), c.[EndHour]) AS [HourEnd],
         CAST(8.0 + (ABS(CHECKSUM(e.[EmployeeID], w.[AttendanceDate])) % 4) AS DECIMAL(5, 2)) AS [TotalHour],
         c.[NormalRate],

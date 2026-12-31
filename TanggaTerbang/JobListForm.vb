@@ -2,6 +2,9 @@ Imports Microsoft.Data.SqlClient
 
 Public Class JobListForm
 
+    Private Const PageSize As Integer = 6
+    Private currentPage As Integer
+
     Private Sub JobListForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
         Ui.RoundCorners(btnNew, 7)
@@ -16,6 +19,7 @@ Public Class JobListForm
     End Sub
 
     Private Sub LoadJobs(Optional keyword As String = "")
+        currentPage = 0
         dgvJobs.Rows.Clear()
         Try
             Using conn As New SqlConnection(DatabaseManager.ConnStr)
@@ -41,7 +45,17 @@ Public Class JobListForm
         Catch ex As Exception
             MessageBox.Show("Unable to load jobs: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
-        dgvJobs.ClearSelection()
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
+    End Sub
+
+    Private Sub btnPrev_Click(sender As Object, e As EventArgs) Handles btnPrev.Click
+        currentPage -= 1
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
+    End Sub
+
+    Private Sub btnNext_Click(sender As Object, e As EventArgs) Handles btnNext.Click
+        currentPage += 1
+        Ui.UpdateGridPage(dgvJobs, lbl5, btnPrev, btnNext, currentPage, PageSize, "jobs")
     End Sub
 
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
@@ -60,13 +74,5 @@ Public Class JobListForm
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Ui.GoToPage(Me, New NewJobForm())
-    End Sub
-
-    Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
-
-    End Sub
-
-    Private Sub pnlSidebar_Paint(sender As Object, e As PaintEventArgs) Handles pnlSidebar.Paint
-
     End Sub
 End Class

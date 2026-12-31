@@ -41,6 +41,7 @@ Partial Class JobListForm
         lbl5 = New Label()
         btnPrev = New Button()
         btnNext = New Button()
+        btnAttendance = New Button()
         pnlSidebar.SuspendLayout()
         CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
         pnlSearch.SuspendLayout()
@@ -52,6 +53,7 @@ Partial Class JobListForm
         ' pnlSidebar
         ' 
         pnlSidebar.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        pnlSidebar.Controls.Add(btnAttendance)
         pnlSidebar.Controls.Add(picLogo)
         pnlSidebar.Controls.Add(lbl1)
         pnlSidebar.Controls.Add(lbl2)
@@ -404,6 +406,23 @@ Partial Class JobListForm
         btnNext.UseMnemonic = False
         btnNext.UseVisualStyleBackColor = False
         ' 
+        ' btnAttendance
+        ' 
+        btnAttendance.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnAttendance.Cursor = Cursors.Hand
+        btnAttendance.FlatAppearance.BorderSize = 0
+        btnAttendance.FlatStyle = FlatStyle.Flat
+        btnAttendance.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
+        btnAttendance.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnAttendance.Location = New Point(23, 428)
+        btnAttendance.Name = "btnAttendance"
+        btnAttendance.Size = New Size(202, 49)
+        btnAttendance.TabIndex = 11
+        btnAttendance.Text = "Attendance"
+        btnAttendance.TextAlign = ContentAlignment.MiddleLeft
+        btnAttendance.UseMnemonic = False
+        btnAttendance.UseVisualStyleBackColor = False
+        ' 
         ' JobListForm
         ' 
         AutoScaleDimensions = New SizeF(96F, 96F)
@@ -459,4 +478,5 @@ Partial Class JobListForm
     Friend WithEvents lbl5 As Label
     Friend WithEvents btnPrev As Button
     Friend WithEvents btnNext As Button
+    Friend WithEvents btnAttendance As Button
 End Class

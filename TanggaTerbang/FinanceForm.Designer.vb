@@ -58,6 +58,7 @@ Partial Class FinanceForm
         dgvCompletedCol0 = New DataGridViewTextBoxColumn()
         dgvCompletedCol1 = New DataGridViewTextBoxColumn()
         dgvCompletedCol2 = New DataGridViewTextBoxColumn()
+        btnAttendance = New Button()
         pnlSidebar.SuspendLayout()
         CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
         pnlMonth.SuspendLayout()
@@ -75,6 +76,7 @@ Partial Class FinanceForm
         ' pnlSidebar
         ' 
         pnlSidebar.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        pnlSidebar.Controls.Add(btnAttendance)
         pnlSidebar.Controls.Add(picLogo)
         pnlSidebar.Controls.Add(lbl1)
         pnlSidebar.Controls.Add(lbl2)
@@ -634,6 +636,23 @@ Partial Class FinanceForm
         dgvCompletedCol2.Name = "dgvCompletedCol2"
         dgvCompletedCol2.SortMode = DataGridViewColumnSortMode.NotSortable
         ' 
+        ' btnAttendance
+        ' 
+        btnAttendance.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnAttendance.Cursor = Cursors.Hand
+        btnAttendance.FlatAppearance.BorderSize = 0
+        btnAttendance.FlatStyle = FlatStyle.Flat
+        btnAttendance.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
+        btnAttendance.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnAttendance.Location = New Point(20, 428)
+        btnAttendance.Name = "btnAttendance"
+        btnAttendance.Size = New Size(202, 49)
+        btnAttendance.TabIndex = 12
+        btnAttendance.Text = "Attendance"
+        btnAttendance.TextAlign = ContentAlignment.MiddleLeft
+        btnAttendance.UseMnemonic = False
+        btnAttendance.UseVisualStyleBackColor = False
+        ' 
         ' FinanceForm
         ' 
         AutoScaleDimensions = New SizeF(96F, 96F)
@@ -716,4 +735,5 @@ Partial Class FinanceForm
     Friend WithEvents dgvCompletedCol1 As DataGridViewTextBoxColumn
     Friend WithEvents dgvCompletedCol2 As DataGridViewTextBoxColumn
     Friend WithEvents lbl6 As Label
+    Friend WithEvents btnAttendance As Button
 End Class

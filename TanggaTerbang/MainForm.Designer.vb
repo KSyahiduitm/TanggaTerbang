@@ -44,6 +44,9 @@ Partial Class MainForm
         lblDoneCount = New Label()
         lblNewJobs = New Label()
         dgvJobs = New DataGridView()
+        lbl5 = New Label()
+        btnPrev = New Button()
+        btnNext = New Button()
         colJobNo = New DataGridViewTextBoxColumn()
         colCustomer = New DataGridViewTextBoxColumn()
         colStatus = New DataGridViewTextBoxColumn()
@@ -452,8 +455,52 @@ Partial Class MainForm
         dgvJobs.ReadOnly = True
         dgvJobs.RowHeadersVisible = False
         dgvJobs.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        dgvJobs.Size = New Size(941, 224)
+        dgvJobs.Size = New Size(941, 236)
         dgvJobs.TabIndex = 8
+        ' 
+        ' lbl5
+        ' 
+        lbl5.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        lbl5.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        lbl5.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
+        lbl5.Location = New Point(265, 584)
+        lbl5.Name = "lbl5"
+        lbl5.Size = New Size(420, 22)
+        lbl5.TabIndex = 9
+        lbl5.Text = "Showing 0 to 0 of 0 jobs  •  Page 1 of 1"
+        lbl5.TextAlign = ContentAlignment.MiddleLeft
+        ' 
+        ' btnPrev
+        ' 
+        btnPrev.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        btnPrev.Cursor = Cursors.Hand
+        btnPrev.FlatAppearance.BorderSize = 0
+        btnPrev.FlatStyle = FlatStyle.Flat
+        btnPrev.Font = New Font("Bahnschrift SemiCondensed", 16.5F)
+        btnPrev.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
+        btnPrev.Location = New Point(1123, 580)
+        btnPrev.Name = "btnPrev"
+        btnPrev.Size = New Size(30, 32)
+        btnPrev.TabIndex = 10
+        btnPrev.Text = "‹"
+        btnPrev.UseMnemonic = False
+        btnPrev.UseVisualStyleBackColor = False
+        ' 
+        ' btnNext
+        ' 
+        btnNext.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
+        btnNext.Cursor = Cursors.Hand
+        btnNext.FlatAppearance.BorderSize = 0
+        btnNext.FlatStyle = FlatStyle.Flat
+        btnNext.Font = New Font("Bahnschrift SemiCondensed", 16.5F)
+        btnNext.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
+        btnNext.Location = New Point(1159, 580)
+        btnNext.Name = "btnNext"
+        btnNext.Size = New Size(30, 32)
+        btnNext.TabIndex = 11
+        btnNext.Text = "›"
+        btnNext.UseMnemonic = False
+        btnNext.UseVisualStyleBackColor = False
         ' 
         ' colJobNo
         ' 
@@ -494,6 +541,9 @@ Partial Class MainForm
         Controls.Add(pnlDone)
         Controls.Add(lblNewJobs)
         Controls.Add(dgvJobs)
+        Controls.Add(lbl5)
+        Controls.Add(btnPrev)
+        Controls.Add(btnNext)
         FormBorderStyle = FormBorderStyle.FixedSingle
         MaximizeBox = False
         Name = "MainForm"
@@ -544,4 +594,7 @@ Partial Class MainForm
     Friend WithEvents colCustomer As DataGridViewTextBoxColumn
     Friend WithEvents colStatus As DataGridViewTextBoxColumn
     Friend WithEvents btnAttendance As Button
+    Friend WithEvents lbl5 As Label
+    Friend WithEvents btnPrev As Button
+    Friend WithEvents btnNext As Button
 End Class
