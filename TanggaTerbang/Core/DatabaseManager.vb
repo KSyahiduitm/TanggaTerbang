@@ -2,10 +2,23 @@
 Imports Microsoft.Data.SqlClient
 Imports System.Data
 Imports System.IO
+Imports System.Security.Cryptography
+Imports System.Text
 
+Public Enum DatabaseFilterComparison
+    Exact
+    Contains
+    OnOrAfter
+End Enum
+
+Public Class DatabaseFilter
+    Public Property Column As String
+    Public Property Value As String
+    Public Property Comparison As DatabaseFilterComparison
+End Class
 
 Module DatabaseManager
-    Public ConnStr As String
+    Private ConnStr As String
 
     Public Function GetChainedRow(
     entities As List(Of String),
@@ -233,6 +246,191 @@ Module DatabaseManager
         End Using
     End Sub
 
+    Public Function GetJobList(Optional keyword As String = "") As DataTable
+        Dim query = "SELECT JobID, CustomerName, CarPlate, Preliminary, Status FROM dbo.Job"
+        If Not String.IsNullOrWhiteSpace(keyword) Then
+            query &= " WHERE JobID LIKE @Keyword OR CustomerName LIKE @Keyword OR CarPlate LIKE @Keyword"
+        End If
+        query &= " ORDER BY StartDate DESC, JobID DESC"
+
+        Dim configure As Action(Of SqlCommand) = Nothing
+        If Not String.IsNullOrWhiteSpace(keyword) Then
+            configure = Sub(cmd) cmd.Parameters.Add("@Keyword", SqlDbType.VarChar, keyword.Length + 2).Value = "%" & keyword & "%"
+        End If
+        Return ExecuteDataTable(query, configure)
+    End Function
+
+    Public Function GetStaffList(Optional keyword As String = "") As DataTable
+        Dim query = "SELECT EmployeeID, EmployeeFName, EmployeeLName, EmployeeRole, EmployeeDepartment, EmployeeKPI, EmployeeStatus FROM dbo.Employee"
+        If Not String.IsNullOrWhiteSpace(keyword) Then
+            query &= " WHERE EmployeeID LIKE @Keyword OR EmployeeFName LIKE @Keyword OR EmployeeLName LIKE @Keyword OR EmployeeRole LIKE @Keyword"
+        End If
+        query &= " ORDER BY EmployeeID"
+
+        Dim configure As Action(Of SqlCommand) = Nothing
+        If Not String.IsNullOrWhiteSpace(keyword) Then
+            configure = Sub(cmd) cmd.Parameters.Add("@Keyword", SqlDbType.VarChar, keyword.Length + 2).Value = "%" & keyword & "%"
+        End If
+        Return ExecuteDataTable(query, configure)
+    End Function
+
+    Public Function GetInventoryList(Optional keyword As String = "") As DataTable
+        Dim query = "SELECT PartId, PartName, PartCostUnit, PartQuantity FROM dbo.Inventory"
+        If Not String.IsNullOrWhiteSpace(keyword) Then query &= " WHERE PartName LIKE @Keyword OR PartId LIKE @Keyword"
+        query &= " ORDER BY PartName"
+
+        Dim configure As Action(Of SqlCommand) = Nothing
+        If Not String.IsNullOrWhiteSpace(keyword) Then
+            configure = Sub(cmd) cmd.Parameters.Add("@Keyword", SqlDbType.VarChar, keyword.Length + 2).Value = "%" & keyword & "%"
+        End If
+        Return ExecuteDataTable(query, configure)
+    End Function
+
+    Public Function GetDashboardData() As DataSet
+        Dim query = "SELECT COUNT(*) AS TodayCount FROM dbo.Job WHERE CAST(StartDate AS date) = CAST(GETDATE() AS date);" &
+                    "SELECT COUNT(*) AS ProgressCount FROM dbo.Job WHERE Status = 'In-Progress';" &
+                    "SELECT COUNT(*) AS DoneCount FROM dbo.Job WHERE Status = 'Completed';" &
+                    "SELECT JobID, CustomerName, Status FROM dbo.Job ORDER BY StartDate DESC, JobID DESC;"
+        Return ExecuteDataSet(query, Nothing)
+    End Function
+
+    Public Function GetFinanceData(monthStart As Date) As DataSet
+        Dim query = "SELECT COUNT(*) AS JobCount, ISNULL(SUM(Price),0) AS Sales, ISNULL(SUM(Cost),0) AS Cost " &
+                    "FROM dbo.Job WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd; " &
+                    "SELECT TOP 8 JobID, CustomerName, Price FROM dbo.Job " &
+                    "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd " &
+                    "ORDER BY EndDate DESC, JobID DESC; " &
+                    "SELECT ISNULL(DAY(EndDate),0) AS JobDay, ISNULL(SUM(Price),0) AS Sales FROM dbo.Job " &
+                    "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd GROUP BY DAY(EndDate); " &
+                    "SELECT ISNULL(SUM(Price),0) AS PreviousSales FROM dbo.Job " &
+                    "WHERE Status='Completed' AND EndDate >= @PreviousMonthStart AND EndDate < @MonthStart;"
+        Return ExecuteDataSet(query,
+            Sub(cmd)
+                cmd.Parameters.Add("@MonthStart", SqlDbType.Date).Value = monthStart
+                cmd.Parameters.Add("@MonthEnd", SqlDbType.Date).Value = monthStart.AddMonths(1)
+                cmd.Parameters.Add("@PreviousMonthStart", SqlDbType.Date).Value = monthStart.AddMonths(-1)
+            End Sub)
+    End Function
+
+    Public Function GetAttendanceEmployeeIds() As List(Of String)
+        Dim ids As New List(Of String)
+        For Each row As DataRow In ExecuteDataTable("SELECT EmployeeID FROM dbo.Employee ORDER BY EmployeeID", Nothing).Rows
+            ids.Add(row("EmployeeID").ToString())
+        Next
+        Return ids
+    End Function
+
+    Public Function GetAttendanceData(employeeId As String, attendanceDate As Date, canViewAllEmployees As Boolean) As DataSet
+        Dim summaryFilter = If(canViewAllEmployees, String.Empty, " AND e.EmployeeID = @SummaryEmployeeID")
+        Dim query = "SELECT e.EmployeeID, e.EmployeeDepartment, e.EmployeeRole, e.EmployeeFName, e.EmployeeLName, " &
+                    "a.EmployeeID AS AttendanceEmployeeID, a.HourStart, c.StartHour " &
+                    "FROM dbo.Employee AS e " &
+                    "LEFT JOIN dbo.EmployeeAttendance AS a ON a.EmployeeID = e.EmployeeID AND a.AttendanceDate = @AttendanceDate " &
+                    "LEFT JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = e.EmployeeID " &
+                    "WHERE e.EmployeeStatus <> 'dismissed'" & summaryFilter & "; " &
+                    "SELECT a.EmployeeID, a.AttendanceDate, e.EmployeeFName, e.EmployeeLName, " &
+                    "e.EmployeeDepartment, a.HourStart, a.HourEnd, a.TotalHour, c.NormalLength, c.StartHour " &
+                    "FROM dbo.EmployeeAttendance AS a " &
+                    "INNER JOIN dbo.Employee AS e ON e.EmployeeID = a.EmployeeID " &
+                    "INNER JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = a.EmployeeID " &
+                    "WHERE a.EmployeeID = @EmployeeID ORDER BY a.AttendanceDate DESC;"
+        Return ExecuteDataSet(query,
+            Sub(cmd)
+                cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = attendanceDate
+                If Not canViewAllEmployees Then cmd.Parameters.Add("@SummaryEmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+                cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+            End Sub)
+    End Function
+
+    Public Function GetTableData(entity As String, columnNames As IEnumerable(Of String), Optional filters As IEnumerable(Of DatabaseFilter) = Nothing) As DataTable
+        If String.IsNullOrWhiteSpace(entity) Then Throw New ArgumentException("Table name is required.", NameOf(entity))
+        If columnNames Is Nothing Then Throw New ArgumentNullException(NameOf(columnNames))
+
+        Dim columns = columnNames.ToArray()
+        If columns.Length = 0 Then Throw New ArgumentException("At least one column is required.", NameOf(columnNames))
+        Dim query = "SELECT " & String.Join(", ", columns.Select(Function(column) QuoteIdentifier(column))) & " FROM dbo." & QuoteIdentifier(entity)
+        Dim filterList = If(filters, Enumerable.Empty(Of DatabaseFilter)()).ToList()
+        If filterList.Count > 0 Then
+            If filterList.Any(Function(filter) filter Is Nothing OrElse String.IsNullOrWhiteSpace(filter.Column)) Then
+                Throw New ArgumentException("Each filter must have a column.", NameOf(filters))
+            End If
+            query &= " WHERE " & String.Join(" AND ", filterList.Select(Function(filter, index)
+                                                                            Dim column = QuoteIdentifier(filter.Column)
+                                                                            Select Case filter.Comparison
+                                                                                Case DatabaseFilterComparison.Contains
+                                                                                    Return column & " LIKE @Filter" & index.ToString(Globalization.CultureInfo.InvariantCulture)
+                                                                                Case DatabaseFilterComparison.OnOrAfter
+                                                                                    Return column & " >= @Filter" & index.ToString(Globalization.CultureInfo.InvariantCulture)
+                                                                                Case Else
+                                                                                    Return column & " = @Filter" & index.ToString(Globalization.CultureInfo.InvariantCulture)
+                                                                            End Select
+                                                                        End Function))
+        End If
+
+        Return ExecuteDataTable(query,
+            Sub(cmd)
+                For index = 0 To filterList.Count - 1
+                    Dim filter = filterList(index)
+                    Dim value As Object = filter.Value
+                    If filter.Comparison = DatabaseFilterComparison.Contains Then value = "%" & filter.Value & "%"
+                    cmd.Parameters.AddWithValue("@Filter" & index.ToString(Globalization.CultureInfo.InvariantCulture), If(value Is Nothing, DBNull.Value, value))
+                Next
+            End Sub)
+    End Function
+
+    Private Function ExecuteDataTable(query As String, configureParameters As Action(Of SqlCommand)) As DataTable
+        Dim table As New DataTable()
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using cmd As New SqlCommand(query, conn)
+                If configureParameters IsNot Nothing Then configureParameters(cmd)
+                Using adapter As New SqlDataAdapter(cmd)
+                    adapter.Fill(table)
+                End Using
+            End Using
+        End Using
+        Return table
+    End Function
+
+    Private Function ExecuteDataSet(query As String, configureParameters As Action(Of SqlCommand)) As DataSet
+        Dim data As New DataSet()
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using cmd As New SqlCommand(query, conn)
+                If configureParameters IsNot Nothing Then configureParameters(cmd)
+                Using adapter As New SqlDataAdapter(cmd)
+                    adapter.Fill(data)
+                End Using
+            End Using
+        End Using
+        Return data
+    End Function
+
+    Public Function GetRowByKey(entity As String, columnNames As String(), keyColumn As String, keyValue As String) As List(Of (column As String, value As String))
+        If columnNames Is Nothing OrElse columnNames.Length = 0 Then Return Nothing
+        If String.IsNullOrWhiteSpace(keyColumn) Then Throw New ArgumentException("Key column is required.", NameOf(keyColumn))
+
+        Dim columns = String.Join(", ", columnNames.Select(Function(column) QuoteIdentifier(column)))
+        Dim query = "SELECT TOP 1 " & columns & " FROM dbo." & QuoteIdentifier(entity) & " WHERE " & QuoteIdentifier(keyColumn) & " = @KeyValue;"
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using cmd As New SqlCommand(query, conn)
+                cmd.Parameters.Add("@KeyValue", SqlDbType.VarChar, 255).Value = If(keyValue Is Nothing, CType(DBNull.Value, Object), keyValue)
+                Using reader = cmd.ExecuteReader()
+                    If reader.Read() Then
+                        Dim result As New List(Of (column As String, value As String))
+                        For Each column In columnNames
+                            Dim value = If(reader.IsDBNull(reader.GetOrdinal(column)), String.Empty, reader(column).ToString())
+                            result.Add((column, value))
+                        Next
+                        Return result
+                    End If
+                End Using
+            End Using
+        End Using
+        Return Nothing
+    End Function
+
     Public Sub InsertData(ByVal entity As String, ByVal values As List(Of (column As String, value As String)))
         If values Is Nothing OrElse values.Count = 0 Then Exit Sub
         If String.IsNullOrWhiteSpace(entity) Then Throw New ArgumentException("Entity name is required.", NameOf(entity))
@@ -295,11 +493,11 @@ Module DatabaseManager
         End Using
     End Sub
 
-    Public Sub SaveStaff(employeeValues As List(Of (column As String, value As String)), compensationValues As List(Of (column As String, value As String)), authValues As List(Of (column As String, value As String)), employeeId As String, isEditMode As Boolean)
+    Public Sub SaveStaff(employeeValues As List(Of (column As String, value As String)), compensationValues As List(Of (column As String, value As String)), username As String, plaintextPassword As String, employeeId As String, isEditMode As Boolean)
         If employeeValues Is Nothing OrElse employeeValues.Count = 0 Then Throw New ArgumentException("Employee values are required.", NameOf(employeeValues))
         If compensationValues Is Nothing OrElse compensationValues.Count = 0 Then Throw New ArgumentException("Compensation values are required.", NameOf(compensationValues))
         If String.IsNullOrWhiteSpace(employeeId) Then Throw New ArgumentException("Employee ID is required.", NameOf(employeeId))
-        If Not isEditMode AndAlso (authValues Is Nothing OrElse authValues.Count = 0) Then Throw New ArgumentException("Authentication values are required for new staff.", NameOf(authValues))
+        If Not isEditMode AndAlso (String.IsNullOrWhiteSpace(username) OrElse String.IsNullOrEmpty(plaintextPassword)) Then Throw New ArgumentException("Username and password are required for new staff.")
 
         Using conn As New SqlConnection(ConnStr)
             conn.Open()
@@ -310,6 +508,8 @@ Module DatabaseManager
                 Else
                     ExecuteStaffInsert(conn, transaction, "Employee", employeeValues)
                     ExecuteStaffInsert(conn, transaction, "EmployeeCompensation", compensationValues)
+                    Dim authValues As New List(Of (column As String, value As String)) From {
+                        ("EmployeeID", employeeId), ("Username", username), ("Password", HashPasswordSHA256(plaintextPassword))}
                     ExecuteStaffInsert(conn, transaction, "EmployeeAuth", authValues)
                 End If
                 transaction.Commit()
@@ -346,6 +546,10 @@ Module DatabaseManager
         Next
     End Sub
 
+    Private Function HashPasswordSHA256(password As String) As String
+        Return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(password)))
+    End Function
+
     Private Function QuoteIdentifier(identifier As String) As String
         If String.IsNullOrWhiteSpace(identifier) Then Throw New ArgumentException("Database identifier is required.", NameOf(identifier))
         Return $"[{identifier.Replace("]", "]]")}]"
@@ -376,71 +580,6 @@ Module DatabaseManager
         ' Format with leading zeros, e.g., F0001
         Return prefix & nextNum.ToString().PadLeft(padLength, "0"c)
     End Function
-
-    Public Sub LoadAllowedColumns(entity As String, dgv As DataGridView, allowedHeader As List(Of (Column As String, DisplayName As String)))
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Using cmd As New SqlCommand($"SELECT c.name AS ColumnName
-        FROM sys.columns AS c
-        WHERE c.object_id = OBJECT_ID(N'dbo.{entity}')
-        ORDER BY c.column_id;", conn) ' this returns all colums row, by row, for the {entity} table
-                Using reader As SqlDataReader = cmd.ExecuteReader()
-                    While reader.Read()
-                        Dim columnName As String = reader(0).ToString()
-                        If (allowedHeader.Any(Function(u) String.Equals(u.Column, columnName, StringComparison.OrdinalIgnoreCase))) Then
-
-                            Dim foundName As String = allowedHeader.FirstOrDefault(Function(u) String.Equals(u.Column, columnName, StringComparison.OrdinalIgnoreCase)).DisplayName
-
-                            dgv.Columns.Add(columnName, foundName)
-                            dgv.Columns(columnName).DataPropertyName = columnName
-                        End If
-                    End While
-                End Using
-            End Using
-        End Using
-
-
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Dim header As String = String.Join(",", allowedHeader)
-            Using cmd As New SqlCommand($"SELECT * FROM dbo.{entity}", conn)
-                Using adapter As New SqlDataAdapter(cmd)
-                    Dim table As New DataTable()
-                    Try
-                        ' 3. Fill the DataTable (adapter opens/closes the connection automatically)
-                        adapter.Fill(table)
-
-                        ' 4. Bind the DataTable to the DataGrColumnView
-                        dgv.DataSource = table
-                    Catch ex As Exception
-                        MessageBox.Show("Error loading data: " & ex.Message)
-                    End Try
-                End Using
-            End Using
-        End Using
-    End Sub
-
-    Public Sub SearchLoadContents(entity As String, conditions As String, dgv As DataGridView, allowedHeader As List(Of (Column As String, DisplayName As String)))
-
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Dim header As String = String.Join(",", allowedHeader)
-            Using cmd As New SqlCommand($"SELECT * FROM dbo.{entity} WHERE {conditions}", conn)
-                Using adapter As New SqlDataAdapter(cmd)
-                    Dim table As New DataTable()
-                    Try
-                        ' 3. Fill the DataTable (adapter opens/closes the connection automatically)
-                        adapter.Fill(table)
-
-                        ' 4. Bind the DataTable to the DataGrColumnView
-                        dgv.DataSource = table
-                    Catch ex As Exception
-                        MessageBox.Show("Error loading data: " & ex.Message)
-                    End Try
-                End Using
-            End Using
-        End Using
-    End Sub
 
     ' get singular column, and the rows of values
     Public Function GetVectorColumn(column As String, entity As String, condition As String) As List(Of String)
@@ -480,15 +619,14 @@ Module DatabaseManager
 
         If columnName Is Nothing OrElse columnName.Length = 0 Then Return retValue
 
-        Dim columns As String = String.Join(", ", columnName.Select(Function(v) $"[{v}]"))
+        Dim columns As String = String.Join(", ", columnName.Select(Function(v) QuoteIdentifier(v)))
         Dim whereClause As String = If(String.IsNullOrWhiteSpace(conditions), "", $" WHERE {conditions}")
-        Dim query As String = $"SELECT TOP 1 {columns} FROM [{entity}]{whereClause};"
+        Dim query As String = $"SELECT TOP 1 {columns} FROM {QuoteIdentifier(entity)}{whereClause};"
 
         Using conn As New SqlConnection(ConnStr)
             conn.Open()
             Using cmd As New SqlCommand(query, conn)
                 Using reader As SqlDataReader = cmd.ExecuteReader()
-                    ' 3. Read the first matching row
                     If reader.Read() Then
                         For Each col As String In columnName
                             Dim rawVal As Object = reader(col)

@@ -5,7 +5,8 @@ The app requires SQL Server LocalDB with the `(LocalDB)\MSSQLLocalDB` instance. 
 1. `DatabaseCreator.sql` creates the schema.
 2. `Seed.sql` inserts sample employee, compensation, weekday attendance, job, and inventory data.
 3. `Password.sql` inserts sample login records.
-4. `DatabaseManager` generates any missing attendance rows in VB after migrations, applying each employee's Monday-Friday or Monday-Saturday schedule.
+4. `AdminUser.sql` adds the `admin` account with the `Administrator` role. Sign in with username `admin` and password `admin123`.
+5. `DatabaseManager` generates any missing attendance rows in VB after migrations, applying each employee's Monday-Friday or Monday-Saturday schedule.
 
 DbUp records completed migrations in `dbo.SchemaVersions`, so the seed scripts run once rather than being reinserted on every launch. Attendance seeding is idempotent and only inserts missing sample rows. Do not execute these scripts manually against a populated database.
 

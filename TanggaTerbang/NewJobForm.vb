@@ -1,5 +1,3 @@
-Imports Microsoft.Data.SqlClient
-
 Public Class NewJobForm
     Public IsEditMode As Boolean
     Public JobID As String
@@ -25,7 +23,7 @@ Public Class NewJobForm
 
     Private Sub LoadJob()
         Try
-            Dim row = DatabaseManager.GetSingularRowData("Job", {"JobID", "CarPlate", "Preliminary", "PostMortem", "Status", "CustomerName", "Cost", "Price", "Changes"}, "JobID='" & JobID.Replace("'", "''") & "'")
+            Dim row = DatabaseManager.GetRowByKey("Job", {"JobID", "CarPlate", "Preliminary", "PostMortem", "Status", "CustomerName", "Cost", "Price", "Changes"}, "JobID", JobID)
             If row Is Nothing Then Return
             Dim data = row.ToDictionary(Function(v) v.column, Function(v) v.value, StringComparer.OrdinalIgnoreCase)
             txtCustomer.Text = data("CustomerName")

@@ -1,5 +1,4 @@
 Imports System.Data
-Imports Microsoft.Data.SqlClient
 
 Public Class AttendanceForm
     Private Const PageSize As Integer = 6
@@ -44,7 +43,8 @@ Public Class AttendanceForm
     End Sub
 
     Private Function IsAttendanceManager(role As String) As Boolean
-        Return String.Equals(role, "Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
+        Return String.Equals(role, "Administrator", StringComparison.OrdinalIgnoreCase) OrElse
+               String.Equals(role, "Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
                String.Equals(role, "Assistant Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
                (role IsNot Nothing AndAlso role.IndexOf("HR", StringComparison.OrdinalIgnoreCase) >= 0)
     End Function
@@ -80,16 +80,9 @@ Public Class AttendanceForm
 
     Private Sub LoadEmployeeIds(currentEmployeeId As String)
         Try
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Using cmd As New SqlCommand("SELECT EmployeeID FROM dbo.Employee ORDER BY EmployeeID", conn)
-                    Using reader = cmd.ExecuteReader()
-                        While reader.Read()
-                            cboEmployee.Items.Add(reader("EmployeeID").ToString())
-                        End While
-                    End Using
-                End Using
-            End Using
+            For Each employeeId In DatabaseManager.GetAttendanceEmployeeIds()
+                cboEmployee.Items.Add(employeeId)
+            Next
 
             If Not cboEmployee.Items.Contains(currentEmployeeId) Then
                 cboEmployee.Items.Add(currentEmployeeId)
@@ -111,86 +104,62 @@ Public Class AttendanceForm
 
         Try
             dgvAttendance.Rows.Clear()
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Dim summaryFilter = If(canViewAllEmployees, String.Empty, " AND e.EmployeeID = @SummaryEmployeeID")
-                Dim sql = "SELECT e.EmployeeID, e.EmployeeDepartment, e.EmployeeRole, e.EmployeeFName, e.EmployeeLName, " &
-                          "a.EmployeeID AS AttendanceEmployeeID, a.HourStart, c.StartHour " &
-                          "FROM dbo.Employee AS e " &
-                          "LEFT JOIN dbo.EmployeeAttendance AS a ON a.EmployeeID = e.EmployeeID AND a.AttendanceDate = @AttendanceDate " &
-                          "LEFT JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = e.EmployeeID " &
-                          "WHERE e.EmployeeStatus <> 'dismissed'" & summaryFilter & "; " &
-                          "SELECT a.EmployeeID, a.AttendanceDate, e.EmployeeFName, e.EmployeeLName, " &
-                          "e.EmployeeDepartment, a.HourStart, a.HourEnd, a.TotalHour, c.NormalLength, c.StartHour " &
-                          "FROM dbo.EmployeeAttendance AS a " &
-                          "INNER JOIN dbo.Employee AS e ON e.EmployeeID = a.EmployeeID " &
-                          "INNER JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = a.EmployeeID " &
-                          "WHERE a.EmployeeID = @EmployeeID " &
-                          "ORDER BY a.AttendanceDate DESC;"
-                Using cmd As New SqlCommand(sql, conn)
-                    cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = Date.Today
-                    If Not canViewAllEmployees Then cmd.Parameters.AddWithValue("@SummaryEmployeeID", employeeId)
-                    cmd.Parameters.AddWithValue("@EmployeeID", employeeId)
-                    Using reader = cmd.ExecuteReader()
-                        Dim totalCount = 0
-                        Dim presentCount = 0
-                        Dim lateCount = 0
-                        Dim latestLateMinutes = -1
-                        Dim latestLateEmployee = String.Empty
+            Dim attendance = DatabaseManager.GetAttendanceData(employeeId, Date.Today, canViewAllEmployees)
+            Dim summaryRows = attendance.Tables(0)
+            Dim totalCount = 0
+            Dim presentCount = 0
+            Dim lateCount = 0
+            Dim latestLateMinutes = -1
+            Dim latestLateEmployee = String.Empty
 
-                        While reader.Read()
-                            If Not DatabaseManager.IsScheduledWorkday(Date.Today, reader("EmployeeDepartment").ToString(), reader("EmployeeRole").ToString()) Then Continue While
-                            totalCount += 1
-                            If Convert.IsDBNull(reader("AttendanceEmployeeID")) Then Continue While
+            For Each summary As DataRow In summaryRows.Rows
+                If Not DatabaseManager.IsScheduledWorkday(Date.Today, summary("EmployeeDepartment").ToString(), summary("EmployeeRole").ToString()) Then Continue For
+                totalCount += 1
+                If summary.IsNull("AttendanceEmployeeID") Then Continue For
 
-                            presentCount += 1
-                            If Not Convert.IsDBNull(reader("HourStart")) AndAlso Not Convert.IsDBNull(reader("StartHour")) Then
-                                Dim hourStart = DirectCast(reader("HourStart"), TimeSpan)
-                                Dim scheduledStart = DirectCast(reader("StartHour"), TimeSpan)
-                                If hourStart > scheduledStart Then
-                                    lateCount += 1
-                                    Dim lateMinutes = CInt((hourStart - scheduledStart).TotalMinutes)
-                                    If lateMinutes > latestLateMinutes Then
-                                        latestLateMinutes = lateMinutes
-                                        latestLateEmployee = (reader("EmployeeFName").ToString() & " " & reader("EmployeeLName").ToString()).Trim()
-                                    End If
-                                End If
-                            End If
-                        End While
-
-                        Dim attendancePercentage = If(totalCount = 0, 0, CInt(Math.Round(presentCount * 100.0 / totalCount, MidpointRounding.AwayFromZero)))
-                        lblPresentValue.Text = presentCount.ToString() & " / " & totalCount.ToString()
-                        lbl6.Text = attendancePercentage.ToString() & "% Attendance"
-                        lblLateValue.Text = lateCount.ToString()
-                        lbl9.Text = If(latestLateMinutes < 0, "No late arrivals", latestLateEmployee & " (" & latestLateMinutes.ToString() & "m)")
-
-                        If reader.NextResult() Then
-                            While reader.Read()
-                                Dim totalHours = Convert.ToDecimal(reader("TotalHour"))
-                                Dim normalLength = DirectCast(reader("NormalLength"), TimeSpan).TotalHours
-                                Dim normalHours = Math.Min(totalHours, CDec(normalLength))
-                                Dim overtimeHours = Math.Max(0D, totalHours - normalHours)
-                                Dim hourStart = DirectCast(reader("HourStart"), TimeSpan)
-                                Dim hourEnd = DirectCast(reader("HourEnd"), TimeSpan)
-                                Dim scheduledStart = DirectCast(reader("StartHour"), TimeSpan)
-                                Dim status = If(hourStart > scheduledStart, "Late", "Present")
-
-                                dgvAttendance.Rows.Add(
-                                    reader("EmployeeID").ToString(),
-                                    Convert.ToDateTime(reader("AttendanceDate")).ToString("yyyy-MM-dd"),
-                                    (reader("EmployeeFName").ToString() & " " & reader("EmployeeLName").ToString()).Trim(),
-                                    reader("EmployeeDepartment").ToString(),
-                                    hourStart.ToString("hh\:mm"),
-                                    hourEnd.ToString("hh\:mm"),
-                                    normalHours.ToString("0.##"),
-                                    overtimeHours.ToString("0.##"),
-                                    status,
-                                    String.Empty)
-                            End While
+                presentCount += 1
+                If Not summary.IsNull("HourStart") AndAlso Not summary.IsNull("StartHour") Then
+                    Dim hourStart = DirectCast(summary("HourStart"), TimeSpan)
+                    Dim scheduledStart = DirectCast(summary("StartHour"), TimeSpan)
+                    If hourStart > scheduledStart Then
+                        lateCount += 1
+                        Dim lateMinutes = CInt((hourStart - scheduledStart).TotalMinutes)
+                        If lateMinutes > latestLateMinutes Then
+                            latestLateMinutes = lateMinutes
+                            latestLateEmployee = (summary("EmployeeFName").ToString() & " " & summary("EmployeeLName").ToString()).Trim()
                         End If
-                    End Using
-                End Using
-            End Using
+                    End If
+                End If
+            Next
+
+            Dim attendancePercentage = If(totalCount = 0, 0, CInt(Math.Round(presentCount * 100.0 / totalCount, MidpointRounding.AwayFromZero)))
+            lblPresentValue.Text = presentCount.ToString() & " / " & totalCount.ToString()
+            lbl6.Text = attendancePercentage.ToString() & "% Attendance"
+            lblLateValue.Text = lateCount.ToString()
+            lbl9.Text = If(latestLateMinutes < 0, "No late arrivals", latestLateEmployee & " (" & latestLateMinutes.ToString() & "m)")
+
+            For Each record As DataRow In attendance.Tables(1).Rows
+                Dim totalHours = Convert.ToDecimal(record("TotalHour"))
+                Dim normalLength = DirectCast(record("NormalLength"), TimeSpan).TotalHours
+                Dim normalHours = Math.Min(totalHours, CDec(normalLength))
+                Dim overtimeHours = Math.Max(0D, totalHours - normalHours)
+                Dim hourStart = DirectCast(record("HourStart"), TimeSpan)
+                Dim hourEnd = DirectCast(record("HourEnd"), TimeSpan)
+                Dim scheduledStart = DirectCast(record("StartHour"), TimeSpan)
+                Dim status = If(hourStart > scheduledStart, "Late", "Present")
+
+                dgvAttendance.Rows.Add(
+                    record("EmployeeID").ToString(),
+                    Convert.ToDateTime(record("AttendanceDate")).ToString("yyyy-MM-dd"),
+                    (record("EmployeeFName").ToString() & " " & record("EmployeeLName").ToString()).Trim(),
+                    record("EmployeeDepartment").ToString(),
+                    hourStart.ToString("hh\:mm"),
+                    hourEnd.ToString("hh\:mm"),
+                    normalHours.ToString("0.##"),
+                    overtimeHours.ToString("0.##"),
+                    status,
+                    String.Empty)
+            Next
         Catch ex As Exception
             MessageBox.Show("Unable to load attendance: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

@@ -70,6 +70,8 @@ Friend Module Ui
 
         Dim role = If(employee.EmployeeRole, String.Empty)
         Dim department = If(employee.EmployeeDepartment, String.Empty)
+        If String.Equals(role, "Administrator", StringComparison.OrdinalIgnoreCase) Then Return True
+
         Dim isSupervisor = String.Equals(role, "Supervisor", StringComparison.OrdinalIgnoreCase) OrElse
                            String.Equals(role, "Assistant Supervisor", StringComparison.OrdinalIgnoreCase)
 

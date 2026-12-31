@@ -1,6 +1,6 @@
 Imports System.Drawing.Drawing2D
 Imports System.Drawing.Text
-Imports Microsoft.Data.SqlClient
+Imports System.Data
 
 Public Class MainForm
     Private Const PageSize As Integer = 6
@@ -123,31 +123,17 @@ Public Class MainForm
 
     Private Sub LoadDashboardData()
         Try
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
+            Dim dashboard = DatabaseManager.GetDashboardData()
+            lblTodayCount.Text = dashboard.Tables(0).Rows(0)("TodayCount").ToString()
+            lblProgressCount.Text = dashboard.Tables(1).Rows(0)("ProgressCount").ToString()
+            lblDoneCount.Text = dashboard.Tables(2).Rows(0)("DoneCount").ToString()
 
-                Dim countSql = "SELECT COUNT(*) FROM dbo.Job WHERE CAST(StartDate AS date) = CAST(GETDATE() AS date);" &
-                               "SELECT COUNT(*) FROM dbo.Job WHERE Status = 'In-Progress';" &
-                               "SELECT COUNT(*) FROM dbo.Job WHERE Status = 'Completed';"
-                Using cmd As New SqlCommand(countSql, conn)
-                    Using reader = cmd.ExecuteReader()
-                        If reader.Read() Then lblTodayCount.Text = reader(0).ToString()
-                        If reader.NextResult() AndAlso reader.Read() Then lblProgressCount.Text = reader(0).ToString()
-                        If reader.NextResult() AndAlso reader.Read() Then lblDoneCount.Text = reader(0).ToString()
-                    End Using
-                End Using
-
-                dgvJobs.Rows.Clear()
-                currentPage = 0
-                Using cmd As New SqlCommand("SELECT JobID, CustomerName, Status FROM dbo.Job ORDER BY StartDate DESC, JobID DESC", conn)
-                    Using reader = cmd.ExecuteReader()
-                        While reader.Read()
-                            Dim status = NormalizeStatus(reader("Status").ToString())
-                            dgvJobs.Rows.Add(reader("JobID").ToString(), reader("CustomerName").ToString(), status)
-                        End While
-                    End Using
-                End Using
-            End Using
+            dgvJobs.Rows.Clear()
+            currentPage = 0
+            For Each job As DataRow In dashboard.Tables(3).Rows
+                Dim status = NormalizeStatus(job("Status").ToString())
+                dgvJobs.Rows.Add(job("JobID").ToString(), job("CustomerName").ToString(), status)
+            Next
         Catch ex As Exception
             MessageBox.Show("Unable to load dashboard data: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

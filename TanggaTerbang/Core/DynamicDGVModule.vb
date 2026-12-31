@@ -12,24 +12,8 @@ Module DynamicDGVModule
         Public Property DateColumns As HashSet(Of String) = New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
         Public Property DefaultPlaceholder As String = "Search..."
         Public Property DatePlaceholder As String = "During and After (YYYY-MM-DD)"
-        ''' <summary>
-        ''' Optional fixed WHERE condition (without the 'WHERE' keyword), e.g., "EmployeeDepartment = 'IT'".
-        ''' </summary>
-        Public Property BaseWhereCondition As String = String.Empty
+        Public Property BaseFilters As List(Of DatabaseFilter) = New List(Of DatabaseFilter)()
     End Class
-
-    ''' <summary>
-    ''' Combines a search filter with the config's BaseWhereCondition (if present).
-    ''' </summary>
-    Private Function CombineWhereClause(baseCondition As String, searchCondition As String) As String
-        If String.IsNullOrWhiteSpace(baseCondition) Then
-            Return searchCondition
-        End If
-        If String.IsNullOrWhiteSpace(searchCondition) Then
-            Return baseCondition
-        End If
-        Return $"({baseCondition}) AND ({searchCondition})"
-    End Function
 
     ''' <summary>
     ''' Initializes the DataGridView, populates the ComboBox, and stores the default placeholder.
@@ -42,19 +26,14 @@ Module DynamicDGVModule
             config.DefaultPlaceholder = txtSearch.PlaceholderText
         End If
 
-        ' Load initial data (apply BaseWhereCondition if set)
-        If String.IsNullOrWhiteSpace(config.BaseWhereCondition) Then
-            DatabaseManager.LoadAllowedColumns(config.TableName, dgv, config.AllowedHeaders)
-            ApplyAllowedColumns(dgv, config.AllowedHeaders)
-        Else
-            DatabaseManager.SearchLoadContents(config.TableName, config.BaseWhereCondition, dgv, config.AllowedHeaders)
-            ApplyAllowedColumns(dgv, config.AllowedHeaders)
-        End If
+        dgv.DataSource = DatabaseManager.GetTableData(config.TableName,
+            config.AllowedHeaders.Select(Function(header) header.Id), config.BaseFilters)
+        ApplyAllowedColumns(dgv, config.AllowedHeaders)
 
         ' Populate search ComboBox
         cbxParameter.Items.Clear()
 
-        If config.SearchableColumns.Capacity > 0 And cbxParameter.Items.Count > 0 Then
+        If config.SearchableColumns IsNot Nothing AndAlso config.SearchableColumns.Count > 0 Then
             cbxParameter.Items.AddRange(config.SearchableColumns.Select(Function(c) c.Name).ToArray())
         End If
     End Sub
@@ -105,28 +84,27 @@ Module DynamicDGVModule
             Return
         End If
 
-        Dim searchFilter As String
-
-        ' Handle date columns
+        Dim comparison = DatabaseFilterComparison.Contains
         If config.DateColumns.Contains(searchColumnName) Then
             Dim formats As String() = {"yyyy", "yyyy-MM", "yyyy-MM-dd"}
             Dim parsedDate As DateTime
-
             If Not DateTime.TryParseExact(searchValue, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, parsedDate) Then
                 MessageBox.Show("Please enter a valid date (YYYY, YYYY-MM, or YYYY-MM-DD).")
                 Return
             End If
-
-            Dim formattedDate As String = parsedDate.ToString("yyyy-MM-dd")
-            searchFilter = $"{columnMatch.Id} >= '{formattedDate}'"
-        Else
-            ' Escape single quotes as a basic guard for string-based WHERE clauses
-            Dim safeValue As String = searchValue.Replace("'", "''")
-            searchFilter = $"{columnMatch.Id} LIKE '%{safeValue}%'"
+            searchValue = parsedDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            comparison = DatabaseFilterComparison.OnOrAfter
         End If
 
-        Dim finalWhere As String = CombineWhereClause(config.BaseWhereCondition, searchFilter)
-        DatabaseManager.SearchLoadContents(config.TableName, finalWhere, dgv, config.AllowedHeaders)
+        Dim filters As New List(Of DatabaseFilter)(If(config.BaseFilters, New List(Of DatabaseFilter)()))
+        filters.Add(New DatabaseFilter With {
+            .Column = columnMatch.Id,
+            .Value = searchValue,
+            .Comparison = comparison
+        })
+        dgv.DataSource = DatabaseManager.GetTableData(config.TableName,
+            config.AllowedHeaders.Select(Function(header) header.Id), filters)
+        ApplyAllowedColumns(dgv, config.AllowedHeaders)
     End Sub
 
     ''' <summary>

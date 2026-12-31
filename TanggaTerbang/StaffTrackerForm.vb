@@ -1,4 +1,4 @@
-Imports Microsoft.Data.SqlClient
+Imports System.Data
 
 Public Class StaffTrackerForm
 
@@ -23,27 +23,14 @@ Public Class StaffTrackerForm
         currentPage = 0
         dgvStaff.Rows.Clear()
         Try
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Dim sql = "SELECT EmployeeID, EmployeeFName, EmployeeLName, EmployeeRole, EmployeeDepartment, EmployeeKPI, EmployeeStatus FROM dbo.Employee"
-                If Not String.IsNullOrWhiteSpace(keyword) Then
-                    sql &= " WHERE EmployeeID LIKE @keyword OR EmployeeFName LIKE @keyword OR EmployeeLName LIKE @keyword OR EmployeeRole LIKE @keyword"
-                End If
-                sql &= " ORDER BY EmployeeID"
-                Using cmd As New SqlCommand(sql, conn)
-                    cmd.Parameters.AddWithValue("@keyword", "%" & keyword.Replace("'", "''") & "%")
-                    Using reader = cmd.ExecuteReader()
-                        While reader.Read()
-                            Dim rowIndex = dgvStaff.Rows.Add(reader("EmployeeID").ToString(),
-                                              (reader("EmployeeFName").ToString() & " " & reader("EmployeeLName").ToString()).Trim(),
-                                              reader("EmployeeRole").ToString(),
-                                              If(String.IsNullOrWhiteSpace(reader("EmployeeKPI").ToString()), "-", reader("EmployeeKPI").ToString()),
-                                              If(reader("EmployeeStatus").ToString() = "dismissed", "Inactive", "Active"))
-                            dgvStaff.Rows(rowIndex).Tag = reader("EmployeeID").ToString()
-                        End While
-                    End Using
-                End Using
-            End Using
+            For Each staff As DataRow In DatabaseManager.GetStaffList(keyword).Rows
+                Dim rowIndex = dgvStaff.Rows.Add(staff("EmployeeID").ToString(),
+                                  (staff("EmployeeFName").ToString() & " " & staff("EmployeeLName").ToString()).Trim(),
+                                  staff("EmployeeRole").ToString(),
+                                  If(String.IsNullOrWhiteSpace(staff("EmployeeKPI").ToString()), "-", staff("EmployeeKPI").ToString()),
+                                  If(staff("EmployeeStatus").ToString() = "dismissed", "Inactive", "Active"))
+                dgvStaff.Rows(rowIndex).Tag = staff("EmployeeID").ToString()
+            Next
         Catch ex As Exception
             MessageBox.Show("Unable to load staff: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

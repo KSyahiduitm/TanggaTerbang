@@ -1,4 +1,4 @@
-Imports Microsoft.Data.SqlClient
+Imports System.Data
 
 Public Class StockForm
 
@@ -22,26 +22,15 @@ Public Class StockForm
         currentPage = 0
         dgvStock.Rows.Clear()
         Try
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Dim sql = "SELECT PartId, PartName, PartCostUnit, PartQuantity FROM dbo.Inventory"
-                If Not String.IsNullOrWhiteSpace(keyword) Then sql &= " WHERE PartName LIKE @keyword OR PartId LIKE @keyword"
-                sql &= " ORDER BY PartName"
-                Using cmd As New SqlCommand(sql, conn)
-                    cmd.Parameters.AddWithValue("@keyword", "%" & keyword.Replace("'", "''") & "%")
-                    Using reader = cmd.ExecuteReader()
-                        While reader.Read()
-                            Dim quantity = CInt(reader("PartQuantity"))
-                            Dim partId = reader("PartId").ToString()
-                            Dim status = If(quantity <= 10, "Low Stock", "In Stock")
-                            Dim rowIndex = dgvStock.Rows.Add(reader("PartName").ToString(),
-                                              "RM " & Convert.ToDecimal(reader("PartCostUnit")).ToString("N2"),
-                                              quantity & " units", status)
-                            dgvStock.Rows(rowIndex).Tag = partId
-                        End While
-                    End Using
-                End Using
-            End Using
+            For Each item As DataRow In DatabaseManager.GetInventoryList(keyword).Rows
+                Dim quantity = CInt(item("PartQuantity"))
+                Dim partId = item("PartId").ToString()
+                Dim status = If(quantity <= 10, "Low Stock", "In Stock")
+                Dim rowIndex = dgvStock.Rows.Add(item("PartName").ToString(),
+                                  "RM " & Convert.ToDecimal(item("PartCostUnit")).ToString("N2"),
+                                  quantity & " units", status)
+                dgvStock.Rows(rowIndex).Tag = partId
+            Next
         Catch ex As Exception
             MessageBox.Show("Unable to load inventory: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

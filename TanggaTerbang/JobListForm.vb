@@ -1,4 +1,4 @@
-Imports Microsoft.Data.SqlClient
+Imports System.Data
 
 Public Class JobListForm
 
@@ -22,26 +22,13 @@ Public Class JobListForm
         currentPage = 0
         dgvJobs.Rows.Clear()
         Try
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Dim sql = "SELECT JobID, CustomerName, CarPlate, Preliminary, Status FROM dbo.Job"
-                If Not String.IsNullOrWhiteSpace(keyword) Then
-                    sql &= " WHERE JobID LIKE @keyword OR CustomerName LIKE @keyword OR CarPlate LIKE @keyword"
-                End If
-                sql &= " ORDER BY StartDate DESC, JobID DESC"
-                Using cmd As New SqlCommand(sql, conn)
-                    cmd.Parameters.AddWithValue("@keyword", "%" & keyword.Replace("'", "''") & "%")
-                    Using reader = cmd.ExecuteReader()
-                        While reader.Read()
-                            Dim status = reader("Status").ToString().Replace("In-Progress", "In Progress").Replace("Completed", "Done")
-                            Dim rowIndex = dgvJobs.Rows.Add(reader("JobID").ToString(),
-                                             reader("CustomerName").ToString() & " (" & reader("CarPlate").ToString() & ")",
-                                             If(reader.IsDBNull(reader.GetOrdinal("Preliminary")), "", reader("Preliminary").ToString()), status)
-                            dgvJobs.Rows(rowIndex).Tag = reader("JobID").ToString()
-                        End While
-                    End Using
-                End Using
-            End Using
+            For Each job As DataRow In DatabaseManager.GetJobList(keyword).Rows
+                Dim status = job("Status").ToString().Replace("In-Progress", "In Progress").Replace("Completed", "Done")
+                Dim rowIndex = dgvJobs.Rows.Add(job("JobID").ToString(),
+                                 job("CustomerName").ToString() & " (" & job("CarPlate").ToString() & ")",
+                                 If(job.IsNull("Preliminary"), "", job("Preliminary").ToString()), status)
+                dgvJobs.Rows(rowIndex).Tag = job("JobID").ToString()
+            Next
         Catch ex As Exception
             MessageBox.Show("Unable to load jobs: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

@@ -1,5 +1,3 @@
-Imports Microsoft.Data.SqlClient
-
 Public Class NewItemForm
     Public IsEditMode As Boolean
     Public ItemID As String
@@ -30,7 +28,7 @@ Public Class NewItemForm
 
     Private Sub LoadItem()
         Try
-            Dim row = DatabaseManager.GetSingularRowData("Inventory", {"PartId", "PartName", "PartDescription", "PartQuantity", "PartCostUnit", "PartPriceUnit", "Supplier"}, "PartId='" & ItemID.Replace("'", "''") & "'")
+            Dim row = DatabaseManager.GetRowByKey("Inventory", {"PartId", "PartName", "PartDescription", "PartQuantity", "PartCostUnit", "PartPriceUnit", "Supplier"}, "PartId", ItemID)
             If row Is Nothing Then Return
             Dim data = row.ToDictionary(Function(v) v.column, Function(v) v.value, StringComparer.OrdinalIgnoreCase)
             txtPartId.Text = data("PartId")

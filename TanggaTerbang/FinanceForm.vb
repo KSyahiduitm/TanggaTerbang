@@ -2,7 +2,6 @@ Imports System.Data
 Imports System.Drawing.Printing
 Imports System.IO
 Imports System.Text
-Imports Microsoft.Data.SqlClient
 
 Public Class FinanceForm
     Private ReadOnly printDocument As New PrintDocument()
@@ -32,59 +31,34 @@ Public Class FinanceForm
     Private Sub LoadFinance()
         dgvCompleted.Rows.Clear()
         Try
-            Dim monthDate = GetSelectedMonth()
-            Dim monthEnd = monthDate.AddMonths(1)
-            Dim sql = "SELECT COUNT(*) AS JobCount, ISNULL(SUM(Price),0) AS Sales, ISNULL(SUM(Cost),0) AS Cost " &
-                      "FROM dbo.Job WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd; " &
-                      "SELECT TOP 8 JobID, CustomerName, Price FROM dbo.Job " &
-                      "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd " &
-                      "ORDER BY EndDate DESC, JobID DESC; " &
-                      "SELECT ISNULL(DAY(EndDate),0) AS JobDay, ISNULL(SUM(Price),0) AS Sales FROM dbo.Job " &
-                      "WHERE Status='Completed' AND EndDate >= @MonthStart AND EndDate < @MonthEnd GROUP BY DAY(EndDate); " &
-                      "SELECT ISNULL(SUM(Price),0) AS PreviousSales FROM dbo.Job " &
-                      "WHERE Status='Completed' AND EndDate >= @PreviousMonthStart AND EndDate < @MonthStart;"
-            Using conn As New SqlConnection(DatabaseManager.ConnStr)
-                conn.Open()
-                Using cmd As New SqlCommand(sql, conn)
-                    cmd.Parameters.Add("@MonthStart", SqlDbType.Date).Value = monthDate
-                    cmd.Parameters.Add("@MonthEnd", SqlDbType.Date).Value = monthEnd
-                    cmd.Parameters.Add("@PreviousMonthStart", SqlDbType.Date).Value = monthDate.AddMonths(-1)
-                    Using reader = cmd.ExecuteReader()
-                        Dim currentSales = 0D
-                        If reader.Read() Then
-                            currentSales = Convert.ToDecimal(reader("Sales"))
-                            lblJobsValue.Text = reader("JobCount").ToString()
-                            lblSalesValue.Text = "RM " & currentSales.ToString("N2")
-                            lblCostValue.Text = "RM " & Convert.ToDecimal(reader("Cost")).ToString("N2")
-                        End If
-                        If reader.NextResult() Then
-                            While reader.Read()
-                                dgvCompleted.Rows.Add(reader("JobID").ToString(), reader("CustomerName").ToString(), "RM " & Convert.ToDecimal(reader("Price")).ToString("N2"))
-                            End While
-                        End If
-                        Array.Clear(chartValues, 0, chartValues.Length)
-                        If reader.NextResult() Then
-                            While reader.Read()
-                                Dim day = CInt(reader("JobDay"))
-                                Dim bucket = Math.Min(7, (day - 1) \ 4)
-                                chartValues(bucket) += CInt(Math.Min(Integer.MaxValue, Convert.ToDecimal(reader("Sales"))))
-                            End While
-                        End If
-                        If reader.NextResult() AndAlso reader.Read() Then
-                            Dim previousSales = Convert.ToDecimal(reader("PreviousSales"))
-                            If previousSales = 0D Then
-                                lbl6.Text = If(currentSales = 0D, "0% vs last month", "New this month")
-                                lbl6.ForeColor = If(currentSales = 0D, Color.FromArgb(95, 103, 117), Color.FromArgb(30, 132, 73))
-                            Else
-                                Dim changePercentage = (currentSales - previousSales) / previousSales * 100D
-                                lbl6.Text = changePercentage.ToString("+0.##;-0.##;0", Globalization.CultureInfo.InvariantCulture) & "% vs last month"
-                                lbl6.ForeColor = If(changePercentage > 0D, Color.FromArgb(30, 132, 73),
-                                                    If(changePercentage < 0D, Color.FromArgb(185, 28, 28), Color.FromArgb(95, 103, 117)))
-                            End If
-                        End If
-                    End Using
-                End Using
-            End Using
+            Dim report = DatabaseManager.GetFinanceData(GetSelectedMonth())
+            Dim summary = report.Tables(0).Rows(0)
+            Dim currentSales = Convert.ToDecimal(summary("Sales"))
+            lblJobsValue.Text = summary("JobCount").ToString()
+            lblSalesValue.Text = "RM " & currentSales.ToString("N2")
+            lblCostValue.Text = "RM " & Convert.ToDecimal(summary("Cost")).ToString("N2")
+
+            For Each job As DataRow In report.Tables(1).Rows
+                dgvCompleted.Rows.Add(job("JobID").ToString(), job("CustomerName").ToString(), "RM " & Convert.ToDecimal(job("Price")).ToString("N2"))
+            Next
+
+            Array.Clear(chartValues, 0, chartValues.Length)
+            For Each dailySales As DataRow In report.Tables(2).Rows
+                Dim day = CInt(dailySales("JobDay"))
+                Dim bucket = Math.Min(7, (day - 1) \ 4)
+                chartValues(bucket) += CInt(Math.Min(Integer.MaxValue, Convert.ToDecimal(dailySales("Sales"))))
+            Next
+
+            Dim previousSales = Convert.ToDecimal(report.Tables(3).Rows(0)("PreviousSales"))
+            If previousSales = 0D Then
+                lbl6.Text = If(currentSales = 0D, "0% vs last month", "New this month")
+                lbl6.ForeColor = If(currentSales = 0D, Color.FromArgb(95, 103, 117), Color.FromArgb(30, 132, 73))
+            Else
+                Dim changePercentage = (currentSales - previousSales) / previousSales * 100D
+                lbl6.Text = changePercentage.ToString("+0.##;-0.##;0", Globalization.CultureInfo.InvariantCulture) & "% vs last month"
+                lbl6.ForeColor = If(changePercentage > 0D, Color.FromArgb(30, 132, 73),
+                                    If(changePercentage < 0D, Color.FromArgb(185, 28, 28), Color.FromArgb(95, 103, 117)))
+            End If
         Catch ex As Exception
             MessageBox.Show("Unable to load finance data: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try

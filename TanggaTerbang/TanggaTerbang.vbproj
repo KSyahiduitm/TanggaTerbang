@@ -24,6 +24,7 @@
     <EmbeddedResource Include="Core\DatabaseCreator.sql" LogicalName="TanggaTerbang.Migrations.001_CreateSchema.sql" />
     <EmbeddedResource Include="Core\Seed.sql" LogicalName="TanggaTerbang.Migrations.002_SeedData.sql" />
     <EmbeddedResource Include="Core\Password.sql" LogicalName="TanggaTerbang.Migrations.003_SeedAuthentication.sql" />
+    <EmbeddedResource Include="Core\AdminUser.sql" LogicalName="TanggaTerbang.Migrations.004_AdminUser.sql" />
     <None Update="Resources\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

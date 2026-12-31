@@ -1,7 +1,3 @@
-Imports System.Security.Cryptography
-Imports System.Text
-Imports Microsoft.Data.SqlClient
-
 Public Class AddStaffForm
     Public IsEditMode As Boolean
     Public EmployeeID As String
@@ -36,7 +32,7 @@ Public Class AddStaffForm
 
     Private Sub LoadStaff()
         Try
-            Dim row = DatabaseManager.GetSingularRowData("Employee", {"EmployeeID", "EmployeeRole", "EmployeeDepartment", "EmployeeIC", "EmployeeDOB", "EmployeeLName", "EmployeeFName", "EmployeeStartDate", "EmployeeKPI", "EmployeeAddress", "EmployeeStatus", "EmployeePhone", "EmployeeEmail"}, "EmployeeID='" & EmployeeID.Replace("'", "''") & "'")
+            Dim row = DatabaseManager.GetRowByKey("Employee", {"EmployeeID", "EmployeeRole", "EmployeeDepartment", "EmployeeIC", "EmployeeDOB", "EmployeeLName", "EmployeeFName", "EmployeeStartDate", "EmployeeKPI", "EmployeeAddress", "EmployeeStatus", "EmployeePhone", "EmployeeEmail"}, "EmployeeID", EmployeeID)
             If row Is Nothing Then Return
             Dim data = row.ToDictionary(Function(v) v.column, Function(v) v.value, StringComparer.OrdinalIgnoreCase)
             txtEmployeeId.Text = data("EmployeeID")
@@ -53,7 +49,7 @@ Public Class AddStaffForm
             dtpBirth.Value = DateTime.Parse(data("EmployeeDOB"))
             dtpStart.Value = DateTime.Parse(data("EmployeeStartDate"))
 
-            Dim compensation = DatabaseManager.GetSingularRowData("EmployeeCompensation", {"StartHour", "EndHour", "NormalRate", "OvertimeRate"}, "EmployeeID='" & EmployeeID.Replace("'", "''") & "'")
+            Dim compensation = DatabaseManager.GetRowByKey("EmployeeCompensation", {"StartHour", "EndHour", "NormalRate", "OvertimeRate"}, "EmployeeID", EmployeeID)
             If compensation IsNot Nothing Then
                 Dim comp = compensation.ToDictionary(Function(v) v.column, Function(v) v.value, StringComparer.OrdinalIgnoreCase)
                 txtNormalRate.Text = comp("NormalRate")
@@ -102,26 +98,13 @@ Public Class AddStaffForm
                 ("NormalRate", normalRate.ToString("0.00", Globalization.CultureInfo.InvariantCulture)),
                 ("NormalLength", (dtpEndHour.Value.TimeOfDay - dtpStartHour.Value.TimeOfDay).ToString("c", Globalization.CultureInfo.InvariantCulture)),
                 ("OvertimeRate", overtimeRate.ToString("0.00", Globalization.CultureInfo.InvariantCulture))}
-            Dim authValues As List(Of (column As String, value As String)) = Nothing
-            If Not IsEditMode Then
-                authValues = New List(Of (column As String, value As String)) From {
-                    ("EmployeeID", employeeId), ("Username", txtUsername.Text.Trim()),
-                    ("Password", HashPasswordSHA256(txtPassword.Text))}
-            End If
-            DatabaseManager.SaveStaff(employeeValues, compensationValues, authValues, employeeId, IsEditMode)
+            DatabaseManager.SaveStaff(employeeValues, compensationValues, txtUsername.Text.Trim(), txtPassword.Text, employeeId, IsEditMode)
             MessageBox.Show("Staff added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Ui.GoToPage(Me, New StaffTrackerForm())
         Catch ex As Exception
             MessageBox.Show("Unable to save staff: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
-
-    Private Shared Function HashPasswordSHA256(password As String) As String
-        Using sha = SHA256.Create()
-            Dim bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(password))
-            Return Convert.ToHexString(bytes)
-        End Using
-    End Function
 
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
         Ui.GoToPage(Me, New StaffTrackerForm())
