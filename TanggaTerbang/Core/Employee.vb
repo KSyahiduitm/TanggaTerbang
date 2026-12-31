@@ -20,38 +20,7 @@
     Public Property EmployeePhone As String
     Public Property EmployeeEmail As String
 
-    ' Optional: empty constructor (useful for serialization / data binding)
     Public Sub New()
     End Sub
-
-    ' Optional: parameterized constructor for required (NOT NULL) columns
-    Public Sub New(employeeID As String,
-                   employeeRole As String,
-                   employeeDepartment As String,
-                   employeeIC As String,
-                   employeeDOB As DateTime,
-                   employeeLName As String,
-                   employeeFName As String,
-                   employeeStartDate As DateTime,
-                   employeePhone As String,
-                   Optional employeeStatus As String = STATUS_FULL_TIME)
-        Me.EmployeeID = employeeID
-        Me.EmployeeRole = employeeRole
-        Me.EmployeeDepartment = employeeDepartment
-        Me.EmployeeIC = employeeIC
-        Me.EmployeeDOB = employeeDOB
-        Me.EmployeeLName = employeeLName
-        Me.EmployeeFName = employeeFName
-        Me.EmployeeStartDate = employeeStartDate
-        Me.EmployeePhone = employeePhone
-        Me.EmployeeStatus = employeeStatus
-    End Sub
-
-    ' Optional: convenience property for display
-    Public ReadOnly Property FullName As String
-        Get
-            Return $"{EmployeeFName} {EmployeeLName}".Trim()
-        End Get
-    End Property
 
 End Class

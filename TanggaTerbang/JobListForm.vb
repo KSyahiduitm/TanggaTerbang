@@ -7,7 +7,9 @@ Public Class JobListForm
 
     Private Sub JobListForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
+        Ui.SetIcon(btnEdit, &HE8FA, Color.FromArgb(27, 36, 48))
         Ui.RoundCorners(btnNew, 7)
+        Ui.RoundCorners(btnEdit, 7)
         Ui.DrawCard(pnlSearch)
         pic4.Image = Ui.Glyph(Me, &HE721, Color.FromArgb(95, 103, 117))
         Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
@@ -52,6 +54,14 @@ Public Class JobListForm
     Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
         txtSearch.Clear()
         LoadJobs()
+    End Sub
+
+    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If dgvJobs.SelectedRows.Count = 0 Then
+            MessageBox.Show("Select a job to edit.", "No Job Selected", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+        Ui.GoToPage(Me, New NewJobForm With {.IsEditMode = True, .JobID = CStr(dgvJobs.SelectedRows(0).Tag)})
     End Sub
 
     Private Sub dgvJobs_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvJobs.CellDoubleClick

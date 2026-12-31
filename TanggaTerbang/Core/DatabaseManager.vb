@@ -20,62 +20,6 @@ End Class
 Module DatabaseManager
     Private ConnStr As String
 
-    Public Function GetChainedRow(
-    entities As List(Of String),
-    joins As List(Of (fromKey As String, toFKKey As String)),
-    startWhereColumn As String,
-    startWhereValue As String,
-    targetColumns As String()
-) As List(Of (column As String, value As String))
-
-        If entities Is Nothing OrElse entities.Count = 0 Then
-            Throw New ArgumentException("At least one entity is required.", NameOf(entities))
-        End If
-        If joins Is Nothing OrElse joins.Count <> entities.Count - 1 Then
-            Throw New ArgumentException("Joins count must be exactly one less than entities count.", NameOf(joins))
-        End If
-        If targetColumns Is Nothing OrElse targetColumns.Length = 0 Then
-            Throw New ArgumentException("At least one target column is required.", NameOf(targetColumns))
-        End If
-
-        Dim q = Function(name As String) $"[{name.Replace("]", "]]")}]"
-        Dim sb As New System.Text.StringBuilder()
-        Dim lastAlias As String = $"t{entities.Count - 1}"
-
-        Dim selectCols As String = String.Join(", ", targetColumns.Select(Function(c) $"{lastAlias}.{q(c)}"))
-        sb.Append($"SELECT TOP 1 {selectCols} FROM {q(entities(0))} AS t0")
-
-        For i As Integer = 1 To entities.Count - 1
-            Dim prevAlias As String = $"t{i - 1}"
-            Dim currAlias As String = $"t{i}"
-            Dim link = joins(i - 1)
-
-            sb.Append($" INNER JOIN {q(entities(i))} AS {currAlias} ")
-            sb.Append($"ON {prevAlias}.{q(link.fromKey)} = {currAlias}.{q(link.toFKKey)}")
-        Next
-
-        sb.Append($" WHERE t0.{q(startWhereColumn)} = @startVal;")
-
-        Dim result As New List(Of (column As String, value As String))()
-
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Using cmd As New SqlCommand(sb.ToString(), conn)
-                cmd.Parameters.Add(New SqlParameter("@startVal", If(startWhereValue Is Nothing, DBNull.Value, startWhereValue)))
-
-                Using reader As SqlDataReader = cmd.ExecuteReader()
-                    If reader.Read() Then
-                        For Each col In targetColumns
-                            Dim val As String = If(IsDBNull(reader(col)), String.Empty, reader(col).ToString())
-                            result.Add((col, val))
-                        Next
-                    End If
-                End Using
-            End Using
-        End Using
-
-        Return result
-    End Function
     Public Sub StartDatabase()
         Dim appDataFolder As String = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -473,7 +417,10 @@ Module DatabaseManager
         Next
 
         Dim safeEntity As String = $"[{entity.Replace("]", "]]")}]"
-        Dim setClauses As String = String.Join(", ", values.Select(Function(v, i) $"[{v.column.Replace("]", "]]")}] = @p{i}"))
+        Dim updateValues = values.Where(Function(v) Not String.Equals(v.column, whereColumn, StringComparison.OrdinalIgnoreCase)).ToList()
+        If updateValues.Count = 0 Then Throw New InvalidOperationException($"Update of {entity} has no columns other than the key.")
+
+        Dim setClauses As String = String.Join(", ", updateValues.Select(Function(v, i) $"[{v.column.Replace("]", "]]")}] = @p{i}"))
         Dim safeWhereCol As String = $"[{whereColumn.Replace("]", "]]")}]"
 
         Dim query As String = $"UPDATE {safeEntity} SET {setClauses} WHERE {safeWhereCol} = @w0"
@@ -481,12 +428,14 @@ Module DatabaseManager
         Using conn As New SqlConnection(ConnStr)
             conn.Open()
             Using cmd As New SqlCommand(query, conn)
-                For i As Integer = 0 To values.Count - 1
-                    Dim rawVal As Object = values(i).value
+                For i As Integer = 0 To updateValues.Count - 1
+                    Dim rawVal As Object = updateValues(i).value
                     cmd.Parameters.Add(New SqlParameter($"@p{i}", If(rawVal Is Nothing, DBNull.Value, rawVal)))
                 Next
 
-                cmd.Parameters.Add(New SqlParameter("@w0", If(whereValue Is Nothing, DBNull.Value, whereValue)))
+                Dim keyParameter As New SqlParameter("@w0", SqlDbType.VarChar, 255)
+                keyParameter.Value = If(whereValue Is Nothing, CType(DBNull.Value, Object), whereValue)
+                cmd.Parameters.Add(keyParameter)
 
                 If cmd.ExecuteNonQuery() <> 1 Then Throw New InvalidOperationException($"Update of {entity} did not affect exactly one row.")
             End Using
@@ -582,96 +531,6 @@ Module DatabaseManager
     End Function
 
     ' get singular column, and the rows of values
-    Public Function GetVectorColumn(column As String, entity As String, condition As String) As List(Of String)
-        Dim query As String = $"SELECT {column} FROM {entity} WHERE {condition};"
-        Dim columnValues As New List(Of String)()
-
-        Using conn As New SqlConnection(ConnStr)
-            Using cmd As New SqlCommand(query, conn)
-                conn.Open()
-
-                Using reader As SqlDataReader = cmd.ExecuteReader()
-                    While reader.Read()
-                        If Not reader.IsDBNull(0) Then
-                            columnValues.Add(reader.GetString(0))
-                        End If
-                    End While
-                End Using
-            End Using
-        End Using
-
-        Return columnValues
-    End Function
-
-    ' this will return one value, use this for dashboard elements
-    Public Function GetAggregateData(entity As String, aggregateFunction As String, columnName As String, conditions As String) As Object
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Dim query As String = $"SELECT {aggregateFunction}({columnName}) FROM dbo.{entity} WHERE {conditions}"
-            Using cmd As New SqlCommand(query, conn)
-                Return cmd.ExecuteScalar().ToString()
-            End Using
-        End Using
-    End Function
-
-    Public Function GetSingularRowData(entity As String, columnName As String(), Optional conditions As String = "1=1") As List(Of (column As String, value As String))
-        Dim retValue As New List(Of (column As String, value As String))()
-
-        If columnName Is Nothing OrElse columnName.Length = 0 Then Return retValue
-
-        Dim columns As String = String.Join(", ", columnName.Select(Function(v) QuoteIdentifier(v)))
-        Dim whereClause As String = If(String.IsNullOrWhiteSpace(conditions), "", $" WHERE {conditions}")
-        Dim query As String = $"SELECT TOP 1 {columns} FROM {QuoteIdentifier(entity)}{whereClause};"
-
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Using cmd As New SqlCommand(query, conn)
-                Using reader As SqlDataReader = cmd.ExecuteReader()
-                    If reader.Read() Then
-                        For Each col As String In columnName
-                            Dim rawVal As Object = reader(col)
-                            Dim strVal As String = If(IsDBNull(rawVal), String.Empty, rawVal.ToString())
-                            retValue.Add((col, strVal))
-                        Next
-                        Return retValue
-                    End If
-                End Using
-            End Using
-        End Using
-
-        Return Nothing
-    End Function
-
-    Public Function GetRowData(entity As String, columnName As String(), Optional conditions As String = "1=1") As List(Of (row As Integer, value As List(Of (column As String, value As String))))
-        Dim retValue As New List(Of (row As Integer, value As List(Of (column As String, value As String))))
-        If columnName Is Nothing OrElse columnName.Length = 0 Then Return retValue
-        Dim columns As String = String.Join(", ", columnName.Select(Function(v) $"[{v}]"))
-        Dim whereClause As String = If(String.IsNullOrWhiteSpace(conditions), "", $" WHERE {conditions}")
-        Dim query As String = $"SELECT {columns} FROM [{entity}]{whereClause};"
-        Dim i As Integer = 1
-        Using conn As New SqlConnection(ConnStr)
-            conn.Open()
-            Using cmd As New SqlCommand(query, conn)
-                Using reader As SqlDataReader = cmd.ExecuteReader()
-                    While reader.Read()
-                        Dim rowValue As New List(Of (column As String, value As String))()
-
-                        For Each col As String In columnName
-                            Dim rawVal As Object = reader(col)
-                            Dim strVal As String = If(IsDBNull(rawVal), String.Empty, rawVal.ToString())
-                            rowValue.Add((col, strVal))
-                        Next
-
-                        retValue.Add((i, rowValue))
-                        i += 1
-                    End While
-                End Using
-            End Using
-        End Using
-
-        Return retValue
-    End Function
-
     Public Function ValidateUser(username As String, plaintextPassword As String) As Employee
         Dim employeeId As String = Nothing ' Or String, depending on your EmployeeID column type
 
