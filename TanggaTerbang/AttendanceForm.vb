@@ -40,6 +40,33 @@ Public Class AttendanceForm
         LoadEmployeeIds(employee.EmployeeID)
         AddHandler cboEmployee.SelectedIndexChanged, AddressOf cboEmployee_SelectedIndexChanged
         LoadAttendance()
+        RefreshClockButton()
+    End Sub
+
+    Private Function GetClockEmployeeId() As String
+        Dim employee = Session.CurrentEmployee
+        If employee Is Nothing Then Throw New InvalidOperationException("No employee is signed in.")
+        If cboEmployee IsNot Nothing AndAlso cboEmployee.SelectedItem IsNot Nothing Then Return cboEmployee.SelectedItem.ToString()
+        Return employee.EmployeeID
+    End Function
+
+    Private Sub RefreshClockButton()
+        Try
+            Select Case DatabaseManager.GetAttendanceClockStatus(GetClockEmployeeId(), Date.Today)
+                Case AttendanceClockStatus.NotClockedIn
+                    btnClock.Text = " Clock In"
+                    btnClock.Enabled = True
+                Case AttendanceClockStatus.ClockedIn
+                    btnClock.Text = " Clock Out"
+                    btnClock.Enabled = True
+                Case AttendanceClockStatus.ClockedOut
+                    btnClock.Text = " Clocked Out"
+                    btnClock.Enabled = False
+            End Select
+        Catch ex As Exception
+            btnClock.Enabled = False
+            MessageBox.Show("Unable to check clock status: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
     Private Function IsAttendanceManager(role As String) As Boolean
@@ -178,13 +205,36 @@ Public Class AttendanceForm
 
     Private Sub cboEmployee_SelectedIndexChanged(sender As Object, e As EventArgs)
         LoadAttendance()
+        RefreshClockButton()
     End Sub
 
     Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
         LoadAttendance()
+        RefreshClockButton()
     End Sub
 
-    Private Sub dgvAttendance_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvAttendance.CellContentClick
+    Private Sub btnClock_Click(sender As Object, e As EventArgs) Handles btnClock.Click
+        If Session.CurrentEmployee Is Nothing Then Return
 
+        Try
+            Dim employeeId = GetClockEmployeeId()
+            Dim result = DatabaseManager.RecordAttendancePunch(employeeId, Date.Today, DateTime.Now.TimeOfDay)
+            Select Case result.CurrentStatus
+                Case AttendanceClockStatus.ClockedIn
+                    MessageBox.Show("Clock-in recorded successfully for " & employeeId & ".", "Attendance", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Case AttendanceClockStatus.ClockedOut
+                    If result.PreviousStatus = AttendanceClockStatus.ClockedIn Then
+                        MessageBox.Show("Clock-out recorded successfully for " & employeeId & ".", "Attendance", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Else
+                        MessageBox.Show("Employee " & employeeId & " has already clocked out today.", "Attendance", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    End If
+            End Select
+            LoadAttendance()
+            RefreshClockButton()
+        Catch ex As InvalidOperationException
+            MessageBox.Show(ex.Message, "Clock In / Out", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As Exception
+            MessageBox.Show("Unable to record attendance: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 End Class

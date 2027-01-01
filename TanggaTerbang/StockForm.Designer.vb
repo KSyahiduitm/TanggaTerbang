@@ -15,6 +15,7 @@ Partial Class StockForm
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         pnlSidebar = New Panel()
+        btnAttendance = New Button()
         picLogo = New PictureBox()
         lbl1 = New Label()
         lbl2 = New Label()
@@ -27,6 +28,7 @@ Partial Class StockForm
         btnLogout = New Button()
         lblTitle = New Label()
         lblSubtitle = New Label()
+        btnEdit = New Button()
         btnNew = New Button()
         pnlSearch = New Panel()
         pic4 = New PictureBox()
@@ -36,14 +38,13 @@ Partial Class StockForm
         lbl5 = New Label()
         lbl6 = New Label()
         dgvStock = New DataGridView()
-        lblPageInfo = New Label()
-        btnPrev = New Button()
-        btnNext = New Button()
         dgvStockCol0 = New DataGridViewTextBoxColumn()
         dgvStockCol1 = New DataGridViewTextBoxColumn()
         dgvStockCol2 = New DataGridViewTextBoxColumn()
         dgvStockCol3 = New DataGridViewTextBoxColumn()
-        btnAttendance = New Button()
+        lblPageInfo = New Label()
+        btnPrev = New Button()
+        btnNext = New Button()
         pnlSidebar.SuspendLayout()
         CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
         pnlSearch.SuspendLayout()
@@ -71,6 +72,23 @@ Partial Class StockForm
         pnlSidebar.Size = New Size(242, 620)
         pnlSidebar.TabIndex = 0
         ' 
+        ' btnAttendance
+        ' 
+        btnAttendance.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnAttendance.Cursor = Cursors.Hand
+        btnAttendance.FlatAppearance.BorderSize = 0
+        btnAttendance.FlatStyle = FlatStyle.Flat
+        btnAttendance.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
+        btnAttendance.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
+        btnAttendance.Location = New Point(20, 428)
+        btnAttendance.Name = "btnAttendance"
+        btnAttendance.Size = New Size(202, 49)
+        btnAttendance.TabIndex = 11
+        btnAttendance.Text = "Attendance"
+        btnAttendance.TextAlign = ContentAlignment.MiddleLeft
+        btnAttendance.UseMnemonic = False
+        btnAttendance.UseVisualStyleBackColor = False
+        ' 
         ' picLogo
         ' 
         picLogo.Location = New Point(23, 38)
@@ -83,7 +101,7 @@ Partial Class StockForm
         ' lbl1
         ' 
         lbl1.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lbl1.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl1.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
         lbl1.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lbl1.Location = New Point(104, 35)
         lbl1.Name = "lbl1"
@@ -96,7 +114,7 @@ Partial Class StockForm
         ' lbl2
         ' 
         lbl2.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lbl2.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lbl2.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
         lbl2.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lbl2.Location = New Point(104, 56)
         lbl2.Name = "lbl2"
@@ -237,7 +255,7 @@ Partial Class StockForm
         ' lblSubtitle
         ' 
         lblSubtitle.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
-        lblSubtitle.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        lblSubtitle.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
         lblSubtitle.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
         lblSubtitle.Location = New Point(269, 72)
         lblSubtitle.Name = "lblSubtitle"
@@ -246,6 +264,22 @@ Partial Class StockForm
         lblSubtitle.Text = "Track spare parts and workshop supplies"
         lblSubtitle.TextAlign = ContentAlignment.MiddleLeft
         lblSubtitle.UseMnemonic = False
+        ' 
+        ' btnEdit
+        ' 
+        btnEdit.BackColor = Color.FromArgb(CByte(253), CByte(185), CByte(39))
+        btnEdit.Cursor = Cursors.Hand
+        btnEdit.FlatAppearance.BorderColor = Color.FromArgb(CByte(243), CByte(227), CByte(181))
+        btnEdit.FlatStyle = FlatStyle.Flat
+        btnEdit.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnEdit.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnEdit.Location = New Point(914, 45)
+        btnEdit.Name = "btnEdit"
+        btnEdit.Size = New Size(137, 48)
+        btnEdit.TabIndex = 3
+        btnEdit.Text = "Edit Item"
+        btnEdit.UseMnemonic = False
+        btnEdit.UseVisualStyleBackColor = False
         ' 
         ' btnNew
         ' 
@@ -286,7 +320,7 @@ Partial Class StockForm
         ' 
         txtSearch.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         txtSearch.BorderStyle = BorderStyle.None
-        txtSearch.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        txtSearch.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
         txtSearch.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
         txtSearch.Location = New Point(38, 11)
         txtSearch.Name = "txtSearch"
@@ -327,7 +361,7 @@ Partial Class StockForm
         ' lbl5
         ' 
         lbl5.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
-        lbl5.Font = New Font("Bahnschrift SemiCondensed", 15F, FontStyle.Bold)
+        lbl5.Font = New Font("Bahnschrift SemiCondensed", 15.0F, FontStyle.Bold)
         lbl5.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
         lbl5.Location = New Point(18, 18)
         lbl5.Name = "lbl5"
@@ -357,16 +391,44 @@ Partial Class StockForm
         dgvStock.BorderStyle = BorderStyle.None
         dgvStock.ColumnHeadersHeight = 46
         dgvStock.Columns.AddRange(New DataGridViewColumn() {dgvStockCol0, dgvStockCol1, dgvStockCol2, dgvStockCol3})
-        dgvStock.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        dgvStock.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
         dgvStock.Location = New Point(1, 61)
         dgvStock.Name = "dgvStock"
         dgvStock.Size = New Size(933, 270)
         dgvStock.TabIndex = 2
         ' 
+        ' dgvStockCol0
+        ' 
+        dgvStockCol0.FillWeight = 380.0F
+        dgvStockCol0.HeaderText = "Items"
+        dgvStockCol0.Name = "dgvStockCol0"
+        dgvStockCol0.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
+        ' dgvStockCol1
+        ' 
+        dgvStockCol1.FillWeight = 185.0F
+        dgvStockCol1.HeaderText = "Cost/unit"
+        dgvStockCol1.Name = "dgvStockCol1"
+        dgvStockCol1.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
+        ' dgvStockCol2
+        ' 
+        dgvStockCol2.FillWeight = 158.0F
+        dgvStockCol2.HeaderText = "Balance"
+        dgvStockCol2.Name = "dgvStockCol2"
+        dgvStockCol2.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
+        ' dgvStockCol3
+        ' 
+        dgvStockCol3.FillWeight = 210.0F
+        dgvStockCol3.HeaderText = "Status"
+        dgvStockCol3.Name = "dgvStockCol3"
+        dgvStockCol3.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
         ' lblPageInfo
         ' 
         lblPageInfo.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
-        lblPageInfo.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        lblPageInfo.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
         lblPageInfo.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
         lblPageInfo.Location = New Point(18, 344)
         lblPageInfo.Name = "lblPageInfo"
@@ -408,60 +470,16 @@ Partial Class StockForm
         btnNext.UseMnemonic = False
         btnNext.UseVisualStyleBackColor = False
         ' 
-        ' dgvStockCol0
-        ' 
-        dgvStockCol0.FillWeight = 380F
-        dgvStockCol0.HeaderText = "Items"
-        dgvStockCol0.Name = "dgvStockCol0"
-        dgvStockCol0.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' dgvStockCol1
-        ' 
-        dgvStockCol1.FillWeight = 185F
-        dgvStockCol1.HeaderText = "Cost/unit"
-        dgvStockCol1.Name = "dgvStockCol1"
-        dgvStockCol1.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' dgvStockCol2
-        ' 
-        dgvStockCol2.FillWeight = 158F
-        dgvStockCol2.HeaderText = "Balance"
-        dgvStockCol2.Name = "dgvStockCol2"
-        dgvStockCol2.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' dgvStockCol3
-        ' 
-        dgvStockCol3.FillWeight = 210F
-        dgvStockCol3.HeaderText = "Status"
-        dgvStockCol3.Name = "dgvStockCol3"
-        dgvStockCol3.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' btnAttendance
-        ' 
-        btnAttendance.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        btnAttendance.Cursor = Cursors.Hand
-        btnAttendance.FlatAppearance.BorderSize = 0
-        btnAttendance.FlatStyle = FlatStyle.Flat
-        btnAttendance.Font = New Font("Bahnschrift SemiCondensed", 12.75F, FontStyle.Bold)
-        btnAttendance.ForeColor = Color.FromArgb(CByte(232), CByte(235), CByte(240))
-        btnAttendance.Location = New Point(20, 428)
-        btnAttendance.Name = "btnAttendance"
-        btnAttendance.Size = New Size(202, 49)
-        btnAttendance.TabIndex = 11
-        btnAttendance.Text = "Attendance"
-        btnAttendance.TextAlign = ContentAlignment.MiddleLeft
-        btnAttendance.UseMnemonic = False
-        btnAttendance.UseVisualStyleBackColor = False
-        ' 
         ' StockForm
         ' 
-        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleDimensions = New SizeF(96.0F, 96.0F)
         AutoScaleMode = AutoScaleMode.Dpi
         BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
         ClientSize = New Size(1244, 620)
         Controls.Add(pnlSidebar)
         Controls.Add(lblTitle)
         Controls.Add(lblSubtitle)
+        Controls.Add(btnEdit)
         Controls.Add(btnNew)
         Controls.Add(pnlSearch)
         Controls.Add(btnRefresh)
@@ -494,6 +512,7 @@ Partial Class StockForm
     Friend WithEvents btnLogout As Button
     Friend WithEvents lblTitle As Label
     Friend WithEvents lblSubtitle As Label
+    Friend WithEvents btnEdit As Button
     Friend WithEvents btnNew As Button
     Friend WithEvents pnlSearch As Panel
     Friend WithEvents pic4 As PictureBox

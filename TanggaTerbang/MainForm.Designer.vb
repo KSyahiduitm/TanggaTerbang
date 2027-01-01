@@ -28,6 +28,7 @@ Partial Class MainForm
         btnLogout = New Button()
         lblTitle = New Label()
         lblSubtitle = New Label()
+        btnRefresh = New Button()
         btnNewJobs = New Button()
         pnlToday = New Panel()
         picToday = New PictureBox()
@@ -44,12 +45,12 @@ Partial Class MainForm
         lblDoneCount = New Label()
         lblNewJobs = New Label()
         dgvJobs = New DataGridView()
-        lbl5 = New Label()
-        btnPrev = New Button()
-        btnNext = New Button()
         colJobNo = New DataGridViewTextBoxColumn()
         colCustomer = New DataGridViewTextBoxColumn()
         colStatus = New DataGridViewTextBoxColumn()
+        lbl5 = New Label()
+        btnPrev = New Button()
+        btnNext = New Button()
         pnlSidebar.SuspendLayout()
         CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
         pnlToday.SuspendLayout()
@@ -110,7 +111,7 @@ Partial Class MainForm
         ' lblCompany
         ' 
         lblCompany.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lblCompany.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lblCompany.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
         lblCompany.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lblCompany.Location = New Point(104, 34)
         lblCompany.Name = "lblCompany"
@@ -122,7 +123,7 @@ Partial Class MainForm
         ' lblCompany2
         ' 
         lblCompany2.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lblCompany2.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
+        lblCompany2.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
         lblCompany2.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lblCompany2.Location = New Point(106, 56)
         lblCompany2.Name = "lblCompany2"
@@ -263,6 +264,22 @@ Partial Class MainForm
         lblSubtitle.Text = "Internal Recording System • Overview"
         lblSubtitle.TextAlign = ContentAlignment.MiddleLeft
         ' 
+        ' btnRefresh
+        ' 
+        btnRefresh.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        btnRefresh.Cursor = Cursors.Hand
+        btnRefresh.FlatAppearance.BorderColor = Color.FromArgb(CByte(205), CByte(210), CByte(218))
+        btnRefresh.FlatStyle = FlatStyle.Flat
+        btnRefresh.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
+        btnRefresh.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
+        btnRefresh.Location = New Point(914, 44)
+        btnRefresh.Name = "btnRefresh"
+        btnRefresh.Size = New Size(132, 50)
+        btnRefresh.TabIndex = 3
+        btnRefresh.Text = "Refresh"
+        btnRefresh.UseMnemonic = False
+        btnRefresh.UseVisualStyleBackColor = False
+        ' 
         ' btnNewJobs
         ' 
         btnNewJobs.BackColor = Color.FromArgb(CByte(253), CByte(185), CByte(39))
@@ -325,6 +342,7 @@ Partial Class MainForm
         ' lblTrend
         ' 
         lblTrend.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        lblTrend.Enabled = False
         lblTrend.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
         lblTrend.ForeColor = Color.FromArgb(CByte(30), CByte(142), CByte(78))
         lblTrend.Location = New Point(155, 82)
@@ -333,6 +351,7 @@ Partial Class MainForm
         lblTrend.TabIndex = 3
         lblTrend.Text = "↗ +2 since morning"
         lblTrend.TextAlign = ContentAlignment.MiddleLeft
+        lblTrend.Visible = False
         ' 
         ' pnlProgress
         ' 
@@ -425,7 +444,7 @@ Partial Class MainForm
         lblNewJobs.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
         lblNewJobs.Font = New Font("Bahnschrift SemiCondensed", 17.25F, FontStyle.Bold)
         lblNewJobs.ForeColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lblNewJobs.Location = New Point(265, 292)
+        lblNewJobs.Location = New Point(265, 273)
         lblNewJobs.Name = "lblNewJobs"
         lblNewJobs.Size = New Size(250, 32)
         lblNewJobs.TabIndex = 7
@@ -449,19 +468,43 @@ Partial Class MainForm
         dgvJobs.EnableHeadersVisualStyles = False
         dgvJobs.Font = New Font("Bahnschrift SemiCondensed", 12.75F)
         dgvJobs.GridColor = Color.FromArgb(CByte(227), CByte(230), CByte(235))
-        dgvJobs.Location = New Point(265, 342)
+        dgvJobs.Location = New Point(265, 314)
         dgvJobs.MultiSelect = False
         dgvJobs.Name = "dgvJobs"
         dgvJobs.ReadOnly = True
         dgvJobs.RowHeadersVisible = False
         dgvJobs.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        dgvJobs.Size = New Size(941, 236)
+        dgvJobs.Size = New Size(941, 267)
         dgvJobs.TabIndex = 8
+        ' 
+        ' colJobNo
+        ' 
+        colJobNo.FillWeight = 220.0F
+        colJobNo.HeaderText = "No. Job"
+        colJobNo.Name = "colJobNo"
+        colJobNo.ReadOnly = True
+        colJobNo.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
+        ' colCustomer
+        ' 
+        colCustomer.FillWeight = 404.0F
+        colCustomer.HeaderText = "Customer"
+        colCustomer.Name = "colCustomer"
+        colCustomer.ReadOnly = True
+        colCustomer.SortMode = DataGridViewColumnSortMode.NotSortable
+        ' 
+        ' colStatus
+        ' 
+        colStatus.FillWeight = 304.0F
+        colStatus.HeaderText = "Status"
+        colStatus.Name = "colStatus"
+        colStatus.ReadOnly = True
+        colStatus.SortMode = DataGridViewColumnSortMode.NotSortable
         ' 
         ' lbl5
         ' 
         lbl5.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
-        lbl5.Font = New Font("Bahnschrift SemiCondensed", 12F)
+        lbl5.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
         lbl5.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
         lbl5.Location = New Point(265, 584)
         lbl5.Name = "lbl5"
@@ -502,39 +545,16 @@ Partial Class MainForm
         btnNext.UseMnemonic = False
         btnNext.UseVisualStyleBackColor = False
         ' 
-        ' colJobNo
-        ' 
-        colJobNo.FillWeight = 220F
-        colJobNo.HeaderText = "No. Job"
-        colJobNo.Name = "colJobNo"
-        colJobNo.ReadOnly = True
-        colJobNo.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' colCustomer
-        ' 
-        colCustomer.FillWeight = 404F
-        colCustomer.HeaderText = "Customer"
-        colCustomer.Name = "colCustomer"
-        colCustomer.ReadOnly = True
-        colCustomer.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
-        ' colStatus
-        ' 
-        colStatus.FillWeight = 304F
-        colStatus.HeaderText = "Status"
-        colStatus.Name = "colStatus"
-        colStatus.ReadOnly = True
-        colStatus.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
         ' MainForm
         ' 
-        AutoScaleDimensions = New SizeF(96F, 96F)
+        AutoScaleDimensions = New SizeF(96.0F, 96.0F)
         AutoScaleMode = AutoScaleMode.Dpi
         BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
         ClientSize = New Size(1244, 620)
         Controls.Add(pnlSidebar)
         Controls.Add(lblTitle)
         Controls.Add(lblSubtitle)
+        Controls.Add(btnRefresh)
         Controls.Add(btnNewJobs)
         Controls.Add(pnlToday)
         Controls.Add(pnlProgress)
@@ -574,6 +594,7 @@ Partial Class MainForm
     Friend WithEvents btnLogout As Button
     Friend lblTitle As Label
     Friend lblSubtitle As Label
+    Friend WithEvents btnRefresh As Button
     Friend WithEvents btnNewJobs As Button
     Friend pnlToday As Panel
     Friend picToday As PictureBox
@@ -587,7 +608,6 @@ Partial Class MainForm
     Friend picDone As PictureBox
     Friend lblDoneTitle As Label
     Friend lblDoneCount As Label
-    Friend lblTrend As Label
     Friend lblNewJobs As Label
     Friend WithEvents dgvJobs As DataGridView
     Friend WithEvents colJobNo As DataGridViewTextBoxColumn
@@ -597,4 +617,5 @@ Partial Class MainForm
     Friend WithEvents lbl5 As Label
     Friend WithEvents btnPrev As Button
     Friend WithEvents btnNext As Button
+    Friend WithEvents lblTrend As Label
 End Class

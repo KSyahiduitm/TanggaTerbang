@@ -7,6 +7,8 @@ Public Class StockForm
 
     Private Sub StockForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
+        Ui.SetIcon(btnEdit, &HE8FA, Color.FromArgb(27, 36, 48))
+        Ui.RoundCorners(btnEdit, 7)
         Ui.RoundCorners(btnNew, 7)
         Ui.DrawCard(pnlSearch)
         pic4.Image = Ui.Glyph(Me, &HE721, Color.FromArgb(95, 103, 117))
@@ -55,6 +57,14 @@ Public Class StockForm
     Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
         txtSearch.Clear()
         LoadInventory()
+    End Sub
+
+    Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If dgvStock.SelectedRows.Count = 0 Then
+            MessageBox.Show("Select an item to edit.", "No Item Selected", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+        Ui.GoToPage(Me, New NewItemForm With {.IsEditMode = True, .ItemID = CStr(dgvStock.SelectedRows(0).Tag)})
     End Sub
 
     Private Sub dgvStock_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvStock.CellDoubleClick

@@ -5,7 +5,6 @@ Imports System.Data
 Public Class MainForm
     Private Const PageSize As Integer = 6
     Private currentPage As Integer
-    Private btnRefresh As Button
 
     ' Scales a pixel value for high-DPI screens
     Private Function S(value As Integer) As Integer
@@ -15,6 +14,7 @@ Public Class MainForm
     Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
         Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
+        Ui.RoundCorners(btnRefresh, 7)
         Dim grey = Color.FromArgb(58, 66, 82)
 
         picToday.Image = Glyph(&HE787, grey)
@@ -162,5 +162,8 @@ Public Class MainForm
         Ui.GoToPage(Me, New NewJobForm())
     End Sub
 
+    Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
+        LoadDashboardData()
+    End Sub
 
 End Class

@@ -11,6 +11,12 @@ Public Enum DatabaseFilterComparison
     OnOrAfter
 End Enum
 
+Public Enum AttendanceClockStatus
+    NotClockedIn
+    ClockedIn
+    ClockedOut
+End Enum
+
 Public Class DatabaseFilter
     Public Property Column As String
     Public Property Value As String
@@ -262,6 +268,122 @@ Module DatabaseManager
             ids.Add(row("EmployeeID").ToString())
         Next
         Return ids
+    End Function
+
+    Public Function GetAttendanceClockStatus(employeeId As String, attendanceDate As Date) As AttendanceClockStatus
+        If String.IsNullOrWhiteSpace(employeeId) Then Throw New ArgumentException("Employee ID is required.", NameOf(employeeId))
+
+        Const query As String = "SELECT HourStart, HourEnd, TotalHour FROM dbo.EmployeeAttendance WHERE EmployeeID = @EmployeeID AND AttendanceDate = @AttendanceDate;"
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using cmd As New SqlCommand(query, conn)
+                cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+                cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = attendanceDate
+                Using reader = cmd.ExecuteReader()
+                    If Not reader.Read() Then Return AttendanceClockStatus.NotClockedIn
+                    Return GetAttendanceClockStatus(DirectCast(reader("HourStart"), TimeSpan),
+                                                    DirectCast(reader("HourEnd"), TimeSpan),
+                                                    Convert.ToDecimal(reader("TotalHour")))
+                End Using
+            End Using
+        End Using
+    End Function
+
+    Public Function RecordAttendancePunch(employeeId As String, attendanceDate As Date, clockTime As TimeSpan) As (PreviousStatus As AttendanceClockStatus, CurrentStatus As AttendanceClockStatus)
+        If String.IsNullOrWhiteSpace(employeeId) Then Throw New ArgumentException("Employee ID is required.", NameOf(employeeId))
+        If clockTime < TimeSpan.Zero OrElse clockTime >= TimeSpan.FromDays(1) Then Throw New ArgumentOutOfRangeException(NameOf(clockTime))
+
+        Using conn As New SqlConnection(ConnStr)
+            conn.Open()
+            Using transaction = conn.BeginTransaction(IsolationLevel.Serializable)
+                Dim hasAttendance As Boolean
+                Dim startTime As TimeSpan = TimeSpan.Zero
+                Dim endTime As TimeSpan = TimeSpan.Zero
+                Dim totalHours As Decimal = 0D
+                Dim normalLength As TimeSpan = TimeSpan.Zero
+                Dim normalRate As Decimal = 0D
+                Dim overtimeRate As Decimal = 0D
+                Dim hasCompensation As Boolean
+                Const selectQuery As String = "SELECT a.HourStart, a.HourEnd, a.TotalHour, c.NormalLength, c.NormalRate, c.OvertimeRate " &
+                                              "FROM dbo.EmployeeAttendance AS a WITH (UPDLOCK, HOLDLOCK) " &
+                                              "LEFT JOIN dbo.EmployeeCompensation AS c ON c.EmployeeID = a.EmployeeID " &
+                                              "WHERE a.EmployeeID = @EmployeeID AND a.AttendanceDate = @AttendanceDate;"
+                Using cmd As New SqlCommand(selectQuery, conn, transaction)
+                    cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+                    cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = attendanceDate
+                    Using reader = cmd.ExecuteReader()
+                        hasAttendance = reader.Read()
+                        If hasAttendance Then
+                            startTime = DirectCast(reader("HourStart"), TimeSpan)
+                            endTime = DirectCast(reader("HourEnd"), TimeSpan)
+                            totalHours = Convert.ToDecimal(reader("TotalHour"))
+                            hasCompensation = Not reader.IsDBNull(reader.GetOrdinal("NormalLength")) AndAlso
+                                              Not reader.IsDBNull(reader.GetOrdinal("NormalRate")) AndAlso
+                                              Not reader.IsDBNull(reader.GetOrdinal("OvertimeRate"))
+                            If hasCompensation Then
+                                normalLength = DirectCast(reader("NormalLength"), TimeSpan)
+                                normalRate = Convert.ToDecimal(reader("NormalRate"))
+                                overtimeRate = Convert.ToDecimal(reader("OvertimeRate"))
+                            End If
+                        End If
+                    End Using
+                End Using
+
+                If Not hasAttendance Then
+                    Const insertQuery As String = "INSERT INTO dbo.EmployeeAttendance (EmployeeID, AttendanceDate, HourStart, HourEnd, TotalHour, TotalPay) " &
+                                                  "VALUES (@EmployeeID, @AttendanceDate, @ClockTime, @ClockTime, 0, 0);"
+                    Using cmd As New SqlCommand(insertQuery, conn, transaction)
+                        cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+                        cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = attendanceDate
+                        Dim clockParameter = cmd.Parameters.Add("@ClockTime", SqlDbType.Time)
+                        clockParameter.Scale = 7
+                        clockParameter.Value = clockTime
+                        If cmd.ExecuteNonQuery() <> 1 Then Throw New InvalidOperationException("Clock-in did not create an attendance record.")
+                    End Using
+                    transaction.Commit()
+                    Return (AttendanceClockStatus.NotClockedIn, AttendanceClockStatus.ClockedIn)
+                End If
+
+                Dim previousStatus = GetAttendanceClockStatus(startTime, endTime, totalHours)
+                If previousStatus = AttendanceClockStatus.ClockedOut Then
+                    transaction.Commit()
+                    Return (previousStatus, previousStatus)
+                End If
+                If clockTime <= startTime Then Throw New InvalidOperationException("Clock-out time must be after clock-in time.")
+                If Not hasCompensation Then Throw New InvalidOperationException("Compensation details are missing for this employee.")
+                If normalLength <= TimeSpan.Zero Then Throw New InvalidOperationException("The employee's normal work duration is not valid.")
+
+                Dim workedHours = CDec(Math.Round((clockTime - startTime).TotalHours, 2, MidpointRounding.AwayFromZero))
+                Dim normalHours = Math.Min(workedHours, CDec(normalLength.TotalHours))
+                Dim overtimeHours = Math.Max(0D, workedHours - normalHours)
+                Dim totalPay = Decimal.Round(normalHours * normalRate + overtimeHours * overtimeRate, 2, MidpointRounding.AwayFromZero)
+                Const updateQuery As String = "UPDATE dbo.EmployeeAttendance SET HourEnd = @HourEnd, TotalHour = @TotalHour, TotalPay = @TotalPay " &
+                                              "WHERE EmployeeID = @EmployeeID AND AttendanceDate = @AttendanceDate;"
+                Using cmd As New SqlCommand(updateQuery, conn, transaction)
+                    Dim endParameter = cmd.Parameters.Add("@HourEnd", SqlDbType.Time)
+                    endParameter.Scale = 7
+                    endParameter.Value = clockTime
+                    Dim hoursParameter = cmd.Parameters.Add("@TotalHour", SqlDbType.Decimal)
+                    hoursParameter.Precision = 5
+                    hoursParameter.Scale = 2
+                    hoursParameter.Value = workedHours
+                    Dim payParameter = cmd.Parameters.Add("@TotalPay", SqlDbType.Decimal)
+                    payParameter.Precision = 10
+                    payParameter.Scale = 2
+                    payParameter.Value = totalPay
+                    cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId
+                    cmd.Parameters.Add("@AttendanceDate", SqlDbType.Date).Value = attendanceDate
+                    If cmd.ExecuteNonQuery() <> 1 Then Throw New InvalidOperationException("Clock-out did not update exactly one attendance record.")
+                End Using
+                transaction.Commit()
+                Return (previousStatus, AttendanceClockStatus.ClockedOut)
+            End Using
+        End Using
+    End Function
+
+    Private Function GetAttendanceClockStatus(startTime As TimeSpan, endTime As TimeSpan, totalHours As Decimal) As AttendanceClockStatus
+        If totalHours = 0D AndAlso startTime = endTime Then Return AttendanceClockStatus.ClockedIn
+        Return AttendanceClockStatus.ClockedOut
     End Function
 
     Public Function GetAttendanceData(employeeId As String, attendanceDate As Date, canViewAllEmployees As Boolean) As DataSet

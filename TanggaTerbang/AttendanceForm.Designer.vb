@@ -53,7 +53,6 @@ Partial Class AttendanceForm
         dgvAttendanceCol5 = New DataGridViewTextBoxColumn()
         dgvAttendanceCol6 = New DataGridViewTextBoxColumn()
         dgvAttendanceCol7 = New DataGridViewTextBoxColumn()
-        dgvAttendanceCol8 = New DataGridViewTextBoxColumn()
         pnlSidebar.SuspendLayout()
         CType(picLogo, ComponentModel.ISupportInitialize).BeginInit()
         pnlPresent.SuspendLayout()
@@ -446,7 +445,7 @@ Partial Class AttendanceForm
         dgvAttendance.BackgroundColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         dgvAttendance.BorderStyle = BorderStyle.None
         dgvAttendance.ColumnHeadersHeight = 35
-        dgvAttendance.Columns.AddRange(New DataGridViewColumn() {dgvAttendanceCol0, dgvAttendanceCol1, dgvAttendanceCol2, dgvAttendanceCol3, dgvAttendanceCol4, dgvAttendanceCol5, dgvAttendanceCol6, dgvAttendanceCol7, dgvAttendanceCol8})
+        dgvAttendance.Columns.AddRange(New DataGridViewColumn() {dgvAttendanceCol0, dgvAttendanceCol1, dgvAttendanceCol2, dgvAttendanceCol3, dgvAttendanceCol4, dgvAttendanceCol5, dgvAttendanceCol6, dgvAttendanceCol7})
         dgvAttendance.Font = New Font("Bahnschrift SemiCondensed", 10.5F)
         dgvAttendance.Location = New Point(1, 1)
         dgvAttendance.Name = "dgvAttendance"
@@ -554,13 +553,6 @@ Partial Class AttendanceForm
         dgvAttendanceCol7.Name = "dgvAttendanceCol7"
         dgvAttendanceCol7.SortMode = DataGridViewColumnSortMode.NotSortable
         ' 
-        ' dgvAttendanceCol8
-        ' 
-        dgvAttendanceCol8.FillWeight = 175F
-        dgvAttendanceCol8.HeaderText = "Notes"
-        dgvAttendanceCol8.Name = "dgvAttendanceCol8"
-        dgvAttendanceCol8.SortMode = DataGridViewColumnSortMode.NotSortable
-        ' 
         ' AttendanceForm
         ' 
         AutoScaleDimensions = New SizeF(96F, 96F)
@@ -619,6 +611,9 @@ Partial Class AttendanceForm
     Friend WithEvents btnRefresh As Button
     Friend WithEvents pnlGrid As Panel
     Friend WithEvents dgvAttendance As DataGridView
+    Friend WithEvents lbl5 As Label
+    Friend WithEvents btnPrev As Button
+    Friend WithEvents btnNext As Button
     Friend WithEvents dgvAttendanceCol0 As DataGridViewTextBoxColumn
     Friend WithEvents dgvAttendanceCol1 As DataGridViewTextBoxColumn
     Friend WithEvents dgvAttendanceCol2 As DataGridViewTextBoxColumn
@@ -627,8 +622,4 @@ Partial Class AttendanceForm
     Friend WithEvents dgvAttendanceCol5 As DataGridViewTextBoxColumn
     Friend WithEvents dgvAttendanceCol6 As DataGridViewTextBoxColumn
     Friend WithEvents dgvAttendanceCol7 As DataGridViewTextBoxColumn
-    Friend WithEvents dgvAttendanceCol8 As DataGridViewTextBoxColumn
-    Friend WithEvents lbl5 As Label
-    Friend WithEvents btnPrev As Button
-    Friend WithEvents btnNext As Button
 End Class
