@@ -111,7 +111,7 @@ Partial Class MainForm
         ' lblCompany
         ' 
         lblCompany.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lblCompany.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
+        lblCompany.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
         lblCompany.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lblCompany.Location = New Point(104, 34)
         lblCompany.Name = "lblCompany"
@@ -123,7 +123,7 @@ Partial Class MainForm
         ' lblCompany2
         ' 
         lblCompany2.BackColor = Color.FromArgb(CByte(27), CByte(36), CByte(48))
-        lblCompany2.Font = New Font("Bahnschrift SemiCondensed", 12.0F, FontStyle.Bold)
+        lblCompany2.Font = New Font("Bahnschrift SemiCondensed", 12F, FontStyle.Bold)
         lblCompany2.ForeColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
         lblCompany2.Location = New Point(106, 56)
         lblCompany2.Name = "lblCompany2"
@@ -462,7 +462,7 @@ Partial Class MainForm
         dgvJobs.BorderStyle = BorderStyle.None
         dgvJobs.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
         dgvJobs.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-        dgvJobs.ColumnHeadersHeight = 56
+        dgvJobs.ColumnHeadersHeight = 46
         dgvJobs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         dgvJobs.Columns.AddRange(New DataGridViewColumn() {colJobNo, colCustomer, colStatus})
         dgvJobs.EnableHeadersVisualStyles = False
@@ -479,7 +479,7 @@ Partial Class MainForm
         ' 
         ' colJobNo
         ' 
-        colJobNo.FillWeight = 220.0F
+        colJobNo.FillWeight = 220F
         colJobNo.HeaderText = "No. Job"
         colJobNo.Name = "colJobNo"
         colJobNo.ReadOnly = True
@@ -487,7 +487,7 @@ Partial Class MainForm
         ' 
         ' colCustomer
         ' 
-        colCustomer.FillWeight = 404.0F
+        colCustomer.FillWeight = 404F
         colCustomer.HeaderText = "Customer"
         colCustomer.Name = "colCustomer"
         colCustomer.ReadOnly = True
@@ -495,7 +495,7 @@ Partial Class MainForm
         ' 
         ' colStatus
         ' 
-        colStatus.FillWeight = 304.0F
+        colStatus.FillWeight = 304F
         colStatus.HeaderText = "Status"
         colStatus.Name = "colStatus"
         colStatus.ReadOnly = True
@@ -504,7 +504,7 @@ Partial Class MainForm
         ' lbl5
         ' 
         lbl5.BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
-        lbl5.Font = New Font("Bahnschrift SemiCondensed", 12.0F)
+        lbl5.Font = New Font("Bahnschrift SemiCondensed", 12F)
         lbl5.ForeColor = Color.FromArgb(CByte(95), CByte(103), CByte(117))
         lbl5.Location = New Point(265, 584)
         lbl5.Name = "lbl5"
@@ -547,7 +547,7 @@ Partial Class MainForm
         ' 
         ' MainForm
         ' 
-        AutoScaleDimensions = New SizeF(96.0F, 96.0F)
+        AutoScaleDimensions = New SizeF(96F, 96F)
         AutoScaleMode = AutoScaleMode.Dpi
         BackColor = Color.FromArgb(CByte(248), CByte(249), CByte(251))
         ClientSize = New Size(1244, 620)

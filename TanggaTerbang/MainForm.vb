@@ -89,7 +89,7 @@ Public Class MainForm
             .Padding = New Padding(S(8), 0, 0, 0)
         End With
         dgvJobs.ColumnHeadersHeight = S(56)
-        dgvJobs.RowTemplate.Height = S(28)
+        dgvJobs.RowTemplate.Height = S(35)
     End Sub
 
     ' Draws the coloured status badges
